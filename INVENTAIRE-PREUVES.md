@@ -1,0 +1,1162 @@
+# Inventaire des démonstrations Lean de la TST v0.9
+
+**Périmètre.** Les 44 chapitres de la formulation canonique v0.9 contiennent **195 résultats numérotés à démontrer** (95 théorèmes, 81 propositions, 14 corollaires et 5 lemmes). Le catalogue des annexes comporte **176 identifiants**. Un identifiant peut regrouper plusieurs résultats, des définitions, des exemples ou un programme ouvert. Certains résultats, notamment ceux des chapitres 3 et 4, ont un numéro d’énoncé sans identifiant de catalogue.
+
+**Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
+
+**Avancement.** Le lot 1 du découpage en 18 lots couvre trois résultats vérifiés avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+
+- Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
+- Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
+- Proposition 37.7 — [conservation par enrichissement descriptif](TST/Enrichment.lean).
+
+## Parcours vers le transfert causal (lots 1 à 3)
+
+| Ordre | Référence | Ce qu’on doit pouvoir vérifier |
+|---|---|---|
+| 1 | Définition 2.3 et lemme 2.4 | Sur un canal et une fenêtre déclarés, dériver les trois cas de signe de la variation du stock pour un volume résolu strictement positif. Représenter aussi les deux cas de dénominateur nul. |
+| 2 | T03, propositions 37.4–37.5 | Prouver la caractérisation par les fibres, vérifier le contre-exemple de parité, puis transférer la sûreté et la cible depuis l’enveloppe abstraite. |
+| 3 | V01, V03, V04 et T06 | Définir les politiques causales sur horizon fini, l’information disponible et les prédécesseurs robustes. Réutiliser ces définitions dans les preuves de transfert. |
+| 4 | T07, théorème 38.2 et corollaire 38.3 | Construire la politique transférée pour tout horizon fini, puis comparer les coûts avec le même témoin par transition et des coûts de préfixe ordonnés. |
+| 5 | T08, proposition 38.5 | Composer les transformations causales et prouver le préordre de raffinement relatif à la tâche. |
+
+Les autres chapitres sont classés dans l’ordre du manuscrit pour permettre la relecture. Les résultats de calcul stochastique, de transport optimal et d’analyse continue nécessiteront un examen des théorèmes de bibliothèque et de leurs hypothèses avant implémentation.
+
+## Catalogue par chapitre
+
+### 1. Fondements, classes et contrats (p. 1–3)
+
+Déclarer la frontière, les types de stocks, la dynamique, les observations et les exigences. Les neuf axiomes de modélisation deviennent des champs ou des hypothèses des modèles concernés.
+
+**§ 1.2 · Définition générale d’un ST**
+
+- Définition **1.1** — Réalisation tensionnelle générale (p. 1).
+
+**§ 1.3 · Axiomes de modélisation**
+
+- Axiome de modélisation **1.2** — Frontière et typage (p. 2).
+- Axiome de modélisation **1.3** — Bilan et compatibilité (p. 2).
+- Axiome de modélisation **1.4** — Dualité conditionnelle (p. 2).
+- Axiome de modélisation **1.5** — Constitution et pluralité des réponses (p. 2).
+- Axiome de modélisation **1.6** — Interconnexions explicites (p. 2).
+- Axiome de modélisation **1.7** — Capacités et événements (p. 2).
+- Axiome de modélisation **1.8** — Composition sous contrat (p. 2).
+- Axiome de modélisation **1.9** — Fonction et observation (p. 2).
+- Axiome de modélisation **1.10** — Portée des garanties (p. 2).
+
+### 2. Comptabilité et observables (p. 4–7)
+
+Fixer un canal homogène, une même fenêtre et le registre des sauts. La positivité du dénominateur intervient dans les équivalences de signe. Traiter séparément l’inactivité et le ratio infini.
+
+**A01 · État, stocks et potentiel** (D + R, § 2.1, p. 4)
+
+- Définition **2.1** — Application de stocks (p. 4).
+- Proposition **2.2** — Compatibilité exacte (p. 4).
+
+**§ 2.2 · Alpha et son contrat de signe**
+
+- Définition **2.3** — Ratio de bilan (p. 4).
+- Lemme **2.4** — Identité d’accumulation (p. 5).
+
+**A02 · Unités et conventions de flux** (R, § 2.3, p. 5)
+
+- Proposition **2.5** — Invariance dimensionnelle et non-invariance au transit (p. 5).
+
+**A03 · Productions, pertes et sauts** (D + R, § 2.4, p. 5)
+
+- Définition **2.6** — Registre complet (p. 5).
+- Lemme **2.7** — Annulation interne (p. 5).
+
+**A04 · Exposition et évolution de la criticité** (D + R, § 2.5, p. 6)
+
+- Définition **2.8** — Exposition à la résolution (p. 6).
+- Théorème **2.9** — Pont bilan–capacité (p. 6).
+
+**A05 · Résolution comptable et succès fonctionnel** (D + R, § 2.6, p. 6)
+
+- Exemple **2.10** — File pleine (p. 6).
+
+**A06 · Canaux vectoriels et ordre partiel** (D + R, § 2.7, p. 7)
+
+- Proposition **2.11** — Perte par scalarisation (p. 7).
+
+### 3. Noyau potentiel et résultats hérités (p. 8–10)
+
+Préciser la régularité des champs, l’antisymétrie de J, la positivité de R et les hypothèses locales sur le potentiel. Pour la convergence, expliciter l’ensemble invariant de dissipation nulle.
+
+**§ 3.1 · Réalisation port-hamiltonienne**
+
+- Théorème **3.1** — Identité de stockage et passivité (p. 8).
+
+**§ 3.2 · Stabilité et composition**
+
+- Théorème **3.2** — Stabilité dissipative locale (p. 8).
+- Théorème **3.3** — Composition de ports conservatifs (p. 9).
+
+**§ 3.3 · Raideurs, modes et linéarisation corrigée**
+
+- Lemme **3.4** — Décomposition locale (p. 9).
+- Proposition **3.5** — Linéarisation d’un régime alimenté (p. 9).
+
+**§ 3.4 · Résultante vectorielle et non-normalité**
+
+- Lemme **3.6** — Cohérence vectorielle (p. 10).
+
+### 4. Taxonomie des interconnexions (p. 11–13)
+
+Distinguer les hypothèses de stationnarité, de partage libre des flux et d’acyclicité. Une capacité de coupe borne un débit sous le contrat annoncé.
+
+**§ 4.1 · Graphe à ports**
+
+- Définition **4.1** — Structure d’interconnexion (p. 11).
+
+**§ 4.3 · Capacités de chemins et coupes stationnaires**
+
+- Proposition **4.2** — Série et parallèle idéaux (p. 12).
+- Théorème **4.3** — Borne de coupe stationnaire (p. 13).
+
+**§ 4.4 · DAG, boucles et redondance**
+
+- Théorème **4.4** — Propagation finie dans un DAG (p. 13).
+
+### 5. Graphes, diffusion et cascades (p. 14–17)
+
+Déclarer l’incidence orientée, les poids et la conservation. La série de la résolvante positive requiert un rayon spectral inférieur à un. La sensibilité spectrale exige les hypothèses sur la valeur propre.
+
+**B01 · Localisation spectrale par CFC** (R, § 5.1, p. 14)
+
+- Théorème **5.1** — Décomposition du rayon spectral (p. 14).
+
+**B02 · Circulation invisible aux stocks nodaux** (R, § 5.2, p. 14)
+
+- Théorème **5.2** — Décomposition orthogonale des flux (p. 14).
+- Corollaire **5.3** — Condition de placement de capteurs (p. 14).
+
+**B03 · Coupe dynamique et réserve d’absorption** (R, § 5.3, p. 15)
+
+- Théorème **5.4** — Échéance de saturation d’une région (p. 15).
+
+**B04 · Recirculation et saturation de service** (R, § 5.4, p. 15)
+
+- Théorème **5.5** — Résolvante positive (p. 15).
+
+**B05 · Sensibilité aux arêtes** (R, § 5.5, p. 15)
+
+- Proposition **5.6** — Dérivée de la charge et du rayon spectral (p. 16).
+
+**B06 · Enveloppe robuste de cascade** (R, § 5.6, p. 16)
+
+- Théorème **5.7** — Gains et apports incertains (p. 16).
+
+**B07 · Diffusion de tension** (T + R, § 5.7, p. 16)
+
+- Théorème **5.8** — Dissipation sur graphe (p. 16).
+- Corollaire **5.9** — Convergence quadratique à masse fixée (p. 16).
+
+**B08 · Ressources conjointes et réserve réellement exploitable** (D + T, § 5.8, p. 17)
+
+- Proposition **5.10** — Redondance sous budget partagé (p. 17).
+
+### 6. Hiérarchies, réduction et états cachés (p. 18–21)
+
+Fixer la partition et les stocks d’interaction. La projection dynamique requiert la fermeture sur les fibres. Une erreur de date exige un franchissement transversal.
+
+**C01 · Quotient comptable exact** (R, § 6.1, p. 18)
+
+- Définition **6.1** — Partition de stocks compatibles (p. 18).
+- Théorème **6.2** — Bilan du quotient (p. 18).
+
+**C02 · Associativité et stockage d’interaction** (R + T, § 6.2, p. 18)
+
+- Proposition **6.3** — Associativité des comptes (p. 18).
+
+**C03 · Contrats de ports et viabilité composée** (D + T, § 6.3, p. 19)
+
+- Théorème **6.4** — Composition par certificats de frontière (p. 19).
+
+**C04 · Fermeture dynamique exacte** (R + T, § 6.4, p. 19)
+
+- Théorème **6.5** — Critère de projection (p. 19).
+- Corollaire **6.6** — Cas linéaire (p. 20).
+
+**C05 · Mémoire créée par réduction** (R, § 6.5, p. 20)
+
+- Théorème **6.7** — Élimination linéaire exacte (p. 20).
+
+**C06 · Raideur effective par relaxation** (R, § 6.6, p. 20)
+
+- Théorème **6.8** — Complément de Schur (p. 20).
+
+**C07 · Sécurité cachée sous agrégation** (D + R, § 6.7, p. 21)
+
+- Proposition **6.9** — Charge agrégée et maximum local (p. 21).
+
+**C08 · Budget d’erreur et événements** (R + T, § 6.8, p. 21)
+
+- Théorème **6.10** — Erreur de réduction sur un horizon (p. 21).
+- Proposition **6.11** — Erreur de temps sous transversalité (p. 21).
+
+### 7. Géométrie, modes et résonance (p. 22–25)
+
+Fixer le régime de référence, la métrique capacitaire et les gardes. Conserver la charge initiale dans le critère du gain transitoire et la phase dans le contre-exemple.
+
+**D01 · Potentiel relatif d’un régime alimenté** (R, § 7.1, p. 22)
+
+- Théorème **7.1** — Passivité relative (p. 22).
+
+**D02 · Amplification dans une métrique de capacité** (R, § 7.2, p. 22)
+
+- Théorème **7.2** — Gain transitoire capacitaire (p. 22).
+
+**D03 · Gardes couplées et directions critiques** (R, § 7.3, p. 23)
+
+- Théorème **7.3** — Borne énergétique d’une garde anisotrope (p. 23).
+
+**D04 · Insuffisance universelle des signatures scalaires** (R, § 7.4, p. 23)
+
+- Proposition **7.4** — Contre-exemple de phase (p. 23).
+
+**D05 · Fragilité modale pondérée** (R, § 7.5, p. 23)
+
+- Proposition **7.5** — Concentration et capacités séparables (p. 24).
+
+**D06 · Participation et entropie hiérarchiques** (R, § 7.6, p. 24)
+
+- Proposition **7.6** — Règle de chaîne (p. 24).
+
+**D07 · Potentiel global et topologie de l’état** (T + R, § 7.7, p. 24)
+
+- Proposition **7.7** — Forme d’effort et exactitude (p. 24).
+
+**D08 · Résolution finie et asymptotique** (R, § 7.8, p. 25)
+
+- Théorème **7.8** — Temps de résolution par comparaison (p. 25).
+
+### 8. Statistiques des flux et des franchissements (p. 26–29)
+
+Fixer la fenêtre, la loi des volumes et les dénominateurs. Garder les hypothèses de dépendance temporelle, d’arrêt et de régularité propres à chaque résultat.
+
+**E01 · Moyenne, pondération et covariance d’alpha** (R, § 8.1, p. 26)
+
+- Théorème **8.1** — Agrégation temporelle exacte (p. 26).
+
+**E02 · Incertitude du ratio** (T, § 8.2, p. 26)
+
+- Théorème **8.2** — Méthode delta pour volumes dépendants (p. 26).
+
+**E03 · Autocovariance et accumulation** (R, § 8.3, p. 27)
+
+- Théorème **8.3** — Variance du déséquilibre cumulé (p. 27).
+
+**E04 · Excursions et mémoire de charge** (D + R, § 8.4, p. 27)
+
+- Complément — Prouver que la variation de stock est la différence des excursions positive et négative. Construire deux trajectoires de même bilan final et d’excursions différentes.
+
+**E05 · Déséquilibre borné et exposition totale** (D + R, § 8.5, p. 27)
+
+- Proposition **8.4** — Coordonnées bornées des deux flux (p. 27).
+
+**E06 · Bilan stochastique** (T + R, § 8.6, p. 28)
+
+- Théorème **8.5** — Correction d’Itô (p. 28).
+
+**E07 · Premier franchissement probabiliste** (T, § 8.7, p. 28)
+
+- Théorème **8.6** — Équation de temps moyen, version conditionnelle (p. 28).
+
+**E08 · Alertes répétées et garanties temporelles** (T + C, § 8.8, p. 29)
+
+- Théorème **8.7** — Certificat élémentaire d’alerte uniforme (p. 29).
+
+### 9. Viabilité, usure et transitions (p. 30–32)
+
+Préciser les commandes, les perturbations, les gardes et les resets. Les bornes de temps utilisent des vitesses encadrées et la stabilité commutée dépend aussi de la fréquence des sauts.
+
+**F01 · Admissibilité et noyau de viabilité** (D + T, § 9.1, p. 30)
+
+- Définition **9.1** — Domaine admissible (p. 30).
+- Définition **9.2** — Viabilité sur horizon (p. 30).
+- Théorème **9.3** — Invariance d’un champ et de ses resets (p. 30).
+
+**F02 · Attribution de la variation capacitaire** (R, § 9.2, p. 30)
+
+- Proposition **9.4** — Charge et dégradation (p. 31).
+
+**F03 · Encadrement du temps avant seuil** (R, § 9.3, p. 31)
+
+- Théorème **9.5** — Borne bilatérale de franchissement (p. 31).
+
+**F04 · Stabilité sous commutation** (T + R, § 9.4, p. 31)
+
+- Théorème **9.6** — Coût multiplicatif des sauts (p. 31).
+
+**F05 · Dommage cumulatif et hystérésis** (D + T, § 9.5, p. 32)
+
+- Proposition **9.7** — Exposition et réserve, pour une loi choisie (p. 32).
+
+**F06 · Couplages inter-couches et délais** (R + T, § 9.6, p. 32)
+
+- Théorème **9.8** — Seuil de couplage de deux couches (p. 32).
+
+### 10. Résolution, fonction et commande (p. 33–35)
+
+Distinguer atteinte, maintien et contraintes de chemin. Pour prolonger un plan, expliciter le domaine terminal, la commande terminale et la dynamique discrète.
+
+**G01 · Opérateur de résolution comme trajectoire** (D, § 10.1, p. 33)
+
+- Définition **10.1** — Résolution admissible (p. 33).
+
+**G02 · Cible fonctionnelle et atteinte sûre** (D + T, § 10.2, p. 33)
+
+- Définition **10.2** — Fonction du ST (p. 33).
+- Corollaire **10.3** — Atteinte sûre conditionnelle (p. 33).
+
+**G03 · Externalisation et sensibilité du récepteur** (R + C, § 10.3, p. 34)
+
+- Proposition **10.4** — Coût marginal d’un transfert (p. 34).
+
+**G04 · Filtre de viabilité robuste** (T, § 10.4, p. 34)
+
+- Théorème **10.5** — Filtre par barrières (p. 34).
+
+**G05 · Faisabilité récursive de la planification** (T, § 10.5, p. 35)
+
+- Théorème **10.6** — Décalage d’un plan, version déterministe discrète (p. 35).
+
+**G06 · Priorité multidimensionnelle** (D + C, § 10.6, p. 35)
+
+- Programme ouvert **10.7** — Résolution hiérarchique (p. 35).
+
+### 11. Identification, comparaison et réfutabilité (p. 36–39)
+
+Fixer les observations disponibles et la classe de modèles. Construire les ambiguïtés par témoins et réserver les gains prédictifs hors échantillon à l’évaluation empirique.
+
+**H01 · Identifiabilité de la réalisation** (T + R, § 11.1, p. 36)
+
+- Proposition **11.1** — Ambiguïté d’échelle du potentiel (p. 36).
+
+**H02 · Limite informationnelle d’une signature** (R, § 11.2, p. 36)
+
+- Théorème **11.2** — Traitement déterministe de l’information (p. 36).
+
+**H03 · H7 : valeur prédictive sous ressources comparables** (C, § 11.3, p. 37)
+
+- Conjecture ouverte **11.3** — H7 révisée : anticipation hors échantillon (p. 37).
+
+**H04 · H8 : transfert identifiable** (C, § 11.4, p. 37)
+
+- Conjecture ouverte **11.4** — H8 révisée : transfert hors identification (p. 37).
+
+**H05 · Équivalence isotensionnelle restreinte** (T + C, § 11.5, p. 38)
+
+- Définition **11.5** — Équivalence dynamique exacte (p. 38).
+- Proposition **11.6** — Conséquence de l’équivalence (p. 38).
+- Conjecture ouverte **11.7** — Compression utile dans une classe fixée (p. 38).
+
+**H06 · Réfutations actives et invariances** (D + C, § 11.6, p. 38)
+
+- Complément — Instancier les invariances métamorphiques démontrables et les contre-modèles de réfutation. Les protocoles de validation restent expérimentaux.
+
+### 12. Représentation statistique tensionnelle (p. 40–46)
+
+Fixer la mesure de référence, le rang de la covariance et le régime. Distinguer couverture à paramètres connus, calibration échangeable et contrainte externe.
+
+**S01 · Régime de référence et potentiel statistique** (D, § 12.1, p. 40)
+
+- Définition **12.1** — Représentation statistique candidate (p. 40).
+- Définition **12.2** — Trois rôles distincts (p. 40).
+
+**S02 · Représentation gaussienne et dualité** (R, § 12.2, p. 41)
+
+- Théorème **12.3** — Géométrie d’une gaussienne non dégénérée (p. 41).
+- Proposition **12.4** — Invariance affine (p. 41).
+
+**S03 · Région nominale et dimensions** (R + T, § 12.3, p. 41)
+
+- Théorème **12.5** — Couverture gaussienne à paramètres connus (p. 41).
+
+**S04 · Calibration finie et surveillance répétée** (T, § 12.4, p. 42)
+
+- Théorème **12.6** — Seuil par rangs sur une calibration échangeable (p. 42).
+
+**S05 · Densités générales et changements de coordonnées** (R, § 12.5, p. 43)
+
+- Proposition **12.7** — Terme jacobien d’une densité (p. 43).
+- Proposition **12.8** — Normalisation par quantiles (p. 43).
+
+**S06 · Références contextuelles et mobiles** (R, § 12.6, p. 43)
+
+- Proposition **12.9** — Variation d’un potentiel gaussien mobile (p. 43).
+
+**S07 · Existence de réalisations gaussiennes** (T, § 12.7, p. 44)
+
+- Théorème **12.10** — Famille de réalisations stationnaires compatibles (p. 44).
+
+**S08 · Dissipation, fluctuations et alpha de moyenne** (R, § 12.8, p. 45)
+
+- Proposition **12.11** — Bilan déterministe et bilan stochastique (p. 45).
+- Corollaire **12.12** — Alpha du potentiel moyen (p. 45).
+
+**S09 · Raccordement aux gardes fonctionnelles** (R, § 12.9, p. 45)
+
+- Proposition **12.13** — Bornes gaussiennes de gardes déclarées (p. 45).
+
+**S10 · Composition gaussienne et élimination** (R, § 12.10, p. 46)
+
+- Proposition **12.14** — Décomposition conditionnelle exacte (p. 46).
+
+### 13. Identification inverse et transfert des garanties (p. 47–52)
+
+Déclarer la classe compatible, les observations, les retards, les entrées et les erreurs. La décision robuste à un pas exige une commande commune aux états compatibles.
+
+**I01 · Ensemble des réalisations compatibles** (D + C, § 13.1, p. 47)
+
+- Définition **13.1** — Problème inverse relatif à une classe (p. 47).
+
+**I02 · Non-identifiabilité à partir de la distribution** (R, § 13.2, p. 48)
+
+- Théorème **13.2** — Même loi, temps et circulation différents (p. 48).
+- Proposition **13.3** — Indétermination des flux bruts et des capacités (p. 48).
+
+**I03 · Identification temporelle d’une réalisation linéaire** (T + R, § 13.3, p. 48)
+
+- Théorème **13.4** — Reconstruction par covariance à retards (p. 48).
+- Proposition **13.5** — Ambiguïté de phase à pas d’observation fixé (p. 49).
+
+**I04 · Actions, excitation et erreur d’identification** (T, § 13.4, p. 49)
+
+- Théorème **13.6** — Identification d’un modèle linéaire discret complet (p. 49).
+
+**I05 · Information partielle et décisions communes** (R, § 13.5, p. 50)
+
+- Définition **13.7** — Ensemble d’information (p. 50).
+- Théorème **13.8** — Limite de précision d’une sortie scalaire (p. 50).
+- Proposition **13.9** — Action sûre commune à un pas (p. 50).
+
+**I06 · Transfert sous erreur de modèle contrôlée** (T, § 13.6, p. 51)
+
+- Théorème **13.10** — Propagation d’une enveloppe d’identification (p. 51).
+
+**I07 · Transport du potentiel par le modèle d’observation** (R, § 13.7, p. 51)
+
+- Proposition **13.11** — Potentiel relevé et directions invisibles (p. 51).
+
+**I08 · Réfutabilité et programme d’identification** (D + C, § 13.8, p. 52)
+
+- Définition **13.12** — Dossier d’identification (p. 52).
+- Programme ouvert **13.13** — Reconstruction utile, hypothèse H9 (p. 52).
+
+### 14. Exemples de reconstruction et contre-exemples (p. 53–55)
+
+Reprendre les modèles synthétiques et leurs paramètres pour construire des témoins explicites des résultats du chapitre 13.
+
+**§ 14.1 · Une même dispersion, deux relaxations**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 14.2 · Corrélation, direction et hiérarchie**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 14.3 · Seuil nominal et contrainte externe**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 14.4 · Régime qui s’adapte ou système qui s’apaise**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 14.5 · Aliasing et variable cachée**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+### 15. Couplages statistiques et réponses conditionnelles (p. 56–59)
+
+Fixer les variables conditionnées et la partition. Vérifier la non-dégénérescence des blocs et les conditions permettant de dériver une moyenne conditionnelle.
+
+**S11 · Couplage joint, copules et interaction de potentiel** (D + R, § 15.1, p. 56)
+
+- Définition **15.1** — Couplage statistique ponctuel (p. 56).
+- Proposition **15.2** — Interaction géométrique (p. 56).
+- Proposition **15.3** — Marginales identiques, couplages distincts (p. 57).
+
+**S12 · Lois conditionnelles et sensibilité de la moyenne** (R + T, § 15.2, p. 57)
+
+- Proposition **15.4** — Régression gaussienne complète (p. 57).
+- Proposition **15.5** — Moyenne et tension conditionnelles générales (p. 58).
+
+**S13 · Raideurs croisées et réponse modale locale** (R, § 15.3, p. 58)
+
+- Théorème **15.6** — Sensibilité d’un mode conditionnel (p. 58).
+- Proposition **15.7** — Graphe de précision gaussien (p. 58).
+
+**S14 · Factorisation hiérarchique et interactions d’ordre supérieur** (R, § 15.4, p. 59)
+
+- Proposition **15.8** — Composition logarithmique exacte (p. 59).
+- Proposition **15.9** — Les couples ne déterminent pas toujours le collectif (p. 59).
+
+### 16. Fisher, réalisations non gaussiennes et dissipation des lois (p. 60–64)
+
+Déclarer le domaine, les conditions au bord et la régularité des densités. L’invariance, la convergence, le bilan du potentiel moyen et la dissipation de KL sont des obligations distinctes.
+
+**S15 · Information de localisation et raideur moyenne** (R + T, § 16.1, p. 60)
+
+- Théorème **16.1** — Identités de Fisher dans les coordonnées observées (p. 60).
+
+**S16 · Familles de réalisations non gaussiennes** (T + R, § 16.2, p. 61)
+
+- Théorème **16.2** — Existence et invariance dans une classe lipschitzienne (p. 61).
+- Corollaire **16.3** — Convergence dans un sous-cas fortement convexe (p. 61).
+- Proposition **16.4** — Bilan potentiel et convention de flux de moyenne (p. 62).
+
+**S17 · Tension distributionnelle et bilan de dissipation** (D + R + T, § 16.3, p. 62)
+
+- Définition **16.5** — Écart d’une loi à une référence (p. 62).
+- Théorème **16.6** — Dissipation relative pour une référence fixe (p. 62).
+- Proposition **16.7** — Composition et borne d’événement (p. 63).
+
+**S18 · Paysages multi-puits et premier passage** (R + T, § 16.4, p. 63)
+
+- Théorème **16.8** — Passage unidimensionnel avec frontière déclarée (p. 63).
+
+**S19 · Champ appris, intégrabilité et score matching** (R + T, § 16.5, p. 64)
+
+- Proposition **16.9** — Existence d’un potentiel d’un champ (p. 64).
+- Théorème **16.10** — Objectif de score matching en convention tensionnelle (p. 64).
+
+### 17. Identifier une relation, une dynamique ou un effet causal (p. 65–68)
+
+Préciser l’information d’observation, la loi d’échantillonnage et les hypothèses causales. Les modèles produisant la même loi jointe servent de témoins de non-identification.
+
+**I09 · Niveaux d’information et équivalence observationnelle** (D + R, § 17.1, p. 65)
+
+- Définition **17.1** — Statut d’une relation reconstruite (p. 65).
+- Théorème **17.2** — Une loi jointe exacte peut ne pas identifier l’intervention (p. 65).
+
+**I10 · Estimation locale et données appariées** (T + R, § 17.2, p. 66)
+
+- Théorème **17.3** — Erreur d’une moyenne conditionnelle par cellule fixe (p. 66).
+
+**I11 · Prédictivité temporelle et dynamique identifiée** (D + R, § 17.3, p. 67)
+
+- Proposition **17.4** — Covariance retardée en modèle linéaire discret (p. 67).
+- Définition **17.5** — Apport prédictif dirigé (p. 67).
+
+**I12 · Effets d’action, ajustement et décision** (T + C, § 17.4, p. 67)
+
+- Théorème **17.6** — Identification d’un effet sous ajustement déclaré (p. 67).
+- Programme ouvert **17.7** — Utilité des relations reconstruites, prolongement de H9 (p. 68).
+
+### 18. Exemples de relations et de régimes non gaussiens (p. 69–71)
+
+Instancier les calculs de réponse conditionnelle, de causalité et de dissipation dans les modèles synthétiques du manuscrit.
+
+**§ 18.1 · RAM et durée : une réponse conditionnelle locale**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 18.2 · Une dépendance non linéaire sans covariance linéaire**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 18.3 · Moyenne et mode ne répondent pas à la même question**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 18.4 · Normalisation conditionnelle qui ne peut être oubliée**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 18.5 · Même géométrie, action et causalité différentes**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 18.6 · Deux puits avec gradient lipschitzien**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 18.7 · Dissipation de la loi, pas de chaque observation**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+### 19. Réduction à mémoire et transfert des erreurs (p. 72–74)
+
+Fixer l’histoire, l’horizon, le noyau de mémoire, la norme et la marge de garde. Les bornes portant sur un ratio exigent un dénominateur contrôlé.
+
+**M01 · Résidu d’une mémoire tronquée** (R + T, § 19.1, p. 72)
+
+- Théorème **19.1** — Borne du résidu sur une même histoire (p. 72).
+- Exemple **19.2** — Absence de décroissance (p. 73).
+
+**M02 · Du résidu de mémoire à l’erreur de trajectoire** (T, § 19.2, p. 73)
+
+- Théorème **19.3** — Comparaison sur un horizon déclaré (p. 73).
+
+**M03 · Contraction et budgets d’erreur persistante** (T + R, § 19.3, p. 73)
+
+- Théorème **19.4** — Comparaison dans une métrique constante (p. 73).
+- Corollaire **19.5** — Sous-classe dissipative (p. 74).
+
+**M04 · Transfert vers sorties, gardes et alpha** (R, § 19.4, p. 74)
+
+- Proposition **19.6** — Marges de sortie et de garde (p. 74).
+- Proposition **19.7** — Sensibilité du ratio de flux intégré (p. 74).
+
+### 20. Viabilité, récupération et information disponible (p. 75–77)
+
+Spécifier un système fini, les commandes admissibles et les successeurs. L’existence d’une commande précède la quantification universelle sur les successeurs.
+
+**V01 · Noyau viable dans une classe finie** (D + T, § 20.1, p. 75)
+
+- Théorème **20.1** — Horizon fini et point fixe (p. 75).
+- Exemple **20.2** — Ordre de l’information (p. 75).
+
+**V02 · Récupération vers une cible et réserve de temps** (D + T, § 20.2, p. 76)
+
+- Théorème **20.3** — Atteinte puis maintien (p. 76).
+- Exemple **20.4** — Même intensité, réserves différentes (p. 76).
+
+**V03 · Information partielle et prédécesseur commun** (D + T, § 20.3, p. 76)
+
+- Théorème **20.5** — Viabilité dans l’espace d’information (p. 76).
+
+**V04 · Abstraction et sûreté entre observations** (T, § 20.4, p. 77)
+
+- Théorème **20.6** — Transfert par relation de simulation (p. 77).
+
+### 21. Expériences informatives et décisions sous incertitude (p. 78–82)
+
+Déclarer la loi ou l’ensemble d’incertitude, le coût d’observation et l’information disponible à la décision. Les bornes adaptatives exigent une couverture simultanée.
+
+**I13 · Gain d’information d’une expérience** (D + R, § 21.1, p. 78)
+
+- Proposition **21.1** — Information attendue et ambiguïté (p. 78).
+
+**I14 · Équivalence décisionnelle et valeur d’observation** (D + R, § 21.2, p. 79)
+
+- Théorème **21.2** — Valeur bayésienne d’une observation pure (p. 79).
+- Définition **21.3** — Deux niveaux d’équivalence (p. 79).
+- Proposition **21.4** — Quotient de décision terminale (p. 79).
+
+**I15 · Observer, attendre ou agir sous contraintes** (D + T, § 21.3, p. 80)
+
+- Théorème **21.5** — Récurrence finie avec observations (p. 80).
+- Exemple **21.6** — L’attente consomme la possibilité d’agir (p. 80).
+
+**I16 · Couverture simultanée et élimination adaptative** (T + R, § 21.4, p. 81)
+
+- Théorème **21.7** — Une borne uniforme élémentaire (p. 81).
+- Corollaire **21.8** — Élimination sans perdre un minimum (p. 81).
+
+**I17 · Identification ensembliste et valeur robuste** (D + R, § 21.5, p. 81)
+
+- Proposition **21.9** — Conservation de la vérité et décisions communes (p. 81).
+- Proposition **21.10** — Information pure et coût minimax (p. 82).
+
+### 22. Transport des lois et résolution distributionnelle (p. 83–86)
+
+Déclarer la mobilité et le coût de déplacement. Traiter séparément le support fini, les densités régulières et le sous-cas gaussien du pas variationnel.
+
+**S20 · Coût de transport et mobilité déclarée** (D + R, § 22.1, p. 83)
+
+- Proposition **22.1** — Borne sur tout déplacement de particules (p. 83).
+- Proposition **22.2** — Changement linéaire de coordonnées (p. 83).
+
+**S21 · Pas variationnel et budget de déplacement** (T + R, § 22.2, p. 84)
+
+- Proposition **22.3** — Dissipation dès que le minimum existe (p. 84).
+- Théorème **22.4** — Existence et unicité sur un support fini fixé (p. 84).
+
+**S22 · Géométrie de continuité et dissipation relative** (R + T, § 22.3, p. 84)
+
+- Proposition **22.5** — Variation de KL par le courant (p. 84).
+
+**S23 · Résolution gaussienne explicite et limite temporelle** (R + T, § 22.4, p. 85)
+
+- Théorème **22.6** — Pas JKO exact vers une référence gaussienne (p. 85).
+- Corollaire **22.7** — Convergence sur tout horizon fixé (p. 86).
+
+### 23. Géométrie des régimes et information conservée (p. 87–89)
+
+Fixer le modèle paramétrique et le canal d’observation. Les résultats différentiels exigent régularité et intégrabilité. Vérifier les restrictions sur le pas de descente.
+
+**S24 · Fisher paramétrique et expansion locale de KL** (T + R, § 23.1, p. 87)
+
+- Théorème **23.1** — Identités et métrique locale (p. 87).
+
+**S25 · Gradient naturel, invariance et discrétisation** (R + T, § 23.2, p. 88)
+
+- Théorème **23.2** — Descente et changement de paramètres (p. 88).
+- Proposition **23.3** — Condition de descente pour un pas explicite (p. 88).
+
+**S26 · Géométries distinctes et paramètres redondants** (R, § 23.3, p. 88)
+
+- Proposition **23.4** — Deux métriques sur les mêmes régimes (p. 88).
+- Exemple **23.5** — Redondance et objectif qui ne descend pas au quotient (p. 89).
+
+**S27 · Information perdue par observation ou agrégation** (T + R, § 23.4, p. 89)
+
+- Théorème **23.6** — Contraction de Fisher par un canal fixe (p. 89).
+
+### 24. Exemples de réduction, récupération et apprentissage (p. 90–92)
+
+Utiliser les données exactes des exemples pour comparer les récurrences, les bornes ou les critères de décision à leur résultat calculé.
+
+**§ 24.1 · Mémoire choisie selon une tolérance**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 24.2 · Noyau sûr et récupération ne coïncident pas**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 24.3 · Information abondante, utilité nulle**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 24.4 · L’arrêt ne révèle pas un résultat non observé**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 24.5 · Un pas de transport entièrement calculable**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 24.6 · L’information peut survivre à une agrégation**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+### 25. Équivalence relative aux primitives observées (p. 93–95)
+
+Fixer le contrat et les primitives observées avant toute comparaison. La composition des budgets d’erreur et le choix de Pareto ont des hypothèses distinctes.
+
+**Z01 · Observation contractuelle et quatre relations distinctes** (D + R, § 25.1, p. 93)
+
+- Définition **25.1** — Signature comportementale (p. 93).
+- Proposition **25.2** — Équivalence et raffinement (p. 93).
+
+**Z02 · Proximité, budgets et absence de transitivité à seuil fixe** (D + R, § 25.2, p. 94)
+
+- Proposition **25.3** — Composition des erreurs (p. 94).
+
+**Z03 · Ce que l’interface doit conserver des primitives** (R + T, § 25.3, p. 94)
+
+- Proposition **25.4** — Transport des comptes et des indicateurs (p. 94).
+
+**Z04 · Familles d’architectures et choix de conception** (D + R, § 25.4, p. 95)
+
+- Complément — Définir signature suffisante et signature complète. Sous compacité, non-vacuité et continuité du coût, justifier l’atteinte du minimum.
+
+### 26. Signatures suffisantes et réalisations minimales (p. 96–98)
+
+Distinguer quotient déterministe fini, réalisation linéaire à état initial nul et réponse statique quadratique après relaxation.
+
+**Z05 · Réalisation effective commune et projections exactes** (T, § 26.1, p. 96)
+
+- Théorème **26.1** — Deux architectures, une évolution projetée (p. 96).
+
+**Z06 · Signature minimale d’un ST déterministe fini** (T, § 26.2, p. 96)
+
+- Théorème **26.2** — Quotient minimal relatif aux observations (p. 97).
+
+**Z07 · Critère fini d’équivalence linéaire dynamique** (T, § 26.3, p. 97)
+
+- Théorème **26.3** — Signature de Markov finie (p. 97).
+
+**Z08 · Dimension minimale et mémoire observable** (T, § 26.4, p. 97)
+
+- Théorème **26.4** — Ordre minimal dans la classe linéaire (p. 98).
+
+**Z09 · Raideur effective : équivalence statique seulement** (R + T, § 26.5, p. 98)
+
+- Complément — Prouver l’équivalence entre égalité des réponses statiques à la frontière et égalité des compléments de Schur, puis l’indépendance de l’ordre des éliminations. Construire deux amortissements de même raideur statique et de temps de réponse différents.
+
+### 27. Substitution et garanties du système parent (p. 99–100)
+
+Déclarer les ports, la boucle et les contraintes partagées. Le transfert des horizons robustes dépend du sens des relations sur commandes et successeurs.
+
+**Z10 · Substitution exacte sous interface complète** (T, § 27.1, p. 99)
+
+- Théorème **27.1** — Remplacement dans une boucle bien posée (p. 99).
+
+**Z11 · Amplification des erreurs par les interactions** (T, § 27.2, p. 99)
+
+- Théorème **27.2** — Budget composé par résolvante positive (p. 99).
+
+**Z12 · Préserver les possibilités de résolution robuste** (T, § 27.3, p. 100)
+
+- Théorème **27.3** — Transfert des horizons gagnants (p. 100).
+
+**Z13 · Obstructions à une composition trop pauvre** (R, § 27.4, p. 100)
+
+- Complément — Construire des marginales identiques de couplages opposés, deux composants limités par une ressource commune et des flux de même alpha moyen aux rafales différentes.
+
+### 28. Coupes, canaux et réalisations capacitaires (p. 101–104)
+
+Les formules de coupe supposent des volumes divisibles, des ressources déclarées et un graphe d’affinités. Traiter les coupes de capacité nulle et l’infaisabilité.
+
+**Z14 · ST à résolution fractionnable et signature de coupe** (D + R, § 28.1, p. 101)
+
+- Complément — Prouver que la capacité de coupe vaut zéro sur l’ensemble vide, croît par inclusion et est sous-modulaire.
+
+**Z15 · Loi exacte de surcharge minimale par les coupes** (T, § 28.2, p. 102)
+
+- Théorème **28.1** — Faisabilité et pic de charge réalisable (p. 102).
+
+**Z16 · Équivalence exacte des possibilités de résolution** (T, § 28.3, p. 102)
+
+- Théorème **28.2** — Signature complète relativement aux demandes (p. 102).
+
+**Z17 · Réalisation canonique des profils de canaux et composition** (T, § 28.4, p. 103)
+
+- Théorème **28.3** — Un représentant minimal dans la classe capacitaire (p. 103).
+- Corollaire **28.4** — Composition parallèle indépendante (p. 103).
+
+**Z18 · Temps de récupération et obstruction collective** (T, § 28.5, p. 104)
+
+- Théorème **28.5** — Récupération minimale gouvernée par les coupes (p. 104).
+
+### 29. Transformation imposée et contraintes d’architecture (p. 105–107)
+
+Fixer les métriques et les normes des opérateurs. Les résultats de factorisation et d’approximation portent sur des chaînes linéaires sous bornes de largeur et de gain.
+
+**Z19 · Métriques déclarées et redistribution des gains** (D + R, § 29.1, p. 105)
+
+- Proposition **29.1** — Une reparamétrisation ne crée pas un gain physique (p. 105).
+
+**Z20 · Bornes de coupe dimensionnelle et de gain** (R + T, § 29.2, p. 105)
+
+- Théorème **29.2** — Transformation linéaire à travers des couches (p. 105).
+
+**Z21 · Réalisation linéaire équilibrée sous capacités locales** (T, § 29.3, p. 106)
+
+- Théorème **29.3** — Conditions nécessaires et suffisantes dans la chaîne libre (p. 106).
+- Corollaire **29.4** — Pic minimal à profondeur fixée (p. 106).
+
+**Z22 · Compromis exact entre largeur, gain et erreur externe** (T, § 29.4, p. 107)
+
+- Théorème **29.5** — Distance optimale à une architecture linéaire contrainte (p. 107).
+
+**Z23 · Quand les gains contrôlent une tension potentielle** (R + T, § 29.5, p. 107)
+
+- Proposition **29.6** — Erreur sur la tension ramenée (p. 107).
+
+### 30. Exemples architecturaux et recherche structurelle (p. 108–110)
+
+Construire les architectures finies et linéaires proposées. Comparer les signatures, les coupes intermédiaires et les temps de récupération.
+
+**§ 30.1 · Deux topologies, la même signature de résolution**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 30.2 · Une surtension collective invisible dans les marges isolées**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 30.3 · Même alpha de vidage, récupération différente**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 30.4 · Largeur, profondeur et approximation d’une même transformation**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**Z24 · Ce qui est établi, ce qui pourrait devenir fondamental** (R + C, § 30.5, p. 109)
+
+- Complément — Rattacher la synthèse aux résultats des chapitres 25 à 29. Les trois extensions sont suivies comme programmes.
+
+**§ 30.6 · Programmes ciblés à partir des primitives**
+
+- Programme ouvert **30.1** — Signatures avec états d’interaction (p. 109).
+- Programme ouvert **30.2** — Contraintes locales et possibilités de résolution (p. 110).
+- Programme ouvert **30.3** — Représentations non linéaires et métriques de capacité (p. 110).
+
+### 31. Mise à l’échelle et covariance tensionnelle (p. 111–113)
+
+Fixer la dilatation des états, des entrées et du temps. Vérifier la covariance des champs et, le cas échéant, des gardes et des resets.
+
+**Q01 · Expérience d’échelle et observables normalisées** (D, § 31.1, p. 111)
+
+- Complément — Introduire la famille de modèles, les transformations et les conventions de normalisation.
+
+**Q02 · Covariance exacte avec dilatation du temps** (T, § 31.2, p. 111)
+
+- Théorème **31.1** — Critère constitutif de covariance (p. 111).
+
+**Q03 · Transport des stocks, d’alpha, de l’exposition et de la raideur** (R, § 31.3, p. 112)
+
+- Proposition **31.2** — Comptes homologues (p. 112).
+- Proposition **31.3** — Effort et raideur sous dilatation linéaire (p. 112).
+
+**Q04 · Temps d’événement, spectre et résonance homologues** (R, § 31.4, p. 112)
+
+- Proposition **31.4** — Transport des gardes et des temps (p. 112).
+
+### 32. Marges critiques et récupération à grande charge (p. 114–116)
+
+Utiliser le modèle fractionnable à capacité fixée. Pour la divergence, déterminer si une coupe critique porte un stock strictement positif.
+
+**Q05 · Marge critique et coupes qui saturent les premières** (R, § 32.1, p. 114)
+
+- Théorème **32.1** — Excitation uniforme à ressources fixes (p. 114).
+
+**Q06 · Marge compatible avec une échéance de récupération** (R, § 32.2, p. 114)
+
+- Théorème **32.2** — Échéance T̄ > 0 (p. 114).
+
+**Q07 · Divergence critique : condition et coefficient exacts** (R, § 32.3, p. 115)
+
+- Théorème **32.3** — Pôle critique et cas sans divergence (p. 115).
+
+**Q08 · Ralentissement, sensibilité et marge robuste** (R, § 32.4, p. 116)
+
+- Proposition **32.4** — Régularité avant le seuil (p. 116).
+- Proposition **32.5** — Certificat conservateur sous bornes (p. 116).
+
+### 33. Réplication et préservation des possibilités de résolution (p. 117–118)
+
+Déclarer l’indépendance des ressources et le partage du travail pour la réplication. Pour les fluctuations, rendre explicites les covariances entre sources.
+
+**Q09 · Scalabilité homologue par réplication indépendante** (R, § 33.1, p. 117)
+
+- Théorème **33.1** — Réplication entière et partage libre (p. 117).
+
+**Q10 · Superposition de sources : fluctuations non homologues** (R, § 33.2, p. 118)
+
+- Proposition **33.2** — Variance de l’agrégation (p. 118).
+
+**Q11 · Équivalence et commutation avec la réplication** (R, § 33.3, p. 118)
+
+- Corollaire **33.3** — Une équivalence complète ne se perd pas par homothétie (p. 118).
+
+### 34. Exposants hétérogènes et transitions de goulot (p. 119–121)
+
+Fixer un graphe fini et des lois de puissance exactes à coefficients positifs. Traiter les égalités entre coupes actives et les dérivées unilatérales.
+
+**Q12 · Charge minimale et élasticités par coupe** (R, § 34.1, p. 119)
+
+- Complément — Dériver le logarithme du ratio sur chaque coupe. Identifier la différence des moyennes pondérées d’exposants, puis traiter le cas d’une coupe active unique.
+
+**Q13 · Exposant collectif dominant et frontière asymptotique** (R, § 34.2, p. 119)
+
+- Théorème **34.1** — Loi d’échelle dominante (p. 119).
+
+**Q14 · Nombre fini de changements de goulot** (R, § 34.3, p. 120)
+
+- Lemme **34.2** — Zéros d’une somme de puissances (p. 120).
+- Théorème **34.3** — Régimes de coupe en nombre fini (p. 120).
+
+**Q15 · Sensibilité aux ressources et amélioration de tous les goulots** (R, § 34.4, p. 120)
+
+- Proposition **34.4** — Dérivée directionnelle du pic optimal (p. 121).
+
+### 35. Interactions et défaut de composition d’échelle (p. 122–125)
+
+Rendre explicites l’interface de composition, les capacités partagées et les délais de lien. Pour la récupération, conserver la réserve après prise en compte du défaut.
+
+**Q16 · Composition covariante sous interface compatible** (T, § 35.1, p. 122)
+
+- Théorème **35.1** — Fermeture de la covariance par composition (p. 122).
+
+**Q17 · Défaut dynamique normalisé et budget de trajectoire** (R, § 35.2, p. 123)
+
+- Proposition **35.2** — Stabilité de la covariance approchée (p. 123).
+
+**Q18 · Distorsion capacitaire exacte et amplification près du seuil** (R, § 35.3, p. 123)
+
+- Théorème **35.3** — Certificat multiplicatif sharp par les signatures (p. 123).
+- Corollaire **35.4** — Défaut de capacité versus réserve de récupération (p. 124).
+
+**Q19 · Ressource d’interaction partagée et plafond de réplication** (R, § 35.4, p. 124)
+
+- Proposition **35.5** — Goulot partagé après réplication (p. 124).
+
+**Q20 · Délais et stocks d’interaction : condition de similitude** (R, § 35.5, p. 125)
+
+- Proposition **35.6** — Transport exact d’un retard (p. 125).
+
+### 36. Expériences d’échelle, réfutations et programme (p. 126–128)
+
+Instancier les coupes, les répliques et les changements de goulot dans les exemples d’échelle.
+
+**Q21 · Exemples calculables et contre-épreuves** (R, § 36.1, p. 126)
+
+- Cas à vérifier — Une marge de débit qui ne garantit pas une échéance.
+- Cas à vérifier — Réplication et ressource commune.
+- Cas à vérifier — Transition de goulot sans changement de topologie.
+- Cas à vérifier — Petite perte statique, grande pénalité dynamique.
+- Cas à vérifier — Temps, potentiel et interaction.
+
+**Q22 · Bilan scientifique et extensions encore ouvertes** (R + C, § 36.2, p. 127)
+
+- Complément — Rattacher la synthèse aux résultats des chapitres 31 à 35. Les trois extensions sont suivies comme programmes.
+- Programme ouvert **36.1** — Signature dynamique avec interaction (p. 127).
+- Programme ouvert **36.2** — Reconfiguration minimale sous budget (p. 128).
+- Programme ouvert **36.3** — Lois identifiées et garanties transférables (p. 128).
+
+### 37. Tensions typées et interprétation relative (p. 129–131)
+
+Fixer l’observable et les commandes disponibles sur chaque fibre. Pour l’enveloppe abstraite, prendre les commandes communes et couvrir tous les successeurs concrets.
+
+**T01 · Tension typée et réalisation d’une observation** (D, § 37.1, p. 129)
+
+- Définition **37.1** — Tension typée (p. 129).
+
+**T02 · Sémantique du système et déficit fonctionnel** (D + R, § 37.2, p. 130)
+
+- Définition **37.2** — Interprétation relative (p. 130).
+- Exemple **37.3** — Proximité sans possibilité de résolution (p. 130).
+
+**T03 · Fermeture exacte et abstraction ensembliste** (T, § 37.3, p. 130)
+
+- Complément — Formaliser aussi le contre-exemple de parité avec les états 2 et 4, la division entière par deux et les observations successives 1 et 0.
+- Proposition **37.4** — Critère de fermeture déterministe (p. 130).
+- Proposition **37.5** — Enveloppe sûre sans fermeture (p. 130).
+
+**T04 · Transport d’un potentiel et limite de la raideur** (R, § 37.4, p. 131)
+
+- Proposition **37.6** — Règle de chaîne de second ordre (p. 131).
+
+**T05 · Extension conservatrice et domaine des primitives** (D + R, § 37.5, p. 131)
+
+- Proposition **37.7** — Conservation par enrichissement descriptif (p. 131).
+
+### 38. Continuations et transferts de résolution (p. 132–134)
+
+Fixer l’horizon, la tâche et l’information. Pour 38.2, modèles et actions finis, observation complète, transitions non vides et états initiaux reliés. Pour 38.3, un même témoin assure relation et borne de coût.
+
+**T06 · Ensemble des continuations causales** (D, § 38.1, p. 132)
+
+- Définition **38.1** — Continuations de résolution (p. 132).
+
+**T07 · Raffinement unilatéral avec comptes** (T, § 38.2, p. 133)
+
+- Complément — Joindre un jeu à un pas où chaque issue possède une commande adaptée, mais aucune commande choisie avant l’issue ne gagne contre toutes les issues. Ce témoin vise l’inversion des quantificateurs.
+- Théorème **38.2** — Transfert causal sur horizon (p. 133).
+- Corollaire **38.3** — Consommations additives et préfixes (p. 133).
+
+**T08 · Préordre de transfert relatif à une tâche** (D + T, § 38.3, p. 134)
+
+- Définition **38.4** — Raffinement sémantique (p. 134).
+- Proposition **38.5** — Identité et composition (p. 134).
+
+### 39. Dominance des continuations et composition (p. 135–137)
+
+Conserver le coût du préfixe et les témoins de continuation. La monotonie en réserve et le produit indépendant ont chacun leurs propres hypothèses.
+
+**T09 · Élagage sous dominance des coûts complets** (T, § 39.1, p. 135)
+
+- Proposition **39.1** — Préservation de l’infimum (p. 135).
+
+**T10 · Dominance par réserve consommable** (T, § 39.2, p. 136)
+
+- Théorème **39.2** — Monotonie des résolutions (p. 136).
+- Exemple **39.3** — Même potentiel visible, continuations différentes (p. 136).
+
+**T11 · Composition indépendante et obstructions communes** (T + R, § 39.3, p. 137)
+
+- Complément — Tester le produit en présence d’une ressource commune qui invalide l’hypothèse d’indépendance.
+- Théorème **39.4** — Produit synchrone de raffinements (p. 137).
+
+### 40. Modes, substitutions et services gradués (p. 138–140)
+
+Déclarer les obligations résiduelles et le niveau de service. Sous commutation, vérifier aussi les transitions. Entre observations, inclure la sûreté du trajet si la durée est positive.
+
+**T12 · Réalisations modales et invariance** (D + T, § 40.1, p. 138)
+
+- Proposition **40.1** — Invariance sous changements de réalisation (p. 138).
+
+**T13 · Ordre des niveaux de service** (D + T, § 40.2, p. 138)
+
+- Proposition **40.2** — Monotonie du domaine de service (p. 139).
+
+**T14 · Concaténation sûre d’un transfert et d’un service** (T, § 40.3, p. 139)
+
+- Théorème **40.3** — Transfert puis continuation (p. 139).
+
+**T15 · Sélection viable et replanification** (T + R, § 40.4, p. 140)
+
+- Proposition **40.4** — Filtrage avant classement (p. 140).
+
+### 41. Exemples, vérifications et frontières de la v0.9 (p. 141–142)
+
+Extraire les calculs et contre-modèles reproductibles. Les données de portée, de latence, de freinage et d’énergie de la caméra sont des paramètres synthétiques.
+
+**T16 · Expériences relatives à une même représentation** (R, § 41.1, p. 141)
+
+- Cas à instancier — Catégorie et fonction.
+- Cas à instancier — Image et potentiel.
+- Cas à instancier — Position et accessibilité.
+- Cas à instancier — Caméra 30 MP vers 5 MP : exemple synthétique.
+
+**T17 · Protocole de vérification et contre-épreuves** (R, § 41.2, p. 142)
+
+- Complément — Comparer les prédécesseurs gagnants à l’énumération des politiques contingentes sur les petits jeux du manuscrit. Donner des contre-modèles pour la commande commune, les témoins de coût séparés, la ressource partagée et la sûreté entre observations.
+
+**T18 · Programme ouvert et critère de réussite** (C, § 41.3, p. 142)
+
+- Programme ouvert **41.1** — Fidélité et coût d’une abstraction (p. 142).
+- Programme ouvert **41.2** — Composition couplée et transfert approché (p. 142).
+- Programme ouvert **41.3** — Décision sous budget de calcul (p. 142).
+
+### 42. Prolongements de domaine (p. 143–145)
+
+En domaine continu, déclarer régularité et conditions au bord. En thermodynamique, préciser les conditions d’échange. Pour les réseaux de neurones, énoncer les bornes de perturbation couche par couche.
+
+**X01 · ST distribués et limite continue** (T, § 42.1, p. 143)
+
+- Proposition **42.1** — Dérivée variationnelle et dissipation, cas lisse (p. 143).
+
+**X02 · Énergie, entropie et disponibilité** (D + T, § 42.2, p. 143)
+
+- Proposition **42.2** — Disponibilité d’un système fermé à volume fixe (p. 144).
+
+**X03 · ANN et contrats de perturbation** (C + R conditionnel, § 42.3, p. 144)
+
+- Proposition **42.3** — Composition de gains de couches (p. 144).
+- Programme ouvert **42.4** — Tension informationnelle identifiable (p. 144).
+
+**X04 · Représentabilité utile et universalité restreinte** (C, § 42.4, p. 145)
+
+- Définition **42.5** — Représentation utile pour une tâche (p. 145).
+- Programme ouvert **42.6** — Classes de représentabilité (p. 145).
+
+### 43. Exemples canoniques et vérifications chiffrées (p. 146–149)
+
+Reproduire les exemples canoniques avec unités, hypothèses de service et conditions initiales. Distinguer les valeurs exactes des approximations numériques.
+
+**§ 43.1 · Ressort : travail, conversion et dissipation**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 43.2 · RLC : modes, phase et seuil**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 43.3 · File réfléchie et bilan des rejets**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 43.4 · Service hiérarchique : quatre workers, deux régions**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 43.5 · Réduction à mémoire : exemple à deux états**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+**§ 43.6 · Statistiques : même histogramme, maxima différents**
+
+- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+
+### 44. Noyau opérationnel, héritage et programme (p. 150–154)
+
+Ce chapitre rassemble les résultats antérieurs et leurs limites. Il sert à contrôler la correspondance finale entre les primitives, les preuves et les questions ouvertes.
+
+## Contrôle du périmètre
+
+Les 195 résultats numérotés sont accompagnés de 28 définitions, 9 axiomes de modélisation, 8 exemples numérotés, 3 conjectures et 14 programmes de recherche numérotés. Les exemples sans numéro et les compléments figurent sous la rubrique concernée. Les 176 identifiants se répartissent en A01–A06, B01–B08, C01–C08, D01–D08, E01–E08, F01–F06, G01–G06, H01–H06, X01–X04, S01–S27, I01–I17, M01–M04, V01–V04, Z01–Z24, Q01–Q22 et T01–T18.
+
+Source de référence — *Théorie des Systèmes Tensionnels, Formulation canonique v0.9*. La pagination indiquée est celle imprimée dans le manuscrit. Empreinte SHA-256 du PDF fourni :
+
+`245b049a46235e7ba7900ac8e10897e1e9a9b701cfada0e2206670a091ed554a`

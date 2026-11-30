@@ -1,0 +1,11 @@
+name = "tst-lean-evaluation"
+version = "0.1.0"
+defaultTargets = ["TST"]
+
+[[lean_lib]]
+name = "TST"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
