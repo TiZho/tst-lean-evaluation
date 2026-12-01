@@ -4,11 +4,23 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Le lot 1 du découpage en 18 lots couvre trois résultats vérifiés avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 et 2 couvrent huit résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
 - Proposition 37.7 — [conservation par enrichissement descriptif](TST/Enrichment.lean).
+- Théorème 20.1 — [caractérisation à horizon fini, point fixe maximal et politique stationnaire](TST/Viability.lean).
+- Théorème 20.3 — [atteinte, maintien et rang minimal de récupération](TST/Recovery.lean).
+- Théorème 20.5 — [exactitude et point fixe de la récurrence sur les états d’information](TST/Belief.lean).
+- Théorème 20.6 — [transfert causal par simulation et maintien d’un invariant](TST/Simulation.lean).
+- Proposition 37.5 — [sûreté et cible sous une enveloppe d’observation](TST/Envelope.lean).
+
+### Découpage du lot 2
+
+| Partie | Résultats numérotés | État |
+|---|---|---|
+| A · État observé | 20.1 (V01) et 20.3 (V02), avec les exemples 20.2 et 20.4 | Vérifiée |
+| B · Information partielle et abstraction | 20.5 (V03), 20.6 (V04) et 37.5 (T03) | Vérifiée |
 
 ## Parcours vers le transfert causal (lots 1 à 3)
 

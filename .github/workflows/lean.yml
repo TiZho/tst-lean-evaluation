@@ -17,6 +17,6 @@ jobs:
           use-mathlib-cache: "false"
           use-github-cache: "false"
       - name: Récupérer les modules mathlib utilisés
-        run: lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.Field.Basic Mathlib.Basic.ExistsUnique
+        run: lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.Field.Basic Mathlib.Basic.ExistsUnique Mathlib.Data.Finset.Card Mathlib.Data.Nat.Find Mathlib.Data.Fintype.Prod Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Union
       - name: Vérifier les preuves
         run: lake build --wfail
