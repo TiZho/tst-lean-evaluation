@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 3 couvrent 18 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 4 couvrent 29 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -15,6 +15,7 @@
 - Théorème 20.6 — [transfert causal par simulation et maintien d’un invariant](TST/Simulation.lean).
 - Proposition 37.5 — [sûreté et cible sous une enveloppe d’observation](TST/Envelope.lean).
 - Lot 3 — les dix résultats des chapitres 38 à 40 sont reliés ci-dessous à leurs preuves et regroupés dans le [bilan du lot 3](README.md#lot-3).
+- Lot 4 — les onze résultats des chapitres 2 et 3 figurent dans le [bilan du lot 4](README.md#lot-4).
 
 ### Découpage du lot 2
 
@@ -64,7 +65,7 @@ Fixer un canal homogène, une même fenêtre et le registre des sauts. La positi
 **A01 · État, stocks et potentiel** (D + R, § 2.1, p. 4)
 
 - Définition **2.1** — Application de stocks (p. 4).
-- Proposition **2.2** — Compatibilité exacte (p. 4).
+- Proposition **2.2** — Compatibilité exacte (p. 4). [Preuve Lean](TST/StockAccounting.lean).
 
 **§ 2.2 · Alpha et son contrat de signe**
 
@@ -73,17 +74,17 @@ Fixer un canal homogène, une même fenêtre et le registre des sauts. La positi
 
 **A02 · Unités et conventions de flux** (R, § 2.3, p. 5)
 
-- Proposition **2.5** — Invariance dimensionnelle et non-invariance au transit (p. 5).
+- Proposition **2.5** — Invariance dimensionnelle et non-invariance au transit (p. 5). [Preuve Lean](TST/StockAccounting.lean).
 
 **A03 · Productions, pertes et sauts** (D + R, § 2.4, p. 5)
 
 - Définition **2.6** — Registre complet (p. 5).
-- Lemme **2.7** — Annulation interne (p. 5).
+- Lemme **2.7** — Annulation interne (p. 5). [Preuve Lean](TST/StockAccounting.lean).
 
 **A04 · Exposition et évolution de la criticité** (D + R, § 2.5, p. 6)
 
 - Définition **2.8** — Exposition à la résolution (p. 6).
-- Théorème **2.9** — Pont bilan–capacité (p. 6).
+- Théorème **2.9** — Pont bilan–capacité (p. 6). [Preuve Lean](TST/StockAccounting.lean).
 
 **A05 · Résolution comptable et succès fonctionnel** (D + R, § 2.6, p. 6)
 
@@ -91,7 +92,7 @@ Fixer un canal homogène, une même fenêtre et le registre des sauts. La positi
 
 **A06 · Canaux vectoriels et ordre partiel** (D + R, § 2.7, p. 7)
 
-- Proposition **2.11** — Perte par scalarisation (p. 7).
+- Proposition **2.11** — Perte par scalarisation (p. 7). [Preuve Lean](TST/StockAccounting.lean).
 
 ### 3. Noyau potentiel et résultats hérités (p. 8–10)
 
@@ -99,21 +100,21 @@ Préciser la régularité des champs, l’antisymétrie de J, la positivité de 
 
 **§ 3.1 · Réalisation port-hamiltonienne**
 
-- Théorème **3.1** — Identité de stockage et passivité (p. 8).
+- Théorème **3.1** — Identité de stockage et passivité (p. 8). [Preuve Lean](TST/PortHamiltonian.lean).
 
 **§ 3.2 · Stabilité et composition**
 
-- Théorème **3.2** — Stabilité dissipative locale (p. 8).
-- Théorème **3.3** — Composition de ports conservatifs (p. 9).
+- Théorème **3.2** — Stabilité dissipative locale (p. 8). [Preuve Lean](TST/DissipativeStability.lean).
+- Théorème **3.3** — Composition de ports conservatifs (p. 9). [Preuve Lean](TST/PortHamiltonian.lean).
 
 **§ 3.3 · Raideurs, modes et linéarisation corrigée**
 
-- Lemme **3.4** — Décomposition locale (p. 9).
-- Proposition **3.5** — Linéarisation d’un régime alimenté (p. 9).
+- Lemme **3.4** — Décomposition locale (p. 9). [Preuve Lean](TST/EnergyModes.lean).
+- Proposition **3.5** — Linéarisation d’un régime alimenté (p. 9). [Preuve Lean](TST/PortHamiltonian.lean).
 
 **§ 3.4 · Résultante vectorielle et non-normalité**
 
-- Lemme **3.6** — Cohérence vectorielle (p. 10).
+- Lemme **3.6** — Cohérence vectorielle (p. 10). [Preuve Lean](TST/EnergyModes.lean).
 
 ### 4. Taxonomie des interconnexions (p. 11–13)
 

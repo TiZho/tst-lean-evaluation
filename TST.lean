@@ -19,3 +19,7 @@ public import TST.Product
 public import TST.Services
 public import TST.Handoff
 public import TST.ContinuationExamples
+public import TST.StockAccounting
+public import TST.PortHamiltonian
+public import TST.DissipativeStability
+public import TST.EnergyModes

@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 3 couvrent 18 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 4 couvrent 29 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -44,6 +44,21 @@ Les définitions 38.1 et 38.4 fixent les politiques causales sur un horizon disc
 
 L’exemple 39.3 reprend les deux arrivées possibles de la file. À charge initiale 2, une réserve de 4 permet une récupération robuste en deux pas avec arrêt à la cible. Une réserve nulle l’empêche. Trois contre-épreuves portent sur l’anticipation de la perturbation, les témoins d’état et de coût incompatibles et le partage d’une capacité entre deux serveurs. [Exemples du lot 3](TST/ContinuationExamples.lean)
 
+## Lot 4
+
+Les onze résultats de ce lot achèvent les chapitres 2 et 3. Le lemme 2.4, déjà vérifié au lot 1, intervient dans le calcul de l’exposition.
+
+| Manuscrit | Résultat vérifié |
+|---|---|
+| 2.2, 2.5 | La différentielle de l’application de stocks caractérise les débits compatibles. Un changement commun d’unité conserve le ratio. Un transit compensé conserve le bilan et fait tendre le ratio vers 1. [Comptabilité](TST/StockAccounting.lean) |
+| 2.7, 2.9, 2.11 | Les transferts internes s’annulent. Les poids conservés éliminent les conversions. Le pont bilan–capacité vaut à capacité fixe et sa correction est vérifiée à capacité variable. Le contre-exemple à deux canaux établit la perte d’information par scalarisation. [Comptabilité](TST/StockAccounting.lean) |
+| 3.1, 3.3 | L’antisymétrie annule la puissance interne et le gradient donne la dérivée du stockage. L’intégration du bilan donne l’inégalité de passivité, y compris pour un assemblage fini à ports internes conservatifs. [Ports et passivité](TST/PortHamiltonian.lean) |
+| 3.2 | Sur un domaine compact positivement invariant, les points limites forment un ensemble invariant sur lequel la dissipation est nulle. Si tout tel ensemble est contenu dans le singleton de l’équilibre, chaque trajectoire du domaine y converge. La positivité définie du stockage donne la stabilité de Lyapunov. [Stabilité dissipative](TST/DissipativeStability.lean) |
+| 3.4, 3.6 | Le théorème spectral fournit les raideurs positives, les énergies modales et les bornes d’amplitude. Le développement du carré de la résultante donne les termes croisés. L’indice de cohérence est compris entre 0 et le nombre de vecteurs lorsque son dénominateur est positif. [Modes et cohérence](TST/EnergyModes.lean) |
+| 3.5 | À entrée constante, la dérivée du champ comprend les variations de l’opérateur interne et du couplage aux ports. La preuve donne aussi les deux cas de réduction à $(J-R)K$. [Linéarisation](TST/PortHamiltonian.lean) |
+
+Pour 3.2, le semi-flot continu des solutions sur le sous-niveau compact est une donnée du modèle Lean. L’existence de ce semi-flot à partir d’un champ localement lipschitzien relève de la théorie des équations différentielles. La preuve établit l’invariance de l’ensemble limite pour chaque durée positive, la convergence et le passage à l’espace ambiant lorsque l’équilibre est intérieur.
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
@@ -55,7 +70,7 @@ export PATH="$PWD/.lake/toolchains/lean-4.36.0/bin:$PATH"
 Depuis la racine du dépôt, ces commandes récupèrent les dépendances compilées puis vérifient les preuves en traitant les avertissements comme des erreurs.
 
 ```sh
-lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.Field.Basic Mathlib.Basic.ExistsUnique Mathlib.Data.Finset.Card Mathlib.Data.Nat.Find Mathlib.Data.Fintype.Prod Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Union Mathlib.Algebra.Order.Archimedean.Real.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Set.Finite.Lemmas Mathlib.Logic.Relation Mathlib.Data.Finset.Prod
+awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib[.]/ {print $3}' TST/*.lean | sort -u | xargs lake exe cache get
 lake build --wfail
 ```
 

@@ -17,6 +17,7 @@ jobs:
           use-mathlib-cache: "false"
           use-github-cache: "false"
       - name: Récupérer les modules mathlib utilisés
-        run: lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.Field.Basic Mathlib.Basic.ExistsUnique Mathlib.Data.Finset.Card Mathlib.Data.Nat.Find Mathlib.Data.Fintype.Prod Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Union Mathlib.Algebra.Order.Archimedean.Real.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Set.Finite.Lemmas Mathlib.Logic.Relation Mathlib.Data.Finset.Prod
+        run: |
+          awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib[.]/ {print $3}' TST/*.lean | sort -u | xargs lake exe cache get
       - name: Vérifier les preuves
         run: lake build --wfail
