@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 et 2 couvrent huit des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 3 couvrent 18 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -25,6 +25,25 @@ L’exemple 20.2 vérifie l’effet de l’ordre de choix de la commande et de l
 
 La simulation utilise une mémoire mise à jour par la commande effectuée et la nouvelle observation. La preuve transporte le même horizon et vérifie aussi la légalité des commandes concrètes. Pour la proposition 37.5, l’observation courante suffit comme mémoire. Les garanties en temps discret portent sur les instants observés. Les contre-exemples vérifient le blocage de deux états exigeant des commandes incompatibles et une excursion polynomiale entre deux extrémités sûres. [Contre-exemples](TST/ObservationExamples.lean)
 
+## Lot 3
+
+Les définitions 38.1 et 38.4 fixent les politiques causales sur un horizon discret, leurs exécutions et la comparaison de leurs coûts. Une histoire enregistre chaque commande et son état d’arrivée. [Continuations](TST/Continuations.lean)
+
+| Manuscrit | Résultat vérifié |
+|---|---|
+| 38.2 | Le certificat local construit une politique de la réalisation pour tout horizon fini. Elle peut utiliser un alphabet de commandes différent de celui de la référence. Le transfert s’applique aux propriétés de trace reconnues par un moniteur exact. [Transfert causal](TST/Refinement.lean) |
+| 38.3 | Une même histoire source conserve la relation terminale et majore toutes les coordonnées du coût de l’histoire réalisée. La borne inclut les préfixes et, sous une comparaison terminale explicite, les coûts de fin. [Comptes additifs](TST/Refinement.lean) |
+| 38.5 | Identité, composition et équivalence par raffinement mutuel à tâche fixée. Le théorème `local_refines` relie le certificat de 38.2–38.3 à ce préordre pour les tâches d’atteinte sûre avec coûts et étiquettes terminales. [Préordre](TST/TaskOrder.lean) |
+| 39.1 | L’élagage préserve la non-vacuité et l’infimum de tout objectif monotone sur les coûts complets. Dans le cas fini non vide, un plan retenu atteint le minimum original. [Dominance](TST/Dominance.lean) |
+| 39.2 | Une réserve supplémentaire préserve les résolutions et les bornes de coûts lorsque les commandes sont monotones en réserve et les dépenses indépendantes de la réserve. La variante en observation partielle demande un maintien causal du couplage des réserves. [Réserve](TST/Reserve.lean) |
+| 39.4 | Les certificats locaux se composent pour des actions librement combinables, des transitions indépendantes et une cible produit au même horizon. Les coûts compatibles se somment sur une famille finie. [Produit synchrone](TST/Product.lean) |
+| 40.1 | Flots locaux invariants et resets respectant leurs gardes préservent les domaines modaux. Sur l’horizon d’existence, chaque point visité doit être accessible par un nombre fini de segments et de sauts. [Modes](TST/Services.lean) |
+| 40.2 | Affaiblir la spécification de service tout en gardant les contraintes protégées conserve la politique gagnante pour tous les états compatibles. [Services gradués](TST/Services.lean) |
+| 40.3 | La politique composée suit le transfert jusqu’à son arrêt observable. Elle choisit alors une continuation commune aux états cachés compatibles, sous le contrat résiduel issu de l’histoire entière. [Transfert puis service](TST/Handoff.lean) |
+| 40.4 | Tout choix parmi les commandes admises préserve l’invariant, quelle que soit la règle de classement. Le filtre vérifie aussi la sûreté des états intermédiaires de la transition. [Filtrage](TST/Services.lean) |
+
+L’exemple 39.3 reprend les deux arrivées possibles de la file. À charge initiale 2, une réserve de 4 permet une récupération robuste en deux pas avec arrêt à la cible. Une réserve nulle l’empêche. Trois contre-épreuves portent sur l’anticipation de la perturbation, les témoins d’état et de coût incompatibles et le partage d’une capacité entre deux serveurs. [Exemples du lot 3](TST/ContinuationExamples.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
@@ -36,7 +55,7 @@ export PATH="$PWD/.lake/toolchains/lean-4.36.0/bin:$PATH"
 Depuis la racine du dépôt, ces commandes récupèrent les dépendances compilées puis vérifient les preuves en traitant les avertissements comme des erreurs.
 
 ```sh
-lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.Field.Basic Mathlib.Basic.ExistsUnique Mathlib.Data.Finset.Card Mathlib.Data.Nat.Find Mathlib.Data.Fintype.Prod Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Union
+lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.Field.Basic Mathlib.Basic.ExistsUnique Mathlib.Data.Finset.Card Mathlib.Data.Nat.Find Mathlib.Data.Fintype.Prod Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Union Mathlib.Algebra.Order.Archimedean.Real.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Set.Finite.Lemmas Mathlib.Logic.Relation Mathlib.Data.Finset.Prod
 lake build --wfail
 ```
 

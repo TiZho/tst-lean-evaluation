@@ -10,3 +10,12 @@ public import TST.Belief
 public import TST.Simulation
 public import TST.Envelope
 public import TST.ObservationExamples
+public import TST.Continuations
+public import TST.Refinement
+public import TST.TaskOrder
+public import TST.Dominance
+public import TST.Reserve
+public import TST.Product
+public import TST.Services
+public import TST.Handoff
+public import TST.ContinuationExamples

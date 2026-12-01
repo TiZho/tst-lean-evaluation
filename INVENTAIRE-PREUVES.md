@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 et 2 couvrent huit résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 3 couvrent 18 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -14,6 +14,7 @@
 - Théorème 20.5 — [exactitude et point fixe de la récurrence sur les états d’information](TST/Belief.lean).
 - Théorème 20.6 — [transfert causal par simulation et maintien d’un invariant](TST/Simulation.lean).
 - Proposition 37.5 — [sûreté et cible sous une enveloppe d’observation](TST/Envelope.lean).
+- Lot 3 — les dix résultats des chapitres 38 à 40 sont reliés ci-dessous à leurs preuves et regroupés dans le [bilan du lot 3](README.md#lot-3).
 
 ### Découpage du lot 2
 
@@ -1039,18 +1040,18 @@ Fixer l’horizon, la tâche et l’information. Pour 38.2, modèles et actions 
 
 **T06 · Ensemble des continuations causales** (D, § 38.1, p. 132)
 
-- Définition **38.1** — Continuations de résolution (p. 132).
+- Définition **38.1** — [Continuations de résolution](TST/Continuations.lean) (p. 132).
 
 **T07 · Raffinement unilatéral avec comptes** (T, § 38.2, p. 133)
 
-- Complément — Joindre un jeu à un pas où chaque issue possède une commande adaptée, mais aucune commande choisie avant l’issue ne gagne contre toutes les issues. Ce témoin vise l’inversion des quantificateurs.
-- Théorème **38.2** — Transfert causal sur horizon (p. 133).
-- Corollaire **38.3** — Consommations additives et préfixes (p. 133).
+- Complément — [Jeu vérifié](TST/ContinuationExamples.lean) à un pas où chaque issue possède une commande adaptée, mais aucune commande choisie avant l’issue ne gagne contre toutes les issues. Ce témoin vise l’inversion des quantificateurs.
+- Théorème **38.2** — [Transfert causal sur horizon](TST/Refinement.lean) (p. 133).
+- Corollaire **38.3** — [Consommations additives et préfixes](TST/Refinement.lean) (p. 133).
 
 **T08 · Préordre de transfert relatif à une tâche** (D + T, § 38.3, p. 134)
 
-- Définition **38.4** — Raffinement sémantique (p. 134).
-- Proposition **38.5** — Identité et composition (p. 134).
+- Définition **38.4** — [Raffinement sémantique](TST/TaskOrder.lean) (p. 134).
+- Proposition **38.5** — [Identité et composition](TST/TaskOrder.lean) (p. 134).
 
 ### 39. Dominance des continuations et composition (p. 135–137)
 
@@ -1058,17 +1059,17 @@ Conserver le coût du préfixe et les témoins de continuation. La monotonie en 
 
 **T09 · Élagage sous dominance des coûts complets** (T, § 39.1, p. 135)
 
-- Proposition **39.1** — Préservation de l’infimum (p. 135).
+- Proposition **39.1** — [Préservation de l’infimum](TST/Dominance.lean) (p. 135).
 
 **T10 · Dominance par réserve consommable** (T, § 39.2, p. 136)
 
-- Théorème **39.2** — Monotonie des résolutions (p. 136).
-- Exemple **39.3** — Même potentiel visible, continuations différentes (p. 136).
+- Théorème **39.2** — [Monotonie des résolutions](TST/Reserve.lean) (p. 136).
+- Exemple **39.3** — [Même potentiel visible, continuations différentes](TST/ContinuationExamples.lean) (p. 136).
 
 **T11 · Composition indépendante et obstructions communes** (T + R, § 39.3, p. 137)
 
-- Complément — Tester le produit en présence d’une ressource commune qui invalide l’hypothèse d’indépendance.
-- Théorème **39.4** — Produit synchrone de raffinements (p. 137).
+- Complément — [Contre-exemple vérifié](TST/ContinuationExamples.lean) de deux serveurs dont la capacité commune empêche le raffinement produit.
+- Théorème **39.4** — [Produit synchrone de raffinements](TST/Product.lean) (p. 137).
 
 ### 40. Modes, substitutions et services gradués (p. 138–140)
 
@@ -1076,19 +1077,19 @@ Déclarer les obligations résiduelles et le niveau de service. Sous commutation
 
 **T12 · Réalisations modales et invariance** (D + T, § 40.1, p. 138)
 
-- Proposition **40.1** — Invariance sous changements de réalisation (p. 138).
+- Proposition **40.1** — [Invariance sous changements de réalisation](TST/Services.lean) (p. 138).
 
 **T13 · Ordre des niveaux de service** (D + T, § 40.2, p. 138)
 
-- Proposition **40.2** — Monotonie du domaine de service (p. 139).
+- Proposition **40.2** — [Monotonie du domaine de service](TST/Services.lean) (p. 139).
 
 **T14 · Concaténation sûre d’un transfert et d’un service** (T, § 40.3, p. 139)
 
-- Théorème **40.3** — Transfert puis continuation (p. 139).
+- Théorème **40.3** — [Transfert puis continuation](TST/Handoff.lean) (p. 139).
 
 **T15 · Sélection viable et replanification** (T + R, § 40.4, p. 140)
 
-- Proposition **40.4** — Filtrage avant classement (p. 140).
+- Proposition **40.4** — [Filtrage avant classement](TST/Services.lean) (p. 140).
 
 ### 41. Exemples, vérifications et frontières de la v0.9 (p. 141–142)
 
