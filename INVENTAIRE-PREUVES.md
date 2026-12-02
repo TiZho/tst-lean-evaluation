@@ -21,6 +21,7 @@
 - Lot 6b — les huit résultats 6.10, 6.11, 19.1 et 19.3 à 19.7 figurent dans le [bilan du lot 6b](README.md#lot-6b).
 - Lot 7 — les dix-neuf résultats des chapitres 7, 9, 10 et 37 figurent dans le [bilan du lot 7](README.md#lot-7).
 - Lot 8 — neuf résultats vérifiés et une preuve partielle de 8.5, exclue du total, figurent dans le [bilan du lot 8](README.md#lot-8).
+- Lot 9a — [cas à deux bruits de 8.5](README.md#lot-9a), sans changement du total.
 
 ### Découpage du lot 2
 
@@ -277,7 +278,7 @@ Fixer la fenêtre, la loi des volumes et les dénominateurs. Garder les hypothè
 
 **E06 · Bilan stochastique** (T + R, § 8.6, p. 28)
 
-- Théorème **8.5** — Correction d’Itô (p. 28). [Preuve partielle sous hypothèses de convergence](TST/Generator.lean).
+- Théorème **8.5** — Correction d’Itô (p. 28). [Preuve sous hypothèses de convergence](TST/Generator.lean) et [bilan stochastique à deux bruits](TSTIto.lean). Partiel dans la généralité du manuscrit.
 
 **E07 · Premier franchissement probabiliste** (T, § 8.7, p. 28)
 

@@ -139,9 +139,17 @@ Neuf résultats des chapitres 8 et 11 sont vérifiés. Le théorème 8.5 est par
 
 Pour **8.2**, le TCL bivarié est une hypothèse. La preuve utilise une moyenne limite du dénominateur strictement positive. Lean attribue zéro au quotient si le dénominateur empirique est nul. La preuve de convergence se restreint aux ouverts où il est non nul.
 
-Pour **8.5**, `ito_path` démontre le bilan à partir des limites des sommes de gradient et de Hessienne et d’une borne d’oscillation cumulée tendant vers zéro. `diffusion_trace` identifie la contraction matricielle. `mean_rate` utilise un bruit centré, l’échange des intégrales et la continuité de la dérive moyenne. Il reste à établir ces limites pour une diffusion brownienne multidimensionnelle, en identifiant l’intégrale stochastique et la variation quadratique à partir de l’équation de diffusion.
+Pour **8.5**, `ito_path` démontre le bilan à partir des limites des sommes de gradient et de Hessienne et d’une borne d’oscillation cumulée tendant vers zéro. `diffusion_trace` identifie la contraction matricielle. `mean_rate` utilise un bruit centré, l’échange des intégrales et la continuité de la dérive moyenne. Le lot 9a donne une preuve stochastique distincte pour deux bruits.
 
 Pour **8.6**, la formule de Dynkin aux temps tronqués, l’intégrabilité du temps de sortie et la disparition en moyenne du terme de frontière sont supposées. Pour **8.7**, le processus est adapté, les facteurs exponentiels des incréments sont intégrables et la borne conditionnelle est prévisible. L’intégrabilité du capital est démontrée par localisation. Pour **11.2**, la loi conditionnelle de la cible sachant les données est fournie. Les conjectures 11.3, 11.4 et 11.7 restent ouvertes.
+
+## Lot 9a
+
+[Le théorème `ito_two`](TSTIto.lean) établit le bilan intégré de 8.5 presque sûrement à un horizon fixé. L’état a une dimension finie quelconque. Pour la diffusion du manuscrit, prendre comme dérive la valeur de F le long de la trajectoire et comme amplitudes les deux colonnes de Σ. `two_trace` conserve les termes croisés entre coordonnées, même lorsque les deux bruits sont indépendants.
+
+La preuve utilise [la formule de Granville Gu dans MathFin](https://github.com/formal-applied-math/formal-mathfin/blob/0804cdc4445fe192803833057feed2542edd59e1/MathFin/Probability/Brownian/Ito/Filtered/CommonItoFormula.lean). Elle suppose deux browniens indépendants à trajectoires continues sur une filtration commune, avec leurs accroissements futurs conjointement indépendants du passé. La solution continue adaptée, issue d’un état déterministe, est donnée sous forme intégrale (`ItoProc`). La dérive est continue presque sûrement et les amplitudes continues adaptées admettent des représentants prévisibles de carré intégrable. Le gradient et la Hessienne de H sont bornés et la Hessienne est uniformément continue (`ItoTest`). Aucune limite de sommes stochastiques n’est supposée.
+
+**8.5 reste partiel.** Le cas général demande un nombre fini arbitraire de bruits, la localisation pour H de classe C² et le raccordement à la formule en espérance. Même le stockage quadratique du manuscrit a un gradient non borné.
 
 ## Reproduire la vérification
 
@@ -151,16 +159,19 @@ Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-t
 export PATH="$PWD/.lake/toolchains/lean-4.36.0/bin:$PATH"
 ```
 
-Depuis la racine du dépôt, ces commandes récupèrent les dépendances compilées puis vérifient les preuves en traitant les avertissements comme des erreurs.
+Depuis la racine du dépôt, ces commandes récupèrent les dépendances compilées puis vérifient les preuves en traitant les avertissements du projet comme des erreurs.
 
 ```sh
-awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib[.]/ {print $3}' TST/*.lean | sort -u | xargs lake exe cache get
-lake build --wfail
+lake env lean --version
+python3 scripts/mathlib-imports.py | xargs lake exe cache get
+lake build TST --wfail
+lake build TSTIto
+lake env lean scripts/AuditIto.lean
 ```
 
 Pour revérifier les déclarations du projet et de ses dépendances dans un environnement vierge du noyau, exécuter `LEAN_NUM_THREADS=2 lake env leanchecker --fresh -v TST`.
 
-Le module `TST` importe tous les modules du projet. Pour examiner les axiomes utilisés par une preuve depuis Lean, employer par exemple le fragment suivant.
+Le module `TST` couvre les lots 1 à 8. Pour le lot 9a, importer `TSTIto` et remplacer `TST` par `TSTIto` dans la commande du noyau. BrownianMotion contient des déclarations inachevées. L’[audit](scripts/AuditIto.lean) contrôle les dépendances transitives de la formule importée et des trois théorèmes locaux. Seuls `propext`, `Classical.choice` et `Quot.sound` sont admis. Pour examiner les axiomes utilisés par une preuve depuis Lean, employer par exemple le fragment suivant.
 
 ```lean
 import TST

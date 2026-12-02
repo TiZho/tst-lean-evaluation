@@ -1,11 +1,20 @@
 name = "tst-lean-evaluation"
 version = "0.1.0"
-defaultTargets = ["TST"]
+defaultTargets = ["TST", "TSTIto"]
 
 [[lean_lib]]
 name = "TST"
+
+[[lean_lib]]
+name = "TSTIto"
+leanOptions = { warningAsError = true }
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
+
+[[require]]
+name = "MathFin"
+git = "https://github.com/formal-applied-math/formal-mathfin"
+rev = "0804cdc4445fe192803833057feed2542edd59e1"

@@ -18,6 +18,12 @@ jobs:
           use-github-cache: "false"
       - name: Récupérer les modules mathlib utilisés
         run: |
-          awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib[.]/ {print $3}' TST/*.lean | sort -u | xargs lake exe cache get
+          lake env lean --version
+          python3 scripts/mathlib-imports.py > "$RUNNER_TEMP/tst-imports"
+          xargs lake exe cache get < "$RUNNER_TEMP/tst-imports"
       - name: Vérifier les preuves
-        run: lake build --wfail
+        run: lake build TST --wfail
+      - name: Vérifier Itô et contrôler ses axiomes
+        run: |
+          lake build TSTIto
+          lake env lean scripts/AuditIto.lean
