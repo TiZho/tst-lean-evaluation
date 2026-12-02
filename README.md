@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 5 et le sous-lot 6a couvrent 50 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 6 couvrent 58 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -77,7 +77,7 @@ Pour **5.9**, la connexité est exprimée par l’hypothèse que le noyau du lap
 
 ## Lot 6
 
-Le sous-lot **6a** couvre huit résultats sur la réduction exacte et la sécurité. Le sous-lot **6b** reste à formaliser. Il regroupe les huit résultats sur les erreurs de réduction, de mémoire et de franchissement (6.10, 6.11, 19.1 et 19.3 à 19.7).
+Le sous-lot **6a** couvre huit résultats sur la réduction exacte et la sécurité. Le sous-lot **6b** couvre les huit résultats sur les erreurs de réduction, de mémoire et de franchissement (6.10, 6.11, 19.1 et 19.3 à 19.7).
 
 | Résultats du 6a | Preuves | Portée |
 | --- | --- | --- |
@@ -90,6 +90,21 @@ Le sous-lot **6a** couvre huit résultats sur la réduction exacte et la sécuri
 Pour **6.4**, les contraintes fermées des modules sont exprimées dans l’espace commun. On suppose que la tangence à chaque contrainte implique la tangence à leur intersection. Sur chaque segment, on utilise une borne de Lipschitz en état uniforme en temps sur chaque boule. La régularité locale conjointe du champ suffit à obtenir cette borne en dimension finie. Lean démontre que la distance à l’ensemble sûr reste nulle, puis traite tout enchaînement fini de segments et de sauts sûrs. Cela couvre chaque instant d’une trajectoire sans accumulation de sauts.
 
 Pour **6.5**, chaque paire admissible d’état et d’entrée doit pouvoir initialiser une trajectoire de durée strictement positive. L’unicité de la trajectoire réduite est une hypothèse. Pour **6.9**, les répartitions (300, 140) et (320, 120) donnent la même charge totale pour deux capacités de 300. La première atteint une limite et la seconde la dépasse.
+
+### Lot 6b
+
+| Résultats | Preuves | Portée |
+| --- | --- | --- |
+| 6.10, 6.11, 19.6, 19.7 | [ReductionError](TST/ReductionError.lean) | Erreur de projection, existence et localisation des zéros, marges de garde et sensibilité du ratio. |
+| 19.1 et exemple 19.2 | [MemoryError](TST/MemoryError.lean) | Résidu des deux convolutions sur une même histoire, erreur d’initialisation et contre-exemple du noyau constant. |
+| 19.3 | [HistoryError](TST/HistoryError.lean) | Comparaison uniforme sur le passé avec gain de Volterra et résidu borné presque partout. |
+| 19.4, 19.5 | [ContractionError](TST/ContractionError.lean) | Contraction en métrique constante, borne spectrale et champ dissipatif. |
+
+Pour **6.11**, la borne δ/v vaut dans la zone de transversalité. Elle ne permet pas d’exclure un zéro antérieur hors de cette zone. Pour **19.3**, la donnée est l’équation intégrale de la différence des deux solutions à commande commune. Le gain est la norme de A augmentée de l’intégrale de la norme du noyau conservé. La fonction `gronwallBound` inclut le cas de gain nul.
+
+Pour **19.4–19.5**, le produit scalaire de l’espace encode la métrique P. Le maintien dans le domaine convexe est supposé. Avec P = R⁻¹, le produit ⟪v, Rw⟫ représente le produit euclidien. La preuve utilise les bornes quadratiques de mobilité et de Hessienne dans ces coordonnées.
+
+**Complément hors inventaire.** Pour une erreur locale de sortie majorée par A exp(−γh) et une erreur globale vérifiant e ≤ erreur locale + ge, `loop_window` garantit e ≤ η dès que h ≥ max(0, log(A/(η(1−g)))/γ), avec g < 1 et A, γ, η strictement positifs. Le seul résidu de 19.1 ne suffit pas à établir l’hypothèse de sortie. Cette fenêtre est suffisante, sa minimalité reste ouverte.
 
 ## Reproduire la vérification
 

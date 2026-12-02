@@ -34,3 +34,7 @@ public import TST.BoundaryContracts
 public import TST.Projection
 public import TST.Memory
 public import TST.Relaxation
+public import TST.ReductionError
+public import TST.MemoryError
+public import TST.HistoryError
+public import TST.ContractionError

@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 5 et le sous-lot 6a couvrent 50 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 6 couvrent 58 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -18,6 +18,7 @@
 - Lot 4 — les onze résultats des chapitres 2 et 3 figurent dans le [bilan du lot 4](README.md#lot-4).
 - Lot 5 — les treize résultats des chapitres 4 et 5 figurent dans le [bilan du lot 5](README.md#lot-5).
 - Lot 6a — les huit résultats 6.2 à 6.9 figurent dans le [bilan du lot 6](README.md#lot-6).
+- Lot 6b — les huit résultats 6.10, 6.11, 19.1 et 19.3 à 19.7 figurent dans le [bilan du lot 6b](README.md#lot-6b).
 
 ### Découpage du lot 2
 
@@ -209,8 +210,8 @@ Fixer la partition et les stocks d’interaction. La projection dynamique requie
 
 **C08 · Budget d’erreur et événements** (R + T, § 6.8, p. 21)
 
-- Théorème **6.10** — Erreur de réduction sur un horizon (p. 21).
-- Proposition **6.11** — Erreur de temps sous transversalité (p. 21).
+- Théorème **6.10** — Erreur de réduction sur un horizon (p. 21). [Preuve Lean](TST/ReductionError.lean).
+- Proposition **6.11** — Erreur de temps sous transversalité (p. 21). [Preuve Lean](TST/ReductionError.lean).
 
 ### 7. Géométrie, modes et résonance (p. 22–25)
 
@@ -601,22 +602,22 @@ Fixer l’histoire, l’horizon, le noyau de mémoire, la norme et la marge de g
 
 **M01 · Résidu d’une mémoire tronquée** (R + T, § 19.1, p. 72)
 
-- Théorème **19.1** — Borne du résidu sur une même histoire (p. 72).
-- Exemple **19.2** — Absence de décroissance (p. 73).
+- Théorème **19.1** — Borne du résidu sur une même histoire (p. 72). [Preuve Lean](TST/MemoryError.lean).
+- Exemple **19.2** — Absence de décroissance (p. 73). [Preuve Lean](TST/MemoryError.lean).
 
 **M02 · Du résidu de mémoire à l’erreur de trajectoire** (T, § 19.2, p. 73)
 
-- Théorème **19.3** — Comparaison sur un horizon déclaré (p. 73).
+- Théorème **19.3** — Comparaison sur un horizon déclaré (p. 73). [Preuve Lean](TST/HistoryError.lean).
 
 **M03 · Contraction et budgets d’erreur persistante** (T + R, § 19.3, p. 73)
 
-- Théorème **19.4** — Comparaison dans une métrique constante (p. 73).
-- Corollaire **19.5** — Sous-classe dissipative (p. 74).
+- Théorème **19.4** — Comparaison dans une métrique constante (p. 73). [Preuve Lean](TST/ContractionError.lean).
+- Corollaire **19.5** — Sous-classe dissipative (p. 74). [Preuve Lean](TST/ContractionError.lean).
 
 **M04 · Transfert vers sorties, gardes et alpha** (R, § 19.4, p. 74)
 
-- Proposition **19.6** — Marges de sortie et de garde (p. 74).
-- Proposition **19.7** — Sensibilité du ratio de flux intégré (p. 74).
+- Proposition **19.6** — Marges de sortie et de garde (p. 74). [Preuve Lean](TST/ReductionError.lean).
+- Proposition **19.7** — Sensibilité du ratio de flux intégré (p. 74). [Preuve Lean](TST/ReductionError.lean).
 
 ### 20. Viabilité, récupération et information disponible (p. 75–77)
 
