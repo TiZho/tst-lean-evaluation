@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 7 couvrent 77 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 8 couvrent 86 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -122,6 +122,26 @@ Les dix-neuf résultats portent sur la géométrie de l’énergie, les temps de
 Pour **7.2**, le gain est le plus petit majorant multiplicatif de la charge. Pour **7.3**, la borne vaut pour tout majorant du spectre et devient une égalité sur un vecteur propre associé. La racine de la métrique est construite par [GraphDiffusion](TST/GraphDiffusion.lean). Pour **7.7**, sur un ouvert étoilé on intègre depuis le centre. Sur un ouvert connexe, il suffit de supposer nulles les intégrales sur les boucles polygonales. **37.6** exprime les deux termes de la Hessienne en forme bilinéaire.
 
 Les comparaisons de **7.8** et **9.5** utilisent l’absolue continuité et des inégalités presque partout. Pour **9.3**, la qualification des contraintes actives et la sûreté des resets sont des hypothèses. La composition des segments et des sauts est vérifiée dans [BoundaryContracts](TST/BoundaryContracts.lean). Pour **10.4**, les deux contributions sont supposées de classe C² sur la droite et le reste quadratique est borné pour les transferts positifs jusqu’à une unité. Pour **10.5**, la preuve suppose une commande admissible satisfaisant toutes les barrières pour chaque perturbation autorisée. Elle ne construit pas cette commande. **10.6** suppose une prédiction exacte et une politique terminale invariante.
+
+## Lot 8
+
+Neuf résultats des chapitres 8 et 11 sont vérifiés. Le théorème 8.5 est partiellement formalisé et exclu du total.
+
+| Résultats | Preuves | Portée |
+| --- | --- | --- |
+| 8.1, 8.4 | [FlowStatistics](TST/FlowStatistics.lean) | Moyenne pondérée, correction par covariance et reconstruction des deux volumes. |
+| 8.2 | [RatioLimit](TST/RatioLimit.lean) | Convergence en loi du ratio et variance de sa limite gaussienne. |
+| 8.3 | [LagVariance](TST/LagVariance.lean) | Variance cumulée pour des variables de carré intégrable à covariance stationnaire. |
+| 8.5 (partiel), 8.6 | [Generator](TST/Generator.lean) | Taylor sur les cordes, correction quadratique, espérance et temps de sortie sous la formule arrêtée de Dynkin. |
+| 8.7 | [UniformAlert](TST/UniformAlert.lean) | Surmartingale exponentielle et inégalité de Ville sur tous les instants entiers. |
+| 11.1, 11.6 | [DynamicIdentification](TST/DynamicIdentification.lean) | Ambiguïté d’échelle, changement d’horloge et transport du premier événement. |
+| 11.2 | [SignatureInformation](TST/SignatureInformation.lean) | Contraction de la divergence à la loi produit et information conditionnelle nulle pour une signature déterministe. |
+
+Pour **8.2**, le TCL bivarié est une hypothèse. La preuve utilise une moyenne limite du dénominateur strictement positive. Lean attribue zéro au quotient si le dénominateur empirique est nul. La preuve de convergence se restreint aux ouverts où il est non nul.
+
+Pour **8.5**, `ito_path` démontre le bilan à partir des limites des sommes de gradient et de Hessienne et d’une borne d’oscillation cumulée tendant vers zéro. `diffusion_trace` identifie la contraction matricielle. `mean_rate` utilise un bruit centré, l’échange des intégrales et la continuité de la dérive moyenne. Il reste à établir ces limites pour une diffusion brownienne multidimensionnelle, en identifiant l’intégrale stochastique et la variation quadratique à partir de l’équation de diffusion.
+
+Pour **8.6**, la formule de Dynkin aux temps tronqués, l’intégrabilité du temps de sortie et la disparition en moyenne du terme de frontière sont supposées. Pour **8.7**, le processus est adapté, les facteurs exponentiels des incréments sont intégrables et la borne conditionnelle est prévisible. L’intégrabilité du capital est démontrée par localisation. Pour **11.2**, la loi conditionnelle de la cible sachant les données est fournie. Les conjectures 11.3, 11.4 et 11.7 restent ouvertes.
 
 ## Reproduire la vérification
 

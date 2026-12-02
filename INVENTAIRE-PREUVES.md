@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 7 couvrent 77 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 8 couvrent 86 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -20,6 +20,7 @@
 - Lot 6a — les huit résultats 6.2 à 6.9 figurent dans le [bilan du lot 6](README.md#lot-6).
 - Lot 6b — les huit résultats 6.10, 6.11, 19.1 et 19.3 à 19.7 figurent dans le [bilan du lot 6b](README.md#lot-6b).
 - Lot 7 — les dix-neuf résultats des chapitres 7, 9, 10 et 37 figurent dans le [bilan du lot 7](README.md#lot-7).
+- Lot 8 — neuf résultats vérifiés et une preuve partielle de 8.5, exclue du total, figurent dans le [bilan du lot 8](README.md#lot-8).
 
 ### Découpage du lot 2
 
@@ -256,15 +257,15 @@ Fixer la fenêtre, la loi des volumes et les dénominateurs. Garder les hypothè
 
 **E01 · Moyenne, pondération et covariance d’alpha** (R, § 8.1, p. 26)
 
-- Théorème **8.1** — Agrégation temporelle exacte (p. 26).
+- Théorème **8.1** — Agrégation temporelle exacte (p. 26). [Preuve Lean](TST/FlowStatistics.lean).
 
 **E02 · Incertitude du ratio** (T, § 8.2, p. 26)
 
-- Théorème **8.2** — Méthode delta pour volumes dépendants (p. 26).
+- Théorème **8.2** — Méthode delta pour volumes dépendants (p. 26). [Preuve Lean](TST/RatioLimit.lean).
 
 **E03 · Autocovariance et accumulation** (R, § 8.3, p. 27)
 
-- Théorème **8.3** — Variance du déséquilibre cumulé (p. 27).
+- Théorème **8.3** — Variance du déséquilibre cumulé (p. 27). [Preuve Lean](TST/LagVariance.lean).
 
 **E04 · Excursions et mémoire de charge** (D + R, § 8.4, p. 27)
 
@@ -272,19 +273,19 @@ Fixer la fenêtre, la loi des volumes et les dénominateurs. Garder les hypothè
 
 **E05 · Déséquilibre borné et exposition totale** (D + R, § 8.5, p. 27)
 
-- Proposition **8.4** — Coordonnées bornées des deux flux (p. 27).
+- Proposition **8.4** — Coordonnées bornées des deux flux (p. 27). [Preuve Lean](TST/FlowStatistics.lean).
 
 **E06 · Bilan stochastique** (T + R, § 8.6, p. 28)
 
-- Théorème **8.5** — Correction d’Itô (p. 28).
+- Théorème **8.5** — Correction d’Itô (p. 28). [Preuve partielle sous hypothèses de convergence](TST/Generator.lean).
 
 **E07 · Premier franchissement probabiliste** (T, § 8.7, p. 28)
 
-- Théorème **8.6** — Équation de temps moyen, version conditionnelle (p. 28).
+- Théorème **8.6** — Équation de temps moyen, version conditionnelle (p. 28). [Preuve Lean](TST/Generator.lean).
 
 **E08 · Alertes répétées et garanties temporelles** (T + C, § 8.8, p. 29)
 
-- Théorème **8.7** — Certificat élémentaire d’alerte uniforme (p. 29).
+- Théorème **8.7** — Certificat élémentaire d’alerte uniforme (p. 29). [Preuve Lean](TST/UniformAlert.lean).
 
 ### 9. Viabilité, usure et transitions (p. 30–32)
 
@@ -351,11 +352,11 @@ Fixer les observations disponibles et la classe de modèles. Construire les ambi
 
 **H01 · Identifiabilité de la réalisation** (T + R, § 11.1, p. 36)
 
-- Proposition **11.1** — Ambiguïté d’échelle du potentiel (p. 36).
+- Proposition **11.1** — Ambiguïté d’échelle du potentiel (p. 36). [Preuve Lean](TST/DynamicIdentification.lean).
 
 **H02 · Limite informationnelle d’une signature** (R, § 11.2, p. 36)
 
-- Théorème **11.2** — Traitement déterministe de l’information (p. 36).
+- Théorème **11.2** — Traitement déterministe de l’information (p. 36). [Preuve Lean](TST/SignatureInformation.lean).
 
 **H03 · H7 : valeur prédictive sous ressources comparables** (C, § 11.3, p. 37)
 
@@ -368,7 +369,7 @@ Fixer les observations disponibles et la classe de modèles. Construire les ambi
 **H05 · Équivalence isotensionnelle restreinte** (T + C, § 11.5, p. 38)
 
 - Définition **11.5** — Équivalence dynamique exacte (p. 38).
-- Proposition **11.6** — Conséquence de l’équivalence (p. 38).
+- Proposition **11.6** — Conséquence de l’équivalence (p. 38). [Preuve Lean](TST/DynamicIdentification.lean).
 - Conjecture ouverte **11.7** — Compression utile dans une classe fixée (p. 38).
 
 **H06 · Réfutations actives et invariances** (D + C, § 11.6, p. 38)
