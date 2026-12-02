@@ -29,3 +29,8 @@ public import TST.Cascade
 public import TST.PerronRadius
 public import TST.EdgeSensitivity
 public import TST.GraphDiffusion
+public import TST.Hierarchy
+public import TST.BoundaryContracts
+public import TST.Projection
+public import TST.Memory
+public import TST.Relaxation

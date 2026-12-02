@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 5 couvrent 42 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 5 et le sous-lot 6a couvrent 50 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -17,6 +17,7 @@
 - Lot 3 — les dix résultats des chapitres 38 à 40 sont reliés ci-dessous à leurs preuves et regroupés dans le [bilan du lot 3](README.md#lot-3).
 - Lot 4 — les onze résultats des chapitres 2 et 3 figurent dans le [bilan du lot 4](README.md#lot-4).
 - Lot 5 — les treize résultats des chapitres 4 et 5 figurent dans le [bilan du lot 5](README.md#lot-5).
+- Lot 6a — les huit résultats 6.2 à 6.9 figurent dans le [bilan du lot 6](README.md#lot-6).
 
 ### Découpage du lot 2
 
@@ -178,33 +179,33 @@ Fixer la partition et les stocks d’interaction. La projection dynamique requie
 
 **C01 · Quotient comptable exact** (R, § 6.1, p. 18)
 
-- Définition **6.1** — Partition de stocks compatibles (p. 18).
-- Théorème **6.2** — Bilan du quotient (p. 18).
+- Définition **6.1** — Partition de stocks compatibles (p. 18). [Définition Lean](TST/Hierarchy.lean).
+- Théorème **6.2** — Bilan du quotient (p. 18). [Preuve Lean](TST/Hierarchy.lean).
 
 **C02 · Associativité et stockage d’interaction** (R + T, § 6.2, p. 18)
 
-- Proposition **6.3** — Associativité des comptes (p. 18).
+- Proposition **6.3** — Associativité des comptes (p. 18). [Preuve Lean](TST/Hierarchy.lean).
 
 **C03 · Contrats de ports et viabilité composée** (D + T, § 6.3, p. 19)
 
-- Théorème **6.4** — Composition par certificats de frontière (p. 19).
+- Théorème **6.4** — Composition par certificats de frontière (p. 19). [Preuve Lean](TST/BoundaryContracts.lean).
 
 **C04 · Fermeture dynamique exacte** (R + T, § 6.4, p. 19)
 
-- Théorème **6.5** — Critère de projection (p. 19).
-- Corollaire **6.6** — Cas linéaire (p. 20).
+- Théorème **6.5** — Critère de projection (p. 19). [Preuve Lean](TST/Projection.lean).
+- Corollaire **6.6** — Cas linéaire (p. 20). [Preuve Lean](TST/Projection.lean).
 
 **C05 · Mémoire créée par réduction** (R, § 6.5, p. 20)
 
-- Théorème **6.7** — Élimination linéaire exacte (p. 20).
+- Théorème **6.7** — Élimination linéaire exacte (p. 20). [Preuve Lean](TST/Memory.lean).
 
 **C06 · Raideur effective par relaxation** (R, § 6.6, p. 20)
 
-- Théorème **6.8** — Complément de Schur (p. 20).
+- Théorème **6.8** — Complément de Schur (p. 20). [Preuve Lean](TST/Relaxation.lean).
 
 **C07 · Sécurité cachée sous agrégation** (D + R, § 6.7, p. 21)
 
-- Proposition **6.9** — Charge agrégée et maximum local (p. 21).
+- Proposition **6.9** — Charge agrégée et maximum local (p. 21). [Preuve Lean](TST/Hierarchy.lean).
 
 **C08 · Budget d’erreur et événements** (R + T, § 6.8, p. 21)
 

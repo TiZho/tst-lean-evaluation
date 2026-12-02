@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 5 couvrent 42 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 5 et le sous-lot 6a couvrent 50 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -74,6 +74,22 @@ Les treize résultats des chapitres 4 et 5 portent sur les flux, les cascades et
 Pour **5.6**, Lean établit que le rayon du spectre complexe d’une matrice non négative est une valeur propre réelle. La formule de sensibilité suppose cette valeur propre algébriquement simple, avec des vecteurs propres gauche et droit de produit scalaire non nul. Si le gain est nul, la dérivée est prise à droite pour préserver la non-négativité. Si le gain est strictement positif, la dérivée est bilatérale.
 
 Pour **5.9**, la connexité est exprimée par l’hypothèse que le noyau du laplacien est engendré par le vecteur de masse. Pour une trajectoire de diffusion à masse constante et une énergie quadratique définie positive, les stocks convergent vers l’unique minimiseur à cette masse. L’écart d’énergie est majoré par sa valeur initiale multipliée par exp(−2gt), où g est un minorant strictement positif des valeurs propres positives de √K L √K. On peut choisir la plus petite de ces valeurs lorsqu’il en existe une.
+
+## Lot 6
+
+Le sous-lot **6a** couvre huit résultats sur la réduction exacte et la sécurité. Le sous-lot **6b** reste à formaliser. Il regroupe les huit résultats sur les erreurs de réduction, de mémoire et de franchissement (6.10, 6.11, 19.1 et 19.3 à 19.7).
+
+| Résultats du 6a | Preuves | Portée |
+| --- | --- | --- |
+| 6.2, 6.3, 6.9 | [Hierarchy](TST/Hierarchy.lean) | Partition surjective, bilan, annulation des transferts internes, regroupements successifs et maximum des charges locales. |
+| 6.4 | [BoundaryContracts](TST/BoundaryContracts.lean) | Invariance par tangence, composition des contrats de frontière et réinitialisations sûres. |
+| 6.5, 6.6 | [Projection](TST/Projection.lean) | Critère différentiel nécessaire et suffisant, coefficients linéaires et factorisation sur les fibres. |
+| 6.7 | [Memory](TST/Memory.lean) | Élimination exacte de l’état caché avec son terme initial et les deux intégrales de mémoire, supposées intégrables. |
+| 6.8 | [Relaxation](TST/Relaxation.lean) | Complétion du carré, minimiseur interne unique et complément de Schur défini positif. |
+
+Pour **6.4**, les contraintes fermées des modules sont exprimées dans l’espace commun. On suppose que la tangence à chaque contrainte implique la tangence à leur intersection. Sur chaque segment, on utilise une borne de Lipschitz en état uniforme en temps sur chaque boule. La régularité locale conjointe du champ suffit à obtenir cette borne en dimension finie. Lean démontre que la distance à l’ensemble sûr reste nulle, puis traite tout enchaînement fini de segments et de sauts sûrs. Cela couvre chaque instant d’une trajectoire sans accumulation de sauts.
+
+Pour **6.5**, chaque paire admissible d’état et d’entrée doit pouvoir initialiser une trajectoire de durée strictement positive. L’unicité de la trajectoire réduite est une hypothèse. Pour **6.9**, les répartitions (300, 140) et (320, 120) donnent la même charge totale pour deux capacités de 300. La première atteint une limite et la seconde la dépasse.
 
 ## Reproduire la vérification
 
