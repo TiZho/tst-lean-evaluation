@@ -1,12 +1,16 @@
 name = "tst-lean-evaluation"
 version = "0.1.0"
-defaultTargets = ["TST", "TSTIto"]
+defaultTargets = ["TST", "TSTIto", "TSTFinite"]
 
 [[lean_lib]]
 name = "TST"
 
 [[lean_lib]]
 name = "TSTIto"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "TSTFinite"
 leanOptions = { warningAsError = true }
 
 [[require]]

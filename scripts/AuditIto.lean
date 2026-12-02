@@ -1,11 +1,26 @@
-import TSTIto
+import TSTFinite
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
 
 run_cmd do
   for name in [``MathFin.FilteredIto.CommonIto.ito_formula_stochasticIntegral,
-      ``TST.Generator.two_trace, ``TST.Generator.twoGenerator_eq, ``TST.Generator.ito_two] do
+      ``TST.Generator.two_trace, ``TST.Generator.twoGenerator_eq, ``TST.Generator.ito_two,
+      ``TST.FiniteIto.finite_bounded,
+      ``TST.FiniteIto.cut_test,
+      ``TST.FiniteIto.cut_near,
+      ``TST.FiniteIto.stabilizes,
+      ``TST.FiniteIto.finite_ito,
+      ``TST.FiniteIto.generator_eq,
+      ``TST.FiniteIto.compensator_eq,
+      ``TST.FiniteIto.regular,
+      ``TST.FiniteIto.process_ito,
+      ``TST.FiniteIto.mean_balance,
+      ``TST.FiniteIto.differentiate_mean,
+      ``TST.FiniteIto.storage_smooth,
+      ``TST.FiniteIto.quadratic_ito,
+      ``TST.FiniteIto.expected_ito,
+      ``TST.FiniteIto.quadratic_generator] do
     let deps ← Lean.collectAxioms name
     for dep in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do

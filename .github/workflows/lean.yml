@@ -25,5 +25,5 @@ jobs:
         run: lake build TST --wfail
       - name: Vérifier Itô et contrôler ses axiomes
         run: |
-          lake build TSTIto
+          lake build TSTFinite
           lake env lean scripts/AuditIto.lean

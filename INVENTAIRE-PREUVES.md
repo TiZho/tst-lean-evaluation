@@ -22,6 +22,7 @@
 - Lot 7 — les dix-neuf résultats des chapitres 7, 9, 10 et 37 figurent dans le [bilan du lot 7](README.md#lot-7).
 - Lot 8 — neuf résultats vérifiés et une preuve partielle de 8.5, exclue du total, figurent dans le [bilan du lot 8](README.md#lot-8).
 - Lot 9a — [cas à deux bruits de 8.5](README.md#lot-9a), sans changement du total.
+- Lot 9b — [formule multidimensionnelle pour H de classe C²](README.md#lot-9b), sous hypothèses supplémentaires sur la diffusion.
 
 ### Découpage du lot 2
 
@@ -278,7 +279,7 @@ Fixer la fenêtre, la loi des volumes et les dénominateurs. Garder les hypothè
 
 **E06 · Bilan stochastique** (T + R, § 8.6, p. 28)
 
-- Théorème **8.5** — Correction d’Itô (p. 28). [Preuve sous hypothèses de convergence](TST/Generator.lean) et [bilan stochastique à deux bruits](TSTIto.lean). Partiel dans la généralité du manuscrit.
+- Théorème **8.5** — Correction d’Itô (p. 28). [Preuve sous hypothèses de convergence](TST/Generator.lean) et [bilan stochastique à deux bruits](TSTIto.lean). [Bilan simultané et espérance pour un nombre fini arbitraire de bruits](TSTFinite.lean). Partiel pour les diffusions sans les hypothèses de régularité du lot 9b.
 
 **E07 · Premier franchissement probabiliste** (T, § 8.7, p. 28)
 

@@ -149,7 +149,16 @@ Pour **8.6**, la formule de Dynkin aux temps tronqués, l’intégrabilité du t
 
 La preuve utilise [la formule de Granville Gu dans MathFin](https://github.com/formal-applied-math/formal-mathfin/blob/0804cdc4445fe192803833057feed2542edd59e1/MathFin/Probability/Brownian/Ito/Filtered/CommonItoFormula.lean). Elle suppose deux browniens indépendants à trajectoires continues sur une filtration commune, avec leurs accroissements futurs conjointement indépendants du passé. La solution continue adaptée, issue d’un état déterministe, est donnée sous forme intégrale (`ItoProc`). La dérive est continue presque sûrement et les amplitudes continues adaptées admettent des représentants prévisibles de carré intégrable. Le gradient et la Hessienne de H sont bornés et la Hessienne est uniformément continue (`ItoTest`). Aucune limite de sommes stochastiques n’est supposée.
 
-**8.5 reste partiel.** Le cas général demande un nombre fini arbitraire de bruits, la localisation pour H de classe C² et le raccordement à la formule en espérance. Même le stockage quadratique du manuscrit a un gradient non borné.
+## Lot 9b
+
+[La formule multidimensionnelle](TSTFinite.lean) est démontrée pour tout stockage de classe C² et deux ensembles finis arbitraires de coordonnées et de bruits. Les estimations de MathFin sur les intégrales et les covariations sont sommées par paire de bruits. Une sous-suite commune permet d’appliquer la formule de Taylor. Les fonctions tronquées coïncident localement avec H sur des boules croissantes. Leurs intégrales stochastiques se stabilisent presque sûrement à chaque horizon (`stabilizes`). Cette limite définit `localNoise`.
+
+- `compensator_eq` identifie l’intégrale du générateur avec la correction de trace.
+- `process_ito` construit une modification continue de la limite, avec le bilan simultané sur [0,T]. `Horizons` fournit la représentation intégrale de la même diffusion sur chaque sous-intervalle initial.
+- `expected_ito` suppose le bruit localisé intégrable et centré à chaque horizon et le générateur intégrable pour la mesure produit temps × probabilité. Fubini donne le bilan moyen. Sa dérivée vaut le générateur moyen presque partout dans ]0,T[, et partout dans cet intervalle si le générateur moyen est continu.
+- `quadratic_ito` et `quadratic_generator` vérifient le stockage x²/2 et le générateur −ax² + σ²/2 pour la dérive −ax et l’amplitude σ.
+
+**Portée de 8.5.** La preuve est complète pour le modèle `Diffusion` à état initial déterministe, dérive continue presque sûrement et amplitudes continues adaptées avec représentants prévisibles de carré intégrable sur l’horizon. Chaque paire de bruits distincts satisfait les conditions de filtration commune du lot 9a. La localisation porte sur H. Le cas de coefficients seulement mesurables ou localement intégrables au sens stochastique reste hors de cet énoncé. L’inventaire conserve donc le statut partiel pour la formulation « diffusion bien posée » sans ces précisions.
 
 ## Reproduire la vérification
 
@@ -165,13 +174,13 @@ Depuis la racine du dépôt, ces commandes récupèrent les dépendances compil�
 lake env lean --version
 python3 scripts/mathlib-imports.py | xargs lake exe cache get
 lake build TST --wfail
-lake build TSTIto
+lake build TSTFinite
 lake env lean scripts/AuditIto.lean
 ```
 
 Pour revérifier les déclarations du projet et de ses dépendances dans un environnement vierge du noyau, exécuter `LEAN_NUM_THREADS=2 lake env leanchecker --fresh -v TST`.
 
-Le module `TST` couvre les lots 1 à 8. Pour le lot 9a, importer `TSTIto` et remplacer `TST` par `TSTIto` dans la commande du noyau. BrownianMotion contient des déclarations inachevées. L’[audit](scripts/AuditIto.lean) contrôle les dépendances transitives de la formule importée et des trois théorèmes locaux. Seuls `propext`, `Classical.choice` et `Quot.sound` sont admis. Pour examiner les axiomes utilisés par une preuve depuis Lean, employer par exemple le fragment suivant.
+Le module `TST` couvre les lots 1 à 8. Pour le lot 9a, importer `TSTIto` et remplacer `TST` par `TSTIto` dans la commande du noyau. Utiliser `TSTFinite` pour le lot 9b. BrownianMotion contient des déclarations inachevées. L’[audit](scripts/AuditIto.lean) contrôle les dépendances transitives de la formule importée et des dix-huit théorèmes publics locaux. Seuls `propext`, `Classical.choice` et `Quot.sound` sont admis. Pour examiner les axiomes utilisés par une preuve depuis Lean, employer par exemple le fragment suivant.
 
 ```lean
 import TST
