@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 6 couvrent 58 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 7 couvrent 77 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -105,6 +105,23 @@ Pour **6.11**, la borne δ/v vaut dans la zone de transversalité. Elle ne perme
 Pour **19.4–19.5**, le produit scalaire de l’espace encode la métrique P. Le maintien dans le domaine convexe est supposé. Avec P = R⁻¹, le produit ⟪v, Rw⟫ représente le produit euclidien. La preuve utilise les bornes quadratiques de mobilité et de Hessienne dans ces coordonnées.
 
 **Complément hors inventaire.** Pour une erreur locale de sortie majorée par A exp(−γh) et une erreur globale vérifiant e ≤ erreur locale + ge, `loop_window` garantit e ≤ η dès que h ≥ max(0, log(A/(η(1−g)))/γ), avec g < 1 et A, γ, η strictement positifs. Le seul résidu de 19.1 ne suffit pas à établir l’hypothèse de sortie. Cette fenêtre est suffisante, sa minimalité reste ouverte.
+
+## Lot 7
+
+Les dix-neuf résultats portent sur la géométrie de l’énergie, les temps de franchissement et les garanties de commande.
+
+| Résultats | Preuves | Portée |
+| --- | --- | --- |
+| 7.1 à 7.3 | [QuadraticGuards](TST/QuadraticGuards.lean) | Passivité relative, gain exact du propagateur et borne spectrale d’une garde anisotrope. |
+| 7.4 à 7.6 | [Participations](TST/Participations.lean) | Effet de la phase, concentration et décomposition de l’entropie, y compris les masses nulles. |
+| 7.7, 37.6 | [Effort](TST/Effort.lean) | Potentiel d’une forme fermée, intégrales sur les chemins polygonaux et Hessienne composée. |
+| 7.8, 9.5, 9.6, 10.3 | [ResolutionTime](TST/ResolutionTime.lean) | Décroissance en trois régimes, premier zéro, coût des sauts, temps moyen entre sauts et atteinte sûre. |
+| 9.4, 9.7, 9.8 | [Degradation](TST/Degradation.lean) | Capacité variable, dommage cumulé et seuil spectral de deux couches. |
+| 9.3, 10.4 à 10.6 | [SafeControl](TST/SafeControl.lean) | Invariance, coût marginal d’un transfert, barrières simultanées et décalage du plan. |
+
+Pour **7.2**, le gain est le plus petit majorant multiplicatif de la charge. Pour **7.3**, la borne vaut pour tout majorant du spectre et devient une égalité sur un vecteur propre associé. La racine de la métrique est construite par [GraphDiffusion](TST/GraphDiffusion.lean). Pour **7.7**, sur un ouvert étoilé on intègre depuis le centre. Sur un ouvert connexe, il suffit de supposer nulles les intégrales sur les boucles polygonales. **37.6** exprime les deux termes de la Hessienne en forme bilinéaire.
+
+Les comparaisons de **7.8** et **9.5** utilisent l’absolue continuité et des inégalités presque partout. Pour **9.3**, la qualification des contraintes actives et la sûreté des resets sont des hypothèses. La composition des segments et des sauts est vérifiée dans [BoundaryContracts](TST/BoundaryContracts.lean). Pour **10.4**, les deux contributions sont supposées de classe C² sur la droite et le reste quadratique est borné pour les transferts positifs jusqu’à une unité. Pour **10.5**, la preuve suppose une commande admissible satisfaisant toutes les barrières pour chaque perturbation autorisée. Elle ne construit pas cette commande. **10.6** suppose une prédiction exacte et une politique terminale invariante.
 
 ## Reproduire la vérification
 

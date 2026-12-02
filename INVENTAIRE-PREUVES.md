@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 6 couvrent 58 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 7 couvrent 77 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -19,6 +19,7 @@
 - Lot 5 — les treize résultats des chapitres 4 et 5 figurent dans le [bilan du lot 5](README.md#lot-5).
 - Lot 6a — les huit résultats 6.2 à 6.9 figurent dans le [bilan du lot 6](README.md#lot-6).
 - Lot 6b — les huit résultats 6.10, 6.11, 19.1 et 19.3 à 19.7 figurent dans le [bilan du lot 6b](README.md#lot-6b).
+- Lot 7 — les dix-neuf résultats des chapitres 7, 9, 10 et 37 figurent dans le [bilan du lot 7](README.md#lot-7).
 
 ### Découpage du lot 2
 
@@ -219,35 +220,35 @@ Fixer le régime de référence, la métrique capacitaire et les gardes. Conserv
 
 **D01 · Potentiel relatif d’un régime alimenté** (R, § 7.1, p. 22)
 
-- Théorème **7.1** — Passivité relative (p. 22).
+- Théorème **7.1** — Passivité relative (p. 22). [Preuve Lean](TST/QuadraticGuards.lean).
 
 **D02 · Amplification dans une métrique de capacité** (R, § 7.2, p. 22)
 
-- Théorème **7.2** — Gain transitoire capacitaire (p. 22).
+- Théorème **7.2** — Gain transitoire capacitaire (p. 22). [Preuve Lean](TST/QuadraticGuards.lean).
 
 **D03 · Gardes couplées et directions critiques** (R, § 7.3, p. 23)
 
-- Théorème **7.3** — Borne énergétique d’une garde anisotrope (p. 23).
+- Théorème **7.3** — Borne énergétique d’une garde anisotrope (p. 23). [Preuve Lean](TST/QuadraticGuards.lean).
 
 **D04 · Insuffisance universelle des signatures scalaires** (R, § 7.4, p. 23)
 
-- Proposition **7.4** — Contre-exemple de phase (p. 23).
+- Proposition **7.4** — Contre-exemple de phase (p. 23). [Preuve Lean](TST/Participations.lean).
 
 **D05 · Fragilité modale pondérée** (R, § 7.5, p. 23)
 
-- Proposition **7.5** — Concentration et capacités séparables (p. 24).
+- Proposition **7.5** — Concentration et capacités séparables (p. 24). [Preuve Lean](TST/Participations.lean).
 
 **D06 · Participation et entropie hiérarchiques** (R, § 7.6, p. 24)
 
-- Proposition **7.6** — Règle de chaîne (p. 24).
+- Proposition **7.6** — Règle de chaîne (p. 24). [Preuve Lean](TST/Participations.lean).
 
 **D07 · Potentiel global et topologie de l’état** (T + R, § 7.7, p. 24)
 
-- Proposition **7.7** — Forme d’effort et exactitude (p. 24).
+- Proposition **7.7** — Forme d’effort et exactitude (p. 24). [Preuve Lean](TST/Effort.lean).
 
 **D08 · Résolution finie et asymptotique** (R, § 7.8, p. 25)
 
-- Théorème **7.8** — Temps de résolution par comparaison (p. 25).
+- Théorème **7.8** — Temps de résolution par comparaison (p. 25). [Preuve Lean](TST/ResolutionTime.lean).
 
 ### 8. Statistiques des flux et des franchissements (p. 26–29)
 
@@ -293,27 +294,27 @@ Préciser les commandes, les perturbations, les gardes et les resets. Les bornes
 
 - Définition **9.1** — Domaine admissible (p. 30).
 - Définition **9.2** — Viabilité sur horizon (p. 30).
-- Théorème **9.3** — Invariance d’un champ et de ses resets (p. 30).
+- Théorème **9.3** — Invariance d’un champ et de ses resets (p. 30). [Preuve Lean](TST/SafeControl.lean).
 
 **F02 · Attribution de la variation capacitaire** (R, § 9.2, p. 30)
 
-- Proposition **9.4** — Charge et dégradation (p. 31).
+- Proposition **9.4** — Charge et dégradation (p. 31). [Preuve Lean](TST/Degradation.lean).
 
 **F03 · Encadrement du temps avant seuil** (R, § 9.3, p. 31)
 
-- Théorème **9.5** — Borne bilatérale de franchissement (p. 31).
+- Théorème **9.5** — Borne bilatérale de franchissement (p. 31). [Preuve Lean](TST/ResolutionTime.lean).
 
 **F04 · Stabilité sous commutation** (T + R, § 9.4, p. 31)
 
-- Théorème **9.6** — Coût multiplicatif des sauts (p. 31).
+- Théorème **9.6** — Coût multiplicatif des sauts (p. 31). [Preuve Lean](TST/ResolutionTime.lean).
 
 **F05 · Dommage cumulatif et hystérésis** (D + T, § 9.5, p. 32)
 
-- Proposition **9.7** — Exposition et réserve, pour une loi choisie (p. 32).
+- Proposition **9.7** — Exposition et réserve, pour une loi choisie (p. 32). [Preuve Lean](TST/Degradation.lean).
 
 **F06 · Couplages inter-couches et délais** (R + T, § 9.6, p. 32)
 
-- Théorème **9.8** — Seuil de couplage de deux couches (p. 32).
+- Théorème **9.8** — Seuil de couplage de deux couches (p. 32). [Preuve Lean](TST/Degradation.lean).
 
 ### 10. Résolution, fonction et commande (p. 33–35)
 
@@ -326,19 +327,19 @@ Distinguer atteinte, maintien et contraintes de chemin. Pour prolonger un plan, 
 **G02 · Cible fonctionnelle et atteinte sûre** (D + T, § 10.2, p. 33)
 
 - Définition **10.2** — Fonction du ST (p. 33).
-- Corollaire **10.3** — Atteinte sûre conditionnelle (p. 33).
+- Corollaire **10.3** — Atteinte sûre conditionnelle (p. 33). [Preuve Lean](TST/ResolutionTime.lean).
 
 **G03 · Externalisation et sensibilité du récepteur** (R + C, § 10.3, p. 34)
 
-- Proposition **10.4** — Coût marginal d’un transfert (p. 34).
+- Proposition **10.4** — Coût marginal d’un transfert (p. 34). [Preuve Lean](TST/SafeControl.lean).
 
 **G04 · Filtre de viabilité robuste** (T, § 10.4, p. 34)
 
-- Théorème **10.5** — Filtre par barrières (p. 34).
+- Théorème **10.5** — Filtre par barrières (p. 34). [Preuve Lean](TST/SafeControl.lean).
 
 **G05 · Faisabilité récursive de la planification** (T, § 10.5, p. 35)
 
-- Théorème **10.6** — Décalage d’un plan, version déterministe discrète (p. 35).
+- Théorème **10.6** — Décalage d’un plan, version déterministe discrète (p. 35). [Preuve Lean](TST/SafeControl.lean).
 
 **G06 · Priorité multidimensionnelle** (D + C, § 10.6, p. 35)
 
@@ -1032,7 +1033,7 @@ Fixer l’observable et les commandes disponibles sur chaque fibre. Pour l’env
 
 **T04 · Transport d’un potentiel et limite de la raideur** (R, § 37.4, p. 131)
 
-- Proposition **37.6** — Règle de chaîne de second ordre (p. 131).
+- Proposition **37.6** — Règle de chaîne de second ordre (p. 131). [Preuve Lean](TST/Effort.lean).
 
 **T05 · Extension conservatrice et domaine des primitives** (D + R, § 37.5, p. 131)
 
