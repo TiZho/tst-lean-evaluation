@@ -23,3 +23,9 @@ public import TST.StockAccounting
 public import TST.PortHamiltonian
 public import TST.DissipativeStability
 public import TST.EnergyModes
+public import TST.NetworkFlows
+public import TST.GraphSpectrum
+public import TST.Cascade
+public import TST.PerronRadius
+public import TST.EdgeSensitivity
+public import TST.GraphDiffusion

@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 4 couvrent 29 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 5 couvrent 42 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -16,6 +16,7 @@
 - Proposition 37.5 — [sûreté et cible sous une enveloppe d’observation](TST/Envelope.lean).
 - Lot 3 — les dix résultats des chapitres 38 à 40 sont reliés ci-dessous à leurs preuves et regroupés dans le [bilan du lot 3](README.md#lot-3).
 - Lot 4 — les onze résultats des chapitres 2 et 3 figurent dans le [bilan du lot 4](README.md#lot-4).
+- Lot 5 — les treize résultats des chapitres 4 et 5 figurent dans le [bilan du lot 5](README.md#lot-5).
 
 ### Découpage du lot 2
 
@@ -126,12 +127,12 @@ Distinguer les hypothèses de stationnarité, de partage libre des flux et d’a
 
 **§ 4.3 · Capacités de chemins et coupes stationnaires**
 
-- Proposition **4.2** — Série et parallèle idéaux (p. 12).
-- Théorème **4.3** — Borne de coupe stationnaire (p. 13).
+- Proposition **4.2** — Série et parallèle idéaux (p. 12). [Preuve Lean](TST/NetworkFlows.lean).
+- Théorème **4.3** — Borne de coupe stationnaire (p. 13). [Preuve Lean](TST/NetworkFlows.lean).
 
 **§ 4.4 · DAG, boucles et redondance**
 
-- Théorème **4.4** — Propagation finie dans un DAG (p. 13).
+- Théorème **4.4** — Propagation finie dans un DAG (p. 13). [Preuve Lean](TST/GraphSpectrum.lean).
 
 ### 5. Graphes, diffusion et cascades (p. 14–17)
 
@@ -139,37 +140,37 @@ Déclarer l’incidence orientée, les poids et la conservation. La série de la
 
 **B01 · Localisation spectrale par CFC** (R, § 5.1, p. 14)
 
-- Théorème **5.1** — Décomposition du rayon spectral (p. 14).
+- Théorème **5.1** — Décomposition du rayon spectral (p. 14). [Preuve Lean](TST/GraphSpectrum.lean).
 
 **B02 · Circulation invisible aux stocks nodaux** (R, § 5.2, p. 14)
 
-- Théorème **5.2** — Décomposition orthogonale des flux (p. 14).
-- Corollaire **5.3** — Condition de placement de capteurs (p. 14).
+- Théorème **5.2** — Décomposition orthogonale des flux (p. 14). [Preuve Lean](TST/GraphDiffusion.lean).
+- Corollaire **5.3** — Condition de placement de capteurs (p. 14). [Preuve Lean](TST/GraphDiffusion.lean).
 
 **B03 · Coupe dynamique et réserve d’absorption** (R, § 5.3, p. 15)
 
-- Théorème **5.4** — Échéance de saturation d’une région (p. 15).
+- Théorème **5.4** — Échéance de saturation d’une région (p. 15). [Preuve Lean](TST/NetworkFlows.lean).
 
 **B04 · Recirculation et saturation de service** (R, § 5.4, p. 15)
 
-- Théorème **5.5** — Résolvante positive (p. 15).
+- Théorème **5.5** — Résolvante positive (p. 15). [Preuve Lean](TST/Cascade.lean).
 
 **B05 · Sensibilité aux arêtes** (R, § 5.5, p. 15)
 
-- Proposition **5.6** — Dérivée de la charge et du rayon spectral (p. 16).
+- Proposition **5.6** — Dérivée de la charge et du rayon spectral (p. 16). [Preuve Lean](TST/EdgeSensitivity.lean).
 
 **B06 · Enveloppe robuste de cascade** (R, § 5.6, p. 16)
 
-- Théorème **5.7** — Gains et apports incertains (p. 16).
+- Théorème **5.7** — Gains et apports incertains (p. 16). [Preuve Lean](TST/Cascade.lean).
 
 **B07 · Diffusion de tension** (T + R, § 5.7, p. 16)
 
-- Théorème **5.8** — Dissipation sur graphe (p. 16).
-- Corollaire **5.9** — Convergence quadratique à masse fixée (p. 16).
+- Théorème **5.8** — Dissipation sur graphe (p. 16). [Preuve Lean](TST/GraphDiffusion.lean).
+- Corollaire **5.9** — Convergence quadratique à masse fixée (p. 16). [Preuve Lean](TST/GraphDiffusion.lean).
 
 **B08 · Ressources conjointes et réserve réellement exploitable** (D + T, § 5.8, p. 17)
 
-- Proposition **5.10** — Redondance sous budget partagé (p. 17).
+- Proposition **5.10** — Redondance sous budget partagé (p. 17). [Preuve Lean](TST/NetworkFlows.lean).
 
 ### 6. Hiérarchies, réduction et états cachés (p. 18–21)
 

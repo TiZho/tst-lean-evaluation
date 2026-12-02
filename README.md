@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 4 couvrent 29 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 5 couvrent 42 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -59,6 +59,22 @@ Les onze résultats de ce lot achèvent les chapitres 2 et 3. Le lemme 2.4, déj
 
 Pour 3.2, le semi-flot continu des solutions sur le sous-niveau compact est une donnée du modèle Lean. L’existence de ce semi-flot à partir d’un champ localement lipschitzien relève de la théorie des équations différentielles. La preuve établit l’invariance de l’ensemble limite pour chaque durée positive, la convergence et le passage à l’espace ambiant lorsque l’équilibre est intérieur.
 
+## Lot 5
+
+Les treize résultats des chapitres 4 et 5 portent sur les flux, les cascades et la diffusion dans les réseaux finis.
+
+| Résultats | Preuves | Portée |
+| --- | --- | --- |
+| 4.2, 4.3, 5.4, 5.10 | [NetworkFlows](TST/NetworkFlows.lean) | Capacités en série et en parallèle, coupes, échéance de saturation et budget partagé. |
+| 4.4, 5.1 | [GraphSpectrum](TST/GraphSpectrum.lean) | Propagation finie dans un graphe orienté acyclique et rayon spectral par composante fortement connexe. |
+| 5.2, 5.3, 5.8, 5.9 | [GraphDiffusion](TST/GraphDiffusion.lean) | Décomposition orthogonale des flux, identification par capteurs, dissipation et convergence à masse fixée. |
+| 5.5, 5.7 | [Cascade](TST/Cascade.lean) | Résolvante positive et majoration des charges pour des gains non négatifs de rayon spectral inférieur à un. |
+| 5.6 | [EdgeSensitivity](TST/EdgeSensitivity.lean) et [PerronRadius](TST/PerronRadius.lean) | Dérivées de la charge et du rayon spectral par rapport au gain d’une arête. |
+
+Pour **5.6**, Lean établit que le rayon du spectre complexe d’une matrice non négative est une valeur propre réelle. La formule de sensibilité suppose cette valeur propre algébriquement simple, avec des vecteurs propres gauche et droit de produit scalaire non nul. Si le gain est nul, la dérivée est prise à droite pour préserver la non-négativité. Si le gain est strictement positif, la dérivée est bilatérale.
+
+Pour **5.9**, la connexité est exprimée par l’hypothèse que le noyau du laplacien est engendré par le vecteur de masse. Pour une trajectoire de diffusion à masse constante et une énergie quadratique définie positive, les stocks convergent vers l’unique minimiseur à cette masse. L’écart d’énergie est majoré par sa valeur initiale multipliée par exp(−2gt), où g est un minorant strictement positif des valeurs propres positives de √K L √K. On peut choisir la plus petite de ces valeurs lorsqu’il en existe une.
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
@@ -73,6 +89,8 @@ Depuis la racine du dépôt, ces commandes récupèrent les dépendances compil�
 awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib[.]/ {print $3}' TST/*.lean | sort -u | xargs lake exe cache get
 lake build --wfail
 ```
+
+Pour revérifier les déclarations du projet et de ses dépendances dans un environnement vierge du noyau, exécuter `LEAN_NUM_THREADS=2 lake env leanchecker --fresh -v TST`.
 
 Le module `TST` importe tous les modules du projet. Pour examiner les axiomes utilisés par une preuve depuis Lean, employer par exemple le fragment suivant.
 
