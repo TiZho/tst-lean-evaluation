@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 10 couvrent 89 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 11a couvrent 92 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -174,6 +174,16 @@ Le lot relie trois résultats de géométrie statistique à un exemple de ruptur
 
 Dans l’[exemple de relève](TST/RelayExample.lean), deux fournisseurs A et B desservent C. Le premier pas applique un choc à A. Si sa marge est dépassée, A perd son service et reporte une charge fixée sur B. Au second pas, C perd le service exactement si le choc a dépassé la marge de A et si le report dépasse la réserve de B. L’égalité entre réserve et report suffit à maintenir B. La borne de la garde linéaire de 12.13 donne une condition suffisante de maintien du service. Cet exemple supplémentaire ne compte pas parmi les 195 résultats.
 
+## Lot 11a
+
+Le [module gaussien](TSTGaussian.lean) construit la loi de x = μ + Lz à partir de normales standard indépendantes. Pour toute covariance définie positive, sa racine inversible fournit un tel L et la loi obtenue est la gaussienne multivariée de mathlib.
+
+| Résultat | Énoncé vérifié |
+|---|---|
+| 12.3 | La densité par rapport au volume de Lebesgue comporte le facteur jacobien constant. Le logarithme négatif du rapport à la densité au centre vaut la moitié du carré de la norme blanchie. Son gradient est la précision appliquée à l’écart centré et sa Hessienne est la précision, inverse de la covariance. |
+| 12.5 | Deux fois le potentiel suit la loi du χ² définie comme la somme des carrés de normales standard indépendantes. Le potentiel moyen vaut d/2. Pour d > 0 et 0 < ε < 1, le sous-niveau au quantile 1−ε a exactement cette probabilité. La preuve utilise la nullité des sphères pour obtenir la continuité de la fonction de répartition. |
+| 12.6 | Sous la loi échangeable des scores après identification, la probabilité de dépasser strictement le seuil empirique est au plus ε. Le rang est arrondi au supérieur et le seuil vaut +∞ si le rang dépasse la taille de calibration. Le comptage des rangs stricts inclut les ex æquo. [Calibration](TST/Calibration.lean) |
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
@@ -190,6 +200,8 @@ python3 scripts/mathlib-imports.py | xargs lake exe cache get
 lake build TST --wfail
 lake build TSTFinite
 lake env lean scripts/AuditIto.lean
+lake build TSTGaussian
+lake env lean scripts/AuditGaussian.lean
 ```
 
 Pour revérifier les déclarations du projet et de ses dépendances dans un environnement vierge du noyau, exécuter `LEAN_NUM_THREADS=2 lake env leanchecker --fresh -v TST`.

@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-pending = [Path("TST.lean"), Path("TSTIto.lean"), Path("TSTFinite.lean")]
+pending = [Path("TST.lean"), Path("TSTIto.lean"), Path("TSTFinite.lean"), Path("TSTGaussian.lean")]
 seen = set()
 imports = set()
 while pending:

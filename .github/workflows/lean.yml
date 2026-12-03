@@ -27,3 +27,7 @@ jobs:
         run: |
           lake build TSTFinite
           lake env lean scripts/AuditIto.lean
+      - name: Vérifier la géométrie gaussienne et la calibration
+        run: |
+          lake build TSTGaussian
+          lake env lean scripts/AuditGaussian.lean
