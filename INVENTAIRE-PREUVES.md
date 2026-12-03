@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 11c couvrent 98 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 12 couvrent 100 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -27,6 +27,7 @@
 - Lot 11a — les théorèmes 12.3, 12.5 et 12.6 figurent dans le [bilan du lot 11a](README.md#lot-11a).
 - Lot 11b — les propositions 12.7 à 12.9 figurent dans le [bilan du lot 11b](README.md#lot-11b).
 - Lot 11c — les résultats 12.10 à 12.12 figurent dans le [bilan du lot 11c](README.md#lot-11c). Le théorème 12.10 est vérifié sous sa formulation en lois de transition.
+- Lot 12 — le théorème 13.2 et la proposition 13.3 figurent dans le [bilan du lot 12](README.md#lot-12).
 
 ### Découpage du lot 2
 
@@ -440,8 +441,8 @@ Déclarer la classe compatible, les observations, les retards, les entrées et l
 
 **I02 · Non-identifiabilité à partir de la distribution** (R, § 13.2, p. 48)
 
-- Théorème **13.2** — Même loi, temps et circulation différents (p. 48).
-- Proposition **13.3** — Indétermination des flux bruts et des capacités (p. 48).
+- Théorème **13.2** — Même loi, temps et circulation différents (p. 48). [Preuve Lean](TST/InverseObservation.lean).
+- Proposition **13.3** — Indétermination des flux bruts et des capacités (p. 48). [Preuve Lean](TST/InverseObservation.lean).
 
 **I03 · Identification temporelle d’une réalisation linéaire** (T + R, § 13.3, p. 48)
 

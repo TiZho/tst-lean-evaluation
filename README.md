@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 11c couvrent 98 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 12 couvrent 100 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -195,6 +195,13 @@ Le [module gaussien](TSTGaussian.lean) construit la loi de x = μ + Lz à partir
 - **12.10 · Loi invariante.** Pour $A=(J-R)Σ⁻¹$, le semi-groupe d’Ornstein–Uhlenbeck envoie un point initial $x$ sur une gaussienne de moyenne $μ+B(x-μ)$ et de covariance $Σ-BΣBᵀ$, où $B=\exp(tA)$. Lean vérifie la positivité de cette covariance, son expression intégrale, la composition des transitions et leurs coefficients infinitésimaux. Une loi de probabilité est invariante si et seulement si elle vaut $N(μ,Σ)$. La preuve d’unicité admet toute loi initiale, même sans moments. La réalisation est formalisée au niveau des lois de transition. La construction d’une solution forte sur un espace brownien fixé reste distincte. [Transitions et preuve d’unicité](TST/GaussianFlow.lean)
 - **12.11 · Bilan d’énergie.** Le port apporte la puissance $(Gᵀτ)ᵀu$ et la dissipation vaut $τᵀRτ$. Sans entrée, le plus petit élément du spectre de $K^{1/2}RK^{1/2}$ donne le taux de décroissance exponentielle. Pour une diffusion du lot 9b de dérive $(J-R)τ$ et de bruit $S$, avec $SSᵀ=2R$, Lean vérifie le coefficient stochastique $Sᵀτ$, la correction $\operatorname{tr}(RK)$ et le bilan intégré presque sûr. La racine positive de $2R$ fournit le facteur canonique. [Bilans déterministe et stochastique](TSTStationary.lean)
 - **12.12 · Potentiel moyen.** Sous intégrabilité de la dissipation et centrage du bruit intégrable, le bilan en espérance donne la variation du potentiel moyen. Sur une fenêtre de bilan complet de volume résolu positif, cette variation vaut $(α-1)W_{\rm res}$. Sous la loi invariante, le potentiel moyen vaut $d/2$ et la dissipation moyenne vaut $\operatorname{tr}(RK)$. En dimension positive, cette trace est strictement positive, donc $α=1$ sur chaque fenêtre de durée positive. [Moments et ratio](TST/GaussianDynamics.lean)
+
+## Lot 12
+
+Ce lot ouvre le chapitre 13 par les deux résultats de la rubrique I02 sur la non-identifiabilité. [Preuves Lean](TST/InverseObservation.lean)
+
+- **13.2 · Même loi, dynamiques différentes.** En dimension un, pour toute variance $v=σ²>0$ et tout taux $κ>0$, la transition conserve la gaussienne de moyenne $μ$ et de variance $v$. Sur la loi jointe d’un pas, la covariance au retard $h≥0$ vaut $v e^{-κh}$. À tout retard strictement positif, elle distingue deux taux différents. En dimension deux, la covariance identité reste stationnaire pour chaque fréquence $ω$. Le spectre complexe de la dérive est exactement $-r±iω$.
+- **13.3 · Flux et seuils invisibles.** Ajouter un même volume $c>0$ à l’apport et à la résolution conserve la variation du stock. Si le volume résolu initial est positif, les deux alphas coïncident exactement quand cette variation est nulle. Pour une trajectoire dont la charge observée est majorée, tout seuil strictement supérieur à cette borne conserve la même évolution observée, quelle que soit la réponse prévue en cas de rupture.
 
 ## Reproduire la vérification
 

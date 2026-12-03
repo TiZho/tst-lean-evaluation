@@ -56,3 +56,4 @@ public import TST.RelayExample
 public import TST.Calibration
 public import TST.StatisticalChanges
 public import TST.GaussianFlow
+public import TST.InverseObservation
