@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 8 couvrent 86 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 10 couvrent 89 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -159,6 +159,20 @@ La preuve utilise [la formule de Granville Gu dans MathFin](https://github.com/f
 - `quadratic_ito` et `quadratic_generator` vérifient le stockage x²/2 et le générateur −ax² + σ²/2 pour la dérive −ax et l’amplitude σ.
 
 **Portée de 8.5.** La preuve est complète pour le modèle `Diffusion` à état initial déterministe, dérive continue presque sûrement et amplitudes continues adaptées avec représentants prévisibles de carré intégrable sur l’horizon. Chaque paire de bruits distincts satisfait les conditions de filtration commune du lot 9a. La localisation porte sur H. Le cas de coefficients seulement mesurables ou localement intégrables au sens stochastique reste hors de cet énoncé. L’inventaire conserve donc le statut partiel pour la formulation « diffusion bien posée » sans ces précisions.
+
+## Lot 10
+
+Le lot relie trois résultats de géométrie statistique à un exemple de rupture en réseau. Les preuves utilisent des covariances et des gardes déclarées dans des coordonnées fixées.
+
+| Proposition | Résultat vérifié |
+|---|---|
+| 12.4 | Un changement affine inversible conserve la valeur du potentiel centré et transforme la précision et l’effort par les matrices inverses appropriées. |
+| 12.13 | En coordonnées blanchies, le maximum spectral borne la garde quadratique et une direction propre réalise l’égalité en dimension positive. La garde linéaire admet également une direction d’égalité. |
+| 12.14 | Pour une covariance définie positive, la décomposition par complément de Schur sépare le coût du second bloc et le coût résiduel du premier. Pour une précision définie positive, le minimum sur le second bloc est atteint et coïncide avec le potentiel de la covariance marginale. |
+
+[Preuves du chapitre 12](TST/StatisticalGeometry.lean)
+
+Dans l’[exemple de relève](TST/RelayExample.lean), deux fournisseurs A et B desservent C. Le premier pas applique un choc à A. Si sa marge est dépassée, A perd son service et reporte une charge fixée sur B. Au second pas, C perd le service exactement si le choc a dépassé la marge de A et si le report dépasse la réserve de B. L’égalité entre réserve et report suffit à maintenir B. La borne de la garde linéaire de 12.13 donne une condition suffisante de maintien du service. Cet exemple supplémentaire ne compte pas parmi les 195 résultats.
 
 ## Reproduire la vérification
 

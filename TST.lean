@@ -51,3 +51,5 @@ public import TST.Generator
 public import TST.UniformAlert
 public import TST.DynamicIdentification
 public import TST.SignatureInformation
+public import TST.StatisticalGeometry
+public import TST.RelayExample

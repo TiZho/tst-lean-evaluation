@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 8 couvrent 86 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 10 couvrent 89 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -23,6 +23,7 @@
 - Lot 8 — neuf résultats vérifiés et une preuve partielle de 8.5, exclue du total, figurent dans le [bilan du lot 8](README.md#lot-8).
 - Lot 9a — [cas à deux bruits de 8.5](README.md#lot-9a), sans changement du total.
 - Lot 9b — [formule multidimensionnelle pour H de classe C²](README.md#lot-9b), sous hypothèses supplémentaires sur la diffusion.
+- Lot 10 — les propositions 12.4, 12.13 et 12.14 et un exemple de rupture en réseau figurent dans le [bilan du lot 10](README.md#lot-10).
 
 ### Découpage du lot 2
 
@@ -390,7 +391,7 @@ Fixer la mesure de référence, le rang de la covariance et le régime. Distingu
 **S02 · Représentation gaussienne et dualité** (R, § 12.2, p. 41)
 
 - Théorème **12.3** — Géométrie d’une gaussienne non dégénérée (p. 41).
-- Proposition **12.4** — Invariance affine (p. 41).
+- Proposition **12.4** — Invariance affine (p. 41). [Preuve Lean](TST/StatisticalGeometry.lean).
 
 **S03 · Région nominale et dimensions** (R + T, § 12.3, p. 41)
 
@@ -420,11 +421,11 @@ Fixer la mesure de référence, le rang de la covariance et le régime. Distingu
 
 **S09 · Raccordement aux gardes fonctionnelles** (R, § 12.9, p. 45)
 
-- Proposition **12.13** — Bornes gaussiennes de gardes déclarées (p. 45).
+- Proposition **12.13** — Bornes gaussiennes de gardes déclarées (p. 45). [Preuve Lean](TST/StatisticalGeometry.lean).
 
 **S10 · Composition gaussienne et élimination** (R, § 12.10, p. 46)
 
-- Proposition **12.14** — Décomposition conditionnelle exacte (p. 46).
+- Proposition **12.14** — Décomposition conditionnelle exacte (p. 46). [Preuve Lean](TST/StatisticalGeometry.lean).
 
 ### 13. Identification inverse et transfert des garanties (p. 47–52)
 
