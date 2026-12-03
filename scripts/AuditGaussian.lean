@@ -1,4 +1,5 @@
 import TSTGaussian
+import TSTStationary
 import TST.Calibration
 import TST.StatisticalChanges
 import Lean.Util.CollectAxioms
@@ -21,7 +22,17 @@ run_cmd do
       ``TST.StatisticalChanges.anchored_change,
       ``TST.StatisticalNormalization.quantile_coordinates,
       ``TST.StatisticalChanges.inverse_rate,
-      ``TST.StatisticalChanges.moving_energy] do
+      ``TST.StatisticalChanges.moving_energy,
+      ``TST.GaussianDynamics.lyapunov, ``TST.GaussianDynamics.trace_correction,
+      ``TST.GaussianDynamics.noise_factor, ``TST.GaussianFlow.from_point,
+      ``TST.GaussianFlow.infinitesimal_moments, ``TST.GaussianFlow.evolve_zero,
+      ``TST.GaussianFlow.innovation_integral, ``TST.GaussianFlow.stability, ``TST.GaussianFlow.innovation_psd,
+      ``TST.GaussianFlow.semigroup, ``TST.GaussianFlow.invariant_iff,
+      ``TST.GaussianRealization.port_output, ``TST.GaussianRealization.unforced_decay,
+      ``TST.GaussianRealization.noise_integrand, ``TST.GaussianRealization.ou_generator,
+      ``TST.GaussianRealization.ou_balance, ``TST.GaussianRealization.expected_balance, ``TST.GaussianDynamics.equilibrium_energy,
+      ``TST.GaussianDynamics.stationary_power, ``TST.GaussianDynamics.mean_ratio,
+      ``TST.GaussianDynamics.window_ratio, ``TST.GaussianDynamics.stationary_ratio] do
     let deps ← Lean.collectAxioms name
     for dep in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do

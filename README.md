@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 11b couvrent 95 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 11c couvrent 98 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -190,6 +190,12 @@ Le [module gaussien](TSTGaussian.lean) construit la loi de x = μ + Lz à partir
 - **12.8.** Si la loi réelle de X a une fonction de répartition F continue, F(X) suit la loi uniforme sur (0,1). Le quantile généralisé de la normale standard appliqué à F(X) suit la loi normale standard. La preuve établit aussi que les bornes 0 et 1 sont évitées presque sûrement. [Normalisation par quantiles](TSTGaussian.lean)
 - **12.9.** Pour un état, un centre et une covariance différentiables à l’instant considéré, la preuve dérive la précision inverse puis le potentiel quadratique. L’opérateur de covariance est supposé symétrique et inversible à cet instant, ce qui inclut le cas défini positif du manuscrit. La formule sépare les contributions des vitesses de l’état, du centre et de la covariance. [Potentiel mobile](TST/StatisticalChanges.lean)
 
+## Lot 11c
+
+- **12.10 · Loi invariante.** Pour $A=(J-R)Σ⁻¹$, le semi-groupe d’Ornstein–Uhlenbeck envoie un point initial $x$ sur une gaussienne de moyenne $μ+B(x-μ)$ et de covariance $Σ-BΣBᵀ$, où $B=\exp(tA)$. Lean vérifie la positivité de cette covariance, son expression intégrale, la composition des transitions et leurs coefficients infinitésimaux. Une loi de probabilité est invariante si et seulement si elle vaut $N(μ,Σ)$. La preuve d’unicité admet toute loi initiale, même sans moments. La réalisation est formalisée au niveau des lois de transition. La construction d’une solution forte sur un espace brownien fixé reste distincte. [Transitions et preuve d’unicité](TST/GaussianFlow.lean)
+- **12.11 · Bilan d’énergie.** Le port apporte la puissance $(Gᵀτ)ᵀu$ et la dissipation vaut $τᵀRτ$. Sans entrée, le plus petit élément du spectre de $K^{1/2}RK^{1/2}$ donne le taux de décroissance exponentielle. Pour une diffusion du lot 9b de dérive $(J-R)τ$ et de bruit $S$, avec $SSᵀ=2R$, Lean vérifie le coefficient stochastique $Sᵀτ$, la correction $\operatorname{tr}(RK)$ et le bilan intégré presque sûr. La racine positive de $2R$ fournit le facteur canonique. [Bilans déterministe et stochastique](TSTStationary.lean)
+- **12.12 · Potentiel moyen.** Sous intégrabilité de la dissipation et centrage du bruit intégrable, le bilan en espérance donne la variation du potentiel moyen. Sur une fenêtre de bilan complet de volume résolu positif, cette variation vaut $(α-1)W_{\rm res}$. Sous la loi invariante, le potentiel moyen vaut $d/2$ et la dissipation moyenne vaut $\operatorname{tr}(RK)$. En dimension positive, cette trace est strictement positive, donc $α=1$ sur chaque fenêtre de durée positive. [Moments et ratio](TST/GaussianDynamics.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
@@ -206,7 +212,7 @@ python3 scripts/mathlib-imports.py | xargs lake exe cache get
 lake build TST --wfail
 lake build TSTFinite
 lake env lean scripts/AuditIto.lean
-lake build TSTGaussian
+lake build TSTGaussian TSTStationary
 lake env lean scripts/AuditGaussian.lean
 ```
 
