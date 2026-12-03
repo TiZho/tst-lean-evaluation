@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 11a couvrent 92 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 11b couvrent 95 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -183,6 +183,12 @@ Le [module gaussien](TSTGaussian.lean) construit la loi de x = μ + Lz à partir
 | 12.3 | La densité par rapport au volume de Lebesgue comporte le facteur jacobien constant. Le logarithme négatif du rapport à la densité au centre vaut la moitié du carré de la norme blanchie. Son gradient est la précision appliquée à l’écart centré et sa Hessienne est la précision, inverse de la covariance. |
 | 12.5 | Deux fois le potentiel suit la loi du χ² définie comme la somme des carrés de normales standard indépendantes. Le potentiel moyen vaut d/2. Pour d > 0 et 0 < ε < 1, le sous-niveau au quantile 1−ε a exactement cette probabilité. La preuve utilise la nullité des sphères pour obtenir la continuité de la fonction de répartition. |
 | 12.6 | Sous la loi échangeable des scores après identification, la probabilité de dépasser strictement le seuil empirique est au plus ε. Le rang est arrondi au supérieur et le seuil vaut +∞ si le rang dépasse la taille de calibration. Le comptage des rangs stricts inclut les ex æquo. [Calibration](TST/Calibration.lean) |
+
+## Lot 11b
+
+- **12.7.** Sur une carte inversible entre ouverts, la densité transportée au point f(x) vaut p(x) divisée par la valeur absolue du déterminant de la dérivée. L’égalité des masses est vérifiée sur l’image de toute partie mesurable de la source. Pour ce représentant de la densité et deux densités ponctuelles positives, le potentiel ancré gagne la différence des logarithmes des jacobiens. [Changement de coordonnées](TST/StatisticalChanges.lean)
+- **12.8.** Si la loi réelle de X a une fonction de répartition F continue, F(X) suit la loi uniforme sur (0,1). Le quantile généralisé de la normale standard appliqué à F(X) suit la loi normale standard. La preuve établit aussi que les bornes 0 et 1 sont évitées presque sûrement. [Normalisation par quantiles](TSTGaussian.lean)
+- **12.9.** Pour un état, un centre et une covariance différentiables à l’instant considéré, la preuve dérive la précision inverse puis le potentiel quadratique. L’opérateur de covariance est supposé symétrique et inversible à cet instant, ce qui inclut le cas défini positif du manuscrit. La formule sépare les contributions des vitesses de l’état, du centre et de la covariance. [Potentiel mobile](TST/StatisticalChanges.lean)
 
 ## Reproduire la vérification
 

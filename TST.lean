@@ -54,3 +54,4 @@ public import TST.SignatureInformation
 public import TST.StatisticalGeometry
 public import TST.RelayExample
 public import TST.Calibration
+public import TST.StatisticalChanges

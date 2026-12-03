@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 11a couvrent 92 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 11b couvrent 95 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -25,6 +25,7 @@
 - Lot 9b — [formule multidimensionnelle pour H de classe C²](README.md#lot-9b), sous hypothèses supplémentaires sur la diffusion.
 - Lot 10 — les propositions 12.4, 12.13 et 12.14 et un exemple de rupture en réseau figurent dans le [bilan du lot 10](README.md#lot-10).
 - Lot 11a — les théorèmes 12.3, 12.5 et 12.6 figurent dans le [bilan du lot 11a](README.md#lot-11a).
+- Lot 11b — les propositions 12.7 à 12.9 figurent dans le [bilan du lot 11b](README.md#lot-11b).
 
 ### Découpage du lot 2
 
@@ -404,12 +405,12 @@ Fixer la mesure de référence, le rang de la covariance et le régime. Distingu
 
 **S05 · Densités générales et changements de coordonnées** (R, § 12.5, p. 43)
 
-- Proposition **12.7** — Terme jacobien d’une densité (p. 43).
-- Proposition **12.8** — Normalisation par quantiles (p. 43).
+- Proposition **12.7** — Terme jacobien d’une densité (p. 43). [Preuve Lean](TST/StatisticalChanges.lean).
+- Proposition **12.8** — Normalisation par quantiles (p. 43). [Preuve Lean](TSTGaussian.lean).
 
 **S06 · Références contextuelles et mobiles** (R, § 12.6, p. 43)
 
-- Proposition **12.9** — Variation d’un potentiel gaussien mobile (p. 43).
+- Proposition **12.9** — Variation d’un potentiel gaussien mobile (p. 43). [Preuve Lean](TST/StatisticalChanges.lean).
 
 **S07 · Existence de réalisations gaussiennes** (T, § 12.7, p. 44)
 

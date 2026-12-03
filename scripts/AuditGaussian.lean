@@ -1,5 +1,6 @@
 import TSTGaussian
 import TST.Calibration
+import TST.StatisticalChanges
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
@@ -14,7 +15,13 @@ run_cmd do
       ``TST.GaussianModel.mean_energy,
       ``TST.GaussianModel.coverage,
       ``TST.GaussianModel.gaussian_factor,
-      ``TST.GaussianModel.density_ratio, ``TST.GaussianModel.white_gradient, ``TST.Calibration.coverage] do
+      ``TST.GaussianModel.density_ratio, ``TST.GaussianModel.white_gradient, ``TST.Calibration.coverage,
+      ``TST.StatisticalChanges.transported_apply,
+      ``TST.StatisticalChanges.density_change,
+      ``TST.StatisticalChanges.anchored_change,
+      ``TST.StatisticalNormalization.quantile_coordinates,
+      ``TST.StatisticalChanges.inverse_rate,
+      ``TST.StatisticalChanges.moving_energy] do
     let deps ← Lean.collectAxioms name
     for dep in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do

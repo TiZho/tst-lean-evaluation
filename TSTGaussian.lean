@@ -227,3 +227,22 @@ theorem white_gradient (z : Space d) :
   simpa [e,precision,ContinuousLinearMap.adjoint_id] using (geometry (ContinuousLinearEquiv.refl ℝ (Space d)) 0 z).2.1
 
 end TST.GaussianModel
+
+@[expose] public section
+namespace TST.StatisticalNormalization
+open MeasureTheory ProbabilityTheory Set
+
+/-- 12.8. L'inverse généralisé est évalué dans l'intervalle ouvert presque sûrement. -/
+theorem quantile_coordinates {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {X : Ω → ℝ} {μ : Measure ℝ} [IsProbabilityMeasure μ]
+    (law : HasLaw X μ P) (continuous : Continuous (cdf μ)) :
+    let U := fun ω => cdf μ (X ω)
+    HasLaw U (volume.restrict (Ioo 0 1)) P ∧
+    (∀ᵐ ω ∂P, U ω ∈ Ioo 0 1) ∧
+    HasLaw (fun ω => MathFin.quantile (gaussianReal 0 1) (U ω)) (gaussianReal 0 1) P := by
+  intro U
+  have uniform := MathFin.hasLaw_cdf law continuous
+  exact ⟨uniform, (uniform.ae_iff (measurableSet_setOfPred.mp measurableSet_Ioo)).mpr
+    (ae_restrict_mem measurableSet_Ioo), (MathFin.hasLaw_quantile _).comp uniform⟩
+
+end TST.StatisticalNormalization
