@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 14 couvrent 103 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 15 couvrent 105 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -211,6 +211,13 @@ Ce lot ouvre le chapitre 13 par les deux résultats de la rubrique I02 sur la no
 ## Lot 14
 
 **13.6 · Identification d’un modèle linéaire discret complet.** Les états mesurés exactement et les commandes connues forment les colonnes de $Z$. Si ses lignes sont indépendantes, l’estimateur $\widehat\Theta=X_+ Z^+$ vérifie $\widehat\Theta-\Theta=EZ^+$, où $\Theta=[A_d\; B_d]$. Pour au moins une ligne de données, la preuve spectrale donne $\|Z^+\|_2=1/\sigma_{\min}(Z)$ et donc $\|\widehat\Theta-\Theta\|_2\leq\|E\|_2/\sigma_{\min}(Z)$. Lorsque $E=0$, les données déterminent exactement les deux matrices. Si le rang est déficient et qu’il existe au moins une coordonnée de sortie, Lean construit pour chaque modèle un autre modèle linéaire donnant les mêmes observations exactes. [Preuve Lean](TST/DiscreteIdentification.lean)
+
+## Lot 15
+
+- **13.8 · Limite de précision d’une sortie scalaire.** Pour un même scénario, soit $\ell$ l’infimum et $r$ le supremum des sorties compatibles avec l’histoire observée. Si cet ensemble est non vide et borné, le supremum des erreurs absolues de toute estimation ponctuelle vaut au moins $(r-\ell)/2$. Le milieu $(\ell+r)/2$ atteint exactement cette erreur, même si les valeurs extrêmes ne sont jamais observées.
+- **13.9 · Action sûre commune à un pas.** La commande choisie d’après l’histoire est sûre pour tous les couples modèle–état compatibles exactement quand elle appartient à l’intersection de leurs ensembles de commandes sûres. Pour chacun de ces couples, elle doit être admissible et conduire dans la cible pour toute perturbation autorisée.
+
+Lean vérifie aussi l’effet d’un raffinement de l’information. Restreindre les candidats à un sous-ensemble non vide peut réduire l’erreur optimale et conserve toute commande déjà sûre en commun. [Preuves Lean](TST/PartialInformation.lean)
 
 ## Reproduire la vérification
 

@@ -60,3 +60,4 @@ public import TST.InverseObservation
 public import TST.LagIdentification
 public import TST.SampledRotation
 public import TST.DiscreteIdentification
+public import TST.PartialInformation
