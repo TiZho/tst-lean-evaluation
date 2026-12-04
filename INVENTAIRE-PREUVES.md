@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 16 couvrent 106 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 17 couvrent 107 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -32,6 +32,7 @@
 - Lot 14 — le théorème 13.6 figure dans le [bilan du lot 14](README.md#lot-14).
 - Lot 15 — le théorème 13.8 et la proposition 13.9 figurent dans le [bilan du lot 15](README.md#lot-15).
 - Lot 16 — le théorème 13.10 figure dans le [bilan du lot 16](README.md#lot-16).
+- Lot 17 — la proposition 13.11 figure dans le [bilan du lot 17](README.md#lot-17).
 
 ### Découpage du lot 2
 
@@ -469,7 +470,7 @@ Déclarer la classe compatible, les observations, les retards, les entrées et l
 
 **I07 · Transport du potentiel par le modèle d’observation** (R, § 13.7, p. 51)
 
-- Proposition **13.11** — Potentiel relevé et directions invisibles (p. 51).
+- Proposition **13.11** — Potentiel relevé et directions invisibles (p. 51). [Preuve générale](TST/ObservedPotential.lean) et [cas gaussien](TSTGaussian.lean).
 
 **I08 · Réfutabilité et programme d’identification** (D + C, § 13.8, p. 52)
 

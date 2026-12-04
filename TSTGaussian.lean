@@ -1,6 +1,7 @@
 module
 
 public import TST.StatisticalGeometry
+public import TST.ObservedPotential
 public import MathFin.Probability.Laws.Quantile
 public import MathFin.Probability.Gaussian.GaussianMoments
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
@@ -54,6 +55,45 @@ theorem geometry (L : Space d ≃L[ℝ] Space d) (μ x : Space d) :
     · ext1 v
       simp [precision,InnerProductSpace.toDual_apply_apply,ContinuousLinearMap.adjoint_inner_left]
   · simpa only [Function.comp_def,id_eq,ContinuousLinearMap.comp_id] using (precision L).hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const μ)
+
+/-- 13.11. Au centre, la Hessienne relevée est la forme bilinéaire de la
+précision composée avec la différentielle de l'observation. -/
+theorem observed_hessian {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [CompleteSpace E] (L : Space d ≃L[ℝ] Space d) (μ : Space d) {Y : E → Space d}
+    (smooth : ContDiff ℝ 2 Y) {z : E} (center : Y z = μ) (v w : E) :
+    fderiv ℝ (fderiv ℝ (potential L μ ∘ Y)) z v w =
+      ⟪precision L (fderiv ℝ Y z v), fderiv ℝ Y z w⟫ := by
+  have hp : ContDiff ℝ 2 (potential L μ) := by
+    change ContDiff ℝ 2 (fun x => ‖L.symm (x - μ)‖^2 / 2)
+    have linear : ContDiff ℝ 2 (fun x => L.symm (x - μ)) := by fun_prop
+    exact (linear.norm_sq ℝ).div_const 2
+  have first : fderiv ℝ (potential L μ) = fun x => innerSL ℝ (precision L (x - μ)) := by
+    funext x
+    exact (geometry L μ x).2.1.hasFDerivAt.fderiv
+  have second := (innerSL ℝ (E := Space d)).hasFDerivAt.comp μ (geometry L μ μ).2.2
+  rw [(ObservedPotential.pullback smooth hp z).2, center, first]
+  change ((fderiv ℝ ((innerSL ℝ) ∘ (fun x => precision L (x - μ))) μ)
+    (fderiv ℝ Y z v)) (fderiv ℝ Y z w) + _ = _
+  rw [second.fderiv]
+  simp
+  rfl
+
+/-- Une direction invisible non nulle annule la forme contre toute autre
+direction et interdit une minoration quadratique uniforme strictement positive. -/
+theorem observed_degenerate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [CompleteSpace E] (L : Space d ≃L[ℝ] Space d) (μ : Space d) {Y : E → Space d}
+    (smooth : ContDiff ℝ 2 Y) {z : E} (center : Y z = μ)
+    {v : E} (nonzero : v ≠ 0) (hidden : fderiv ℝ Y z v = 0) :
+    let B := fderiv ℝ (fderiv ℝ (potential L μ ∘ Y)) z
+    (∀ w, B v w = 0) ∧ ¬ ∃ c : ℝ, 0 < c ∧ ∀ u, c * ‖u‖^2 ≤ B u u := by
+  intro B
+  have null (w : E) : B v w = 0 := by
+    simp [B, observed_hessian L μ smooth center, hidden]
+  refine ⟨null, ?_⟩
+  rintro ⟨c, hc, bound⟩
+  have h := bound v
+  rw [null] at h
+  exact (not_lt_of_ge h) (mul_pos hc (pow_pos (norm_pos_iff.mpr nonzero) 2))
 
 def sample (L : Space d ≃L[ℝ] Space d) (μ : Space d) (z : Fin d → ℝ) :=
   μ + L (toLp 2 z)

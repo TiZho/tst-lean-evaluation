@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 16 couvrent 106 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 17 couvrent 107 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -222,6 +222,10 @@ Lean vérifie aussi l’effet d’un raffinement de l’information. Restreindre
 ## Lot 16
 
 **13.10 · Propagation d’une enveloppe d’identification.** Pour une même suite de commandes, si l’écart entre les modèles au pas $k$ est majoré par $ε_k$ pour toute perturbation admissible et que le modèle prédit est $L_k$-lipschitzien sur le domaine de comparaison, la distance entre les trajectoires est majorée par $e_k$, avec $e_{k+1}=L_k e_k+ε_k$. La formule explicite multiplie chaque erreur locale par les gains des pas suivants. Pour une garde prédite de constante de Lipschitz $L_g$ et d’erreur de modèle au plus $δ$, une valeur prédite inférieure ou égale à $-(L_g e_k+δ)$ garantit que la garde réelle est inférieure ou égale à zéro. Le domaine doit contenir les états comparés à chaque application de la borne. [Preuve Lean](TST/IdentificationEnvelope.lean)
+
+## Lot 17
+
+**13.11 · Potentiel relevé et directions invisibles.** Pour une observation $Y$ et un potentiel $H$ de classe $C^2$, le gradient de $H\circ Y$ s’obtient en appliquant l’adjoint de $DY$ au gradient de $H$. Sa Hessienne comporte un terme dû à la courbure de $H$ et un autre dû à celle de $Y$. Au centre gaussien, le second terme s’annule et la Hessienne vaut $DY^\top\Sigma^{-1}DY$. Tout vecteur non nul du noyau de $DY$ y exclut une minoration par $c\|v\|^2$ pour une constante $c>0$ valable dans toutes les directions. Si l’observation est linéaire, le potentiel est exactement constant sur chaque fibre. [Transport du potentiel](TST/ObservedPotential.lean) et [cas gaussien](TSTGaussian.lean).
 
 ## Reproduire la vérification
 

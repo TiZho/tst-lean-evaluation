@@ -62,3 +62,4 @@ public import TST.SampledRotation
 public import TST.DiscreteIdentification
 public import TST.PartialInformation
 public import TST.IdentificationEnvelope
+public import TST.ObservedPotential
