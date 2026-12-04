@@ -5,6 +5,7 @@ import TST.LagIdentification
 import TST.SampledRotation
 import TST.DiscreteIdentification
 import TST.PartialInformation
+import TST.IdentificationEnvelope
 import TST.Calibration
 import TST.StatisticalChanges
 import Lean.Util.CollectAxioms
@@ -53,7 +54,9 @@ run_cmd do
       ``TST.DiscreteIdentification.stability, ``TST.DiscreteIdentification.exact_recovery,
       ``TST.DiscreteIdentification.ambiguity,
       ``TST.PartialInformation.scalar_minimax, ``TST.PartialInformation.common_safe_iff,
-      ``TST.PartialInformation.radius_refinement, ``TST.PartialInformation.commonActions_refinement] do
+      ``TST.PartialInformation.radius_refinement, ``TST.PartialInformation.commonActions_refinement,
+      ``TST.IdentificationEnvelope.radius_formula, ``TST.IdentificationEnvelope.trajectory_bound,
+      ``TST.IdentificationEnvelope.guard_transfer] do
     let deps ← Lean.collectAxioms name
     for dep in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do

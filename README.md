@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 15 couvrent 105 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 16 couvrent 106 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -218,6 +218,10 @@ Ce lot ouvre le chapitre 13 par les deux résultats de la rubrique I02 sur la no
 - **13.9 · Action sûre commune à un pas.** La commande choisie d’après l’histoire est sûre pour tous les couples modèle–état compatibles exactement quand elle appartient à l’intersection de leurs ensembles de commandes sûres. Pour chacun de ces couples, elle doit être admissible et conduire dans la cible pour toute perturbation autorisée.
 
 Lean vérifie aussi l’effet d’un raffinement de l’information. Restreindre les candidats à un sous-ensemble non vide peut réduire l’erreur optimale et conserve toute commande déjà sûre en commun. [Preuves Lean](TST/PartialInformation.lean)
+
+## Lot 16
+
+**13.10 · Propagation d’une enveloppe d’identification.** Pour une même suite de commandes, si l’écart entre les modèles au pas $k$ est majoré par $ε_k$ pour toute perturbation admissible et que le modèle prédit est $L_k$-lipschitzien sur le domaine de comparaison, la distance entre les trajectoires est majorée par $e_k$, avec $e_{k+1}=L_k e_k+ε_k$. La formule explicite multiplie chaque erreur locale par les gains des pas suivants. Pour une garde prédite de constante de Lipschitz $L_g$ et d’erreur de modèle au plus $δ$, une valeur prédite inférieure ou égale à $-(L_g e_k+δ)$ garantit que la garde réelle est inférieure ou égale à zéro. Le domaine doit contenir les états comparés à chaque application de la borne. [Preuve Lean](TST/IdentificationEnvelope.lean)
 
 ## Reproduire la vérification
 
