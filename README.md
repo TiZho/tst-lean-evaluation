@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 19 couvrent 109 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 20 couvrent 111 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -241,6 +241,11 @@ Le chapitre 14 illustre les résultats d’identification par cinq exemples synt
 
 - **15.2 · Interaction géométrique.** Sur le domaine où les trois densités sont positives, le logarithme du rapport entre la densité jointe et le produit des marginales corrige la somme des potentiels marginaux. Lean vérifie la dérivée partielle en $x$ et la dérivée mixte sous les hypothèses locales de différentiabilité. Pour toute loi jointe de probabilité, l’information mutuelle est positive ou nulle et s’annule exactement lorsque la loi est le produit de ses marginales. Elle est invariante sous deux changements de coordonnées bimesurables séparés. En cas d’absolue continuité et d’intégrabilité, elle est l’espérance du logarithme du rapport de vraisemblance. [Preuves de l’interaction](TST/StatisticalCoupling.lean)
 - **15.3 · Marginales identiques, couplages distincts.** Pour deux normales standard indépendantes $U,V$, les couples $(U,U)$, $(U,-U)$ et $(U,V)$ ont les mêmes marginales et des covariances respectives de 1, −1 et 0. Pour tout $-1<ρ<1$, la gaussienne bivariée de corrélation $ρ$ a aussi ces deux marginales et admet une densité partout strictement positive. Deux valeurs distinctes de $ρ$ donnent des lois distinctes. [Preuves des couplages gaussiens](TST/GaussianCoupling.lean)
+
+## Lot 20
+
+- **15.4 · Régression gaussienne complète.** Pour une covariance jointe définie positive, la loi de $Y$ conditionnellement à $X=x$ admet une version gaussienne. Sa moyenne est $m(x)=μ_Y+L(x-μ_X)$ avec $L=Σ_{YX}Σ_{XX}^{-1}$, et sa covariance est le complément de Schur $S=Σ_{YY}-LΣ_{XY}$. Lean vérifie que l’intégration des lois conditionnelles sur la marginale de $X$ restitue la loi jointe sur tout ensemble mesurable. Il établit aussi $Dm=L$, $S=K_{YY}^{-1}$ et $L=-K_{YY}^{-1}K_{YX}$ pour $K=Σ^{-1}$. [Preuves de régression](TST/GaussianRegression.lean)
+- **15.5 · Moyenne et tension conditionnelles.** Sur un support fixe, la densité conditionnelle est proportionnelle à $e^{-H(x,y)}$. Pour une coordonnée observée, la dérivée de son logarithme vaut l’opposé de la dérivée de $H$ en cette coordonnée, centré sous la loi conditionnelle. Pour une observable réelle $f(Y)$, la dérivée de sa moyenne vaut $-\operatorname{Cov}(f(Y),\partial_x H(x,Y)\mid X=x)$. La preuve dérive le numérateur et la constante de normalisation sous domination locale intégrable. [Preuves de sensibilité](TST/ConditionalResponse.lean)
 
 ## Reproduire la vérification
 

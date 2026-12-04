@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 19 couvrent 109 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 20 couvrent 111 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -35,6 +35,7 @@
 - Lot 17 — la proposition 13.11 figure dans le [bilan du lot 17](README.md#lot-17).
 - Lot 18 — les cinq exemples du chapitre 14 figurent dans le [bilan du lot 18](README.md#lot-18).
 - Lot 19 — les propositions 15.2 et 15.3 figurent dans le [bilan du lot 19](README.md#lot-19).
+- Lot 20 — les propositions 15.4 et 15.5 figurent dans le [bilan du lot 20](README.md#lot-20).
 
 ### Découpage du lot 2
 
@@ -515,8 +516,8 @@ Fixer les variables conditionnées et la partition. Vérifier la non-dégénére
 
 **S12 · Lois conditionnelles et sensibilité de la moyenne** (R + T, § 15.2, p. 57)
 
-- Proposition **15.4** — Régression gaussienne complète (p. 57).
-- Proposition **15.5** — Moyenne et tension conditionnelles générales (p. 58).
+- Proposition **15.4** — [Régression gaussienne complète](TST/GaussianRegression.lean) (p. 57).
+- Proposition **15.5** — [Moyenne et tension conditionnelles générales](TST/ConditionalResponse.lean) (p. 58).
 
 **S13 · Raideurs croisées et réponse modale locale** (R, § 15.3, p. 58)
 

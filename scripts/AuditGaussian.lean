@@ -8,6 +8,8 @@ import TST.PartialInformation
 import TST.IdentificationEnvelope
 import TST.ObservedPotential
 import TST.StatisticalCoupling
+import TST.GaussianRegression
+import TST.ConditionalResponse
 import TST.GaussianCoupling
 import TST.ReconstructionExamples
 import TST.Calibration
@@ -73,6 +75,12 @@ run_cmd do
       ``TST.StatisticalCoupling.mixed_partial, ``TST.StatisticalCoupling.information_zero_iff,
       ``TST.StatisticalCoupling.information_integral, ``TST.StatisticalCoupling.information_transport,
       ``TST.GaussianCoupling.three_couplings, ``TST.GaussianCoupling.marginals_covariance,
+      ``TST.GaussianRegression.mean_derivative, ``TST.GaussianRegression.residual_pos,
+      ``TST.GaussianRegression.precision_blocks, ``TST.GaussianRegression.joint_law,
+      ``TST.GaussianRegression.conditional_measurable, ``TST.GaussianRegression.conditional_law,
+      ``TST.ConditionalResponse.mean_eq_integral,
+      ``TST.ConditionalResponse.moment_derivative, ``TST.ConditionalResponse.conditional_response,
+      ``TST.ConditionalResponse.mean_derivative_covariance,
       ``TST.GaussianCoupling.distinct_laws, ``TST.GaussianCoupling.positive_density,
       ``TST.SampledRotation.integer_samples, ``TST.SampledRotation.half_step_distinct] do
     let deps ← Lean.collectAxioms name

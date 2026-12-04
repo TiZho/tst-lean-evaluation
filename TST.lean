@@ -66,3 +66,5 @@ public import TST.ObservedPotential
 public import TST.ReconstructionExamples
 public import TST.StatisticalCoupling
 public import TST.GaussianCoupling
+public import TST.GaussianRegression
+public import TST.ConditionalResponse
