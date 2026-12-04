@@ -8,6 +8,8 @@ import TST.PartialInformation
 import TST.IdentificationEnvelope
 import TST.ObservedPotential
 import TST.StatisticalCoupling
+import TST.ConditionalMode
+import TST.PrecisionGraph
 import TST.GaussianRegression
 import TST.ConditionalResponse
 import TST.GaussianCoupling
@@ -75,6 +77,8 @@ run_cmd do
       ``TST.StatisticalCoupling.mixed_partial, ``TST.StatisticalCoupling.information_zero_iff,
       ``TST.StatisticalCoupling.information_integral, ``TST.StatisticalCoupling.information_transport,
       ``TST.GaussianCoupling.three_couplings, ``TST.GaussianCoupling.marginals_covariance,
+      ``TST.ConditionalMode.local_mode, ``TST.ConditionalMode.gain_bound, ``TST.PrecisionGraph.bivariate,
+      ``TST.PrecisionGraph.conditional_pair,
       ``TST.GaussianRegression.mean_derivative, ``TST.GaussianRegression.residual_pos,
       ``TST.GaussianRegression.precision_blocks, ``TST.GaussianRegression.joint_law,
       ``TST.GaussianRegression.conditional_measurable, ``TST.GaussianRegression.conditional_law,

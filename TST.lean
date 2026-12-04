@@ -68,3 +68,5 @@ public import TST.StatisticalCoupling
 public import TST.GaussianCoupling
 public import TST.GaussianRegression
 public import TST.ConditionalResponse
+public import TST.ConditionalMode
+public import TST.PrecisionGraph
