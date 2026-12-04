@@ -1,6 +1,8 @@
 import TSTGaussian
 import TSTStationary
 import TST.InverseObservation
+import TST.LagIdentification
+import TST.SampledRotation
 import TST.Calibration
 import TST.StatisticalChanges
 import Lean.Util.CollectAxioms
@@ -37,7 +39,13 @@ run_cmd do
       ``TST.InverseObservation.scalar_stationary, ``TST.InverseObservation.scalar_lag,
       ``TST.InverseObservation.lag_injective, ``TST.InverseObservation.rotating_stationary,
       ``TST.InverseObservation.rotating_spectrum, ``TST.InverseObservation.gross_flows,
-      ``TST.InverseObservation.unseen_thresholds] do
+      ``TST.InverseObservation.unseen_thresholds,
+      ``TST.LagIdentification.step_covariances, ``TST.LagIdentification.lyapunov_of_stationary,
+      ``TST.LagIdentification.reconstruct, ``TST.LagIdentification.gramian_psd,
+      ``TST.LagIdentification.gaussian_stationary_step, ``TST.SampledRotation.alias_dual,
+      ``TST.SampledRotation.rotation_innovation, ``TST.SampledRotation.alias_transition,
+      ``TST.SampledRotation.sampled_marginal, ``TST.SampledRotation.alias_sampled,
+      ``TST.SampledRotation.alias_process_law] do
     let deps ← Lean.collectAxioms name
     for dep in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do

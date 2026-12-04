@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 12 couvrent 100 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 13 couvrent 102 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -202,6 +202,11 @@ Ce lot ouvre le chapitre 13 par les deux résultats de la rubrique I02 sur la no
 
 - **13.2 · Même loi, dynamiques différentes.** En dimension un, pour toute variance $v=σ²>0$ et tout taux $κ>0$, la transition conserve la gaussienne de moyenne $μ$ et de variance $v$. Sur la loi jointe d’un pas, la covariance au retard $h≥0$ vaut $v e^{-κh}$. À tout retard strictement positif, elle distingue deux taux différents. En dimension deux, la covariance identité reste stationnaire pour chaque fréquence $ω$. Le spectre complexe de la dérive est exactement $-r±iω$.
 - **13.3 · Flux et seuils invisibles.** Ajouter un même volume $c>0$ à l’apport et à la résolution conserve la variation du stock. Si le volume résolu initial est positif, les deux alphas coïncident exactement quand cette variation est nulle. Pour une trajectoire dont la charge observée est majorée, tout seuil strictement supérieur à cette borne conserve la même évolution observée, quelle que soit la réponse prévue en cas de rupture.
+
+## Lot 13
+
+- **13.4 · Reconstruction par covariance à retards.** Pour l’état complet centré, $C(h)$ place la coordonnée future en ligne et la coordonnée présente en colonne. L’indépendance de l’innovation donne $C(h)=e^{hA}\Sigma$. Si $\Sigma$ est définie positive, la dérivée à droite en zéro détermine $A=C'(0+)\Sigma^{-1}$. En dérivant la covariance marginale stationnaire, Lean obtient l’équation de Lyapunov et sépare $A\Sigma$ en une partie antisymétrique $J$ et une partie dissipative $-R$, avec $R=BB^\top/2$. La preuve travaille avec les moments de population de la transition linéaire. Une réalisation gaussienne construit l’innovation à partir de sa covariance intégrée et accepte un bruit de rang déficient. [Reconstruction temporelle](TST/LagIdentification.lean)
+- **13.5 · Ambiguïté de phase.** Dans le modèle plan de 13.2, pour tout pas $\Delta>0$ et tout entier $n$, les fréquences $\omega$ et $\omega+2\pi n/\Delta$ ont la même transition. La covariance du bruit sur un pas vaut $(1-e^{-2r\Delta})I$. La construction conserve l’historique à chaque tirage, ce qui donne l’égalité des lois jointes de tous les préfixes. L’unicité d’une loi à partir de ses projections finies donne l’égalité des lois des suites échantillonnées correspondantes. [Preuve de l’ambiguïté de phase](TST/SampledRotation.lean)
 
 ## Reproduire la vérification
 
