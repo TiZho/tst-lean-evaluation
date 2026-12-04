@@ -64,3 +64,5 @@ public import TST.PartialInformation
 public import TST.IdentificationEnvelope
 public import TST.ObservedPotential
 public import TST.ReconstructionExamples
+public import TST.StatisticalCoupling
+public import TST.GaussianCoupling

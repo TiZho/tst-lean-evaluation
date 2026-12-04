@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 18 couvrent 107 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 19 couvrent 109 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -236,6 +236,11 @@ Le chapitre 14 illustre les résultats d’identification par cinq exemples synt
 - **14.3.** La plage nominale [56, 64] contient 63,5, qui dépasse la garde 63. La valeur 65 est hors de cette plage et respecte la garde 70. Le sous-niveau de potentiel 9/8 correspond exactement à [57, 63]. Sur cent observations normales standard indépendantes, la probabilité d’au moins une sortie de [−2, 2] vaut $1-p^{100}$, où $p$ est la probabilité de rester dans l’intervalle sur une observation.
 - **14.4.** Doubler l’écart-type à état fixé ou rapprocher l’état du centre à écart-type fixé produit la même baisse du potentiel de 2 à 1/2.
 - **14.5.** Avec un amortissement de 0,4, les fréquences 1 et $1+2π$ ont les mêmes lois jointes aux secondes entières en régime stationnaire. Leurs opérateurs de transition linéaire diffèrent à une demi-seconde. Dans le système à état caché, la même observation 1 admet les vitesses 0 et −2 et laisse indéterminé le signe de la seconde coordonnée. [Rotations échantillonnées](TST/SampledRotation.lean)
+
+## Lot 19
+
+- **15.2 · Interaction géométrique.** Sur le domaine où les trois densités sont positives, le logarithme du rapport entre la densité jointe et le produit des marginales corrige la somme des potentiels marginaux. Lean vérifie la dérivée partielle en $x$ et la dérivée mixte sous les hypothèses locales de différentiabilité. Pour toute loi jointe de probabilité, l’information mutuelle est positive ou nulle et s’annule exactement lorsque la loi est le produit de ses marginales. Elle est invariante sous deux changements de coordonnées bimesurables séparés. En cas d’absolue continuité et d’intégrabilité, elle est l’espérance du logarithme du rapport de vraisemblance. [Preuves de l’interaction](TST/StatisticalCoupling.lean)
+- **15.3 · Marginales identiques, couplages distincts.** Pour deux normales standard indépendantes $U,V$, les couples $(U,U)$, $(U,-U)$ et $(U,V)$ ont les mêmes marginales et des covariances respectives de 1, −1 et 0. Pour tout $-1<ρ<1$, la gaussienne bivariée de corrélation $ρ$ a aussi ces deux marginales et admet une densité partout strictement positive. Deux valeurs distinctes de $ρ$ donnent des lois distinctes. [Preuves des couplages gaussiens](TST/GaussianCoupling.lean)
 
 ## Reproduire la vérification
 

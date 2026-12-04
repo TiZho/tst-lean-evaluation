@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 18 couvrent 107 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 19 couvrent 109 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -34,6 +34,7 @@
 - Lot 16 — le théorème 13.10 figure dans le [bilan du lot 16](README.md#lot-16).
 - Lot 17 — la proposition 13.11 figure dans le [bilan du lot 17](README.md#lot-17).
 - Lot 18 — les cinq exemples du chapitre 14 figurent dans le [bilan du lot 18](README.md#lot-18).
+- Lot 19 — les propositions 15.2 et 15.3 figurent dans le [bilan du lot 19](README.md#lot-19).
 
 ### Découpage du lot 2
 
@@ -509,8 +510,8 @@ Fixer les variables conditionnées et la partition. Vérifier la non-dégénére
 **S11 · Couplage joint, copules et interaction de potentiel** (D + R, § 15.1, p. 56)
 
 - Définition **15.1** — Couplage statistique ponctuel (p. 56).
-- Proposition **15.2** — Interaction géométrique (p. 56).
-- Proposition **15.3** — Marginales identiques, couplages distincts (p. 57).
+- Proposition **15.2** — [Interaction géométrique](TST/StatisticalCoupling.lean) (p. 56).
+- Proposition **15.3** — [Marginales identiques, couplages distincts](TST/GaussianCoupling.lean) (p. 57).
 
 **S12 · Lois conditionnelles et sensibilité de la moyenne** (R + T, § 15.2, p. 57)
 

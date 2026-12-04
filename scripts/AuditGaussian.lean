@@ -7,6 +7,8 @@ import TST.DiscreteIdentification
 import TST.PartialInformation
 import TST.IdentificationEnvelope
 import TST.ObservedPotential
+import TST.StatisticalCoupling
+import TST.GaussianCoupling
 import TST.ReconstructionExamples
 import TST.Calibration
 import TST.StatisticalChanges
@@ -67,6 +69,11 @@ run_cmd do
       ``TST.ReconstructionExamples.conditional_split, ``TST.ReconstructionExamples.correlated_modes,
       ``TST.ReconstructionExamples.nominal_guards, ``TST.ReconstructionExamples.monitoring,
       ``TST.ReconstructionExamples.reference_change, ``TST.ReconstructionExamples.hidden_state,
+      ``TST.StatisticalCoupling.joint_potential, ``TST.StatisticalCoupling.first_partial,
+      ``TST.StatisticalCoupling.mixed_partial, ``TST.StatisticalCoupling.information_zero_iff,
+      ``TST.StatisticalCoupling.information_integral, ``TST.StatisticalCoupling.information_transport,
+      ``TST.GaussianCoupling.three_couplings, ``TST.GaussianCoupling.marginals_covariance,
+      ``TST.GaussianCoupling.distinct_laws, ``TST.GaussianCoupling.positive_density,
       ``TST.SampledRotation.integer_samples, ``TST.SampledRotation.half_step_distinct] do
     let deps ← Lean.collectAxioms name
     for dep in deps do
