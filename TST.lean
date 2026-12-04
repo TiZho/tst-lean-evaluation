@@ -63,3 +63,4 @@ public import TST.DiscreteIdentification
 public import TST.PartialInformation
 public import TST.IdentificationEnvelope
 public import TST.ObservedPotential
+public import TST.ReconstructionExamples

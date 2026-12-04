@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 17 couvrent 107 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 18 couvrent 107 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -33,6 +33,7 @@
 - Lot 15 — le théorème 13.8 et la proposition 13.9 figurent dans le [bilan du lot 15](README.md#lot-15).
 - Lot 16 — le théorème 13.10 figure dans le [bilan du lot 16](README.md#lot-16).
 - Lot 17 — la proposition 13.11 figure dans le [bilan du lot 17](README.md#lot-17).
+- Lot 18 — les cinq exemples du chapitre 14 figurent dans le [bilan du lot 18](README.md#lot-18).
 
 ### Découpage du lot 2
 
@@ -483,23 +484,23 @@ Reprendre les modèles synthétiques et leurs paramètres pour construire des t�
 
 **§ 14.1 · Une même dispersion, deux relaxations**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- [Relaxations et potentiel moyen](TST/ReconstructionExamples.lean).
 
 **§ 14.2 · Corrélation, direction et hiérarchie**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- [Modes de la covariance et décomposition conditionnelle](TST/ReconstructionExamples.lean).
 
 **§ 14.3 · Seuil nominal et contrainte externe**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- [Gardes et probabilité de surveillance](TST/ReconstructionExamples.lean).
 
 **§ 14.4 · Régime qui s’adapte ou système qui s’apaise**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- [Changement de référence](TST/ReconstructionExamples.lean).
 
 **§ 14.5 · Aliasing et variable cachée**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- [Rotations aux pas entier et demi-entier](TST/SampledRotation.lean) et [état caché](TST/ReconstructionExamples.lean).
 
 ### 15. Couplages statistiques et réponses conditionnelles (p. 56–59)
 

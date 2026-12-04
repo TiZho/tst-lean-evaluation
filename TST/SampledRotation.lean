@@ -160,4 +160,32 @@ theorem alias_process_law (μ : E) {r : ℝ} (hr : 0 < r) (ω : ℝ) {Δ : ℝ} 
   change σ.map (select ∘ initialSegment) = ρ.map (select ∘ initialSegment)
   rw [← Measure.map_map ms mp,← Measure.map_map ms mp,eq]
 
+/-- 14.5. À une demi-seconde, les deux opérateurs ont des signes opposés. -/
+theorem half_step_distinct :
+    GaussianFlow.dual (circulation (1 + 2*Real.pi) - (2/5 : ℝ) • (1 : M)) (1/2) ≠
+      GaussianFlow.dual (circulation 1 - (2/5 : ℝ) • (1 : M)) (1/2) := by
+  rw [dual_rotation, dual_rotation]
+  let z := Complex.exp (exponent (2/5) 1 (1/2))
+  have angle : exponent (2/5) (1+2*Real.pi) (1/2) =
+      exponent (2/5) 1 (1/2) + -(Real.pi * Complex.I) := by
+    unfold exponent
+    push_cast
+    ring
+  rw [angle, Complex.exp_add, Complex.exp_neg_pi_mul_I, mul_neg_one]
+  intro eq
+  have matrices : plane (-z) = plane z := (op).injective eq
+  have re := congrArg (fun A : M => A 0 0) matrices
+  have im := congrArg (fun A : M => A 1 0) matrices
+  change -z.re = z.re at re
+  change -z.im = z.im at im
+  have zero : z = 0 := Complex.ext (show z.re = 0 by linarith) (show z.im = 0 by linarith)
+  exact Complex.exp_ne_zero _ zero
+
+/-- À une seconde les lois jointes coïncident pour toute longueur d'historique. -/
+theorem integer_samples (k : ℕ) :
+    sampled 0 (circulation (1+2*Real.pi) - (2/5 : ℝ) • (1 : M)) 1 k =
+    sampled 0 (circulation 1 - (2/5 : ℝ) • (1 : M)) 1 k := by
+  simpa using (alias_sampled 0 (by norm_num : (0:ℝ) < 2/5) 1 (by norm_num : (0:ℝ) < 1)
+    (1 : ℤ)).2.2 k
+
 end TST.SampledRotation

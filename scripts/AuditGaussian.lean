@@ -7,6 +7,7 @@ import TST.DiscreteIdentification
 import TST.PartialInformation
 import TST.IdentificationEnvelope
 import TST.ObservedPotential
+import TST.ReconstructionExamples
 import TST.Calibration
 import TST.StatisticalChanges
 import Lean.Util.CollectAxioms
@@ -59,7 +60,14 @@ run_cmd do
       ``TST.IdentificationEnvelope.radius_formula, ``TST.IdentificationEnvelope.trajectory_bound,
       ``TST.IdentificationEnvelope.guard_transfer,
       ``TST.ObservedPotential.pullback, ``TST.ObservedPotential.linear_invisible,
-      ``TST.GaussianModel.observed_hessian, ``TST.GaussianModel.observed_degenerate] do
+      ``TST.GaussianModel.observed_hessian, ``TST.GaussianModel.observed_degenerate,
+      ``TST.ReconstructionExamples.one_second, ``TST.ReconstructionExamples.relaxation_values,
+      ``TST.ReconstructionExamples.expected_score, ``TST.ReconstructionExamples.mean_balance,
+      ``TST.ReconstructionExamples.mean_trends, ``TST.ReconstructionExamples.cov_positive,
+      ``TST.ReconstructionExamples.conditional_split, ``TST.ReconstructionExamples.correlated_modes,
+      ``TST.ReconstructionExamples.nominal_guards, ``TST.ReconstructionExamples.monitoring,
+      ``TST.ReconstructionExamples.reference_change, ``TST.ReconstructionExamples.hidden_state,
+      ``TST.SampledRotation.integer_samples, ``TST.SampledRotation.half_step_distinct] do
     let deps ← Lean.collectAxioms name
     for dep in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do

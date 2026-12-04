@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 17 couvrent 107 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 18 couvrent 107 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -226,6 +226,16 @@ Lean vérifie aussi l’effet d’un raffinement de l’information. Restreindre
 ## Lot 17
 
 **13.11 · Potentiel relevé et directions invisibles.** Pour une observation $Y$ et un potentiel $H$ de classe $C^2$, le gradient de $H\circ Y$ s’obtient en appliquant l’adjoint de $DY$ au gradient de $H$. Sa Hessienne comporte un terme dû à la courbure de $H$ et un autre dû à celle de $Y$. Au centre gaussien, le second terme s’annule et la Hessienne vaut $DY^\top\Sigma^{-1}DY$. Tout vecteur non nul du noyau de $DY$ y exclut une minoration par $c\|v\|^2$ pour une constante $c>0$ valable dans toutes les directions. Si l’observation est linéaire, le potentiel est exactement constant sur chaque fibre. [Transport du potentiel](TST/ObservedPotential.lean) et [cas gaussien](TSTGaussian.lean).
+
+## Lot 18
+
+Le chapitre 14 illustre les résultats d’identification par cinq exemples synthétiques. Les preuves utilisent les valeurs exactes des paramètres et des expressions de probabilité du manuscrit. [Exemples de reconstruction](TST/ReconstructionExamples.lean)
+
+- **14.1.** Pour une moyenne de 10 et une variance de 4, les temps de relaxation sont 10 s et 0,5 s. Les corrélations à une seconde valent respectivement $e^{-0,1}$ et $e^{-2}$. Pour la loi de transition scalaire, Lean calcule le potentiel moyen, son bilan et sa limite de 1/2. Le potentiel moyen croît depuis le centre et décroît depuis 16.
+- **14.2.** Avec une corrélation de 0,95, les écarts (2, 2) et (2, −2) donnent des potentiels joints de 80/39 et 80. La somme des potentiels marginaux vaut 4 dans les deux cas. La décomposition conditionnelle conserve la différence.
+- **14.3.** La plage nominale [56, 64] contient 63,5, qui dépasse la garde 63. La valeur 65 est hors de cette plage et respecte la garde 70. Le sous-niveau de potentiel 9/8 correspond exactement à [57, 63]. Sur cent observations normales standard indépendantes, la probabilité d’au moins une sortie de [−2, 2] vaut $1-p^{100}$, où $p$ est la probabilité de rester dans l’intervalle sur une observation.
+- **14.4.** Doubler l’écart-type à état fixé ou rapprocher l’état du centre à écart-type fixé produit la même baisse du potentiel de 2 à 1/2.
+- **14.5.** Avec un amortissement de 0,4, les fréquences 1 et $1+2π$ ont les mêmes lois jointes aux secondes entières en régime stationnaire. Leurs opérateurs de transition linéaire diffèrent à une demi-seconde. Dans le système à état caché, la même observation 1 admet les vitesses 0 et −2 et laisse indéterminé le signe de la seconde coordonnée. [Rotations échantillonnées](TST/SampledRotation.lean)
 
 ## Reproduire la vérification
 
