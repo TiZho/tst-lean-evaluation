@@ -59,3 +59,4 @@ public import TST.GaussianFlow
 public import TST.InverseObservation
 public import TST.LagIdentification
 public import TST.SampledRotation
+public import TST.DiscreteIdentification

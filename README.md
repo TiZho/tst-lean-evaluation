@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 13 couvrent 102 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 14 couvrent 103 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -207,6 +207,10 @@ Ce lot ouvre le chapitre 13 par les deux résultats de la rubrique I02 sur la no
 
 - **13.4 · Reconstruction par covariance à retards.** Pour l’état complet centré, $C(h)$ place la coordonnée future en ligne et la coordonnée présente en colonne. L’indépendance de l’innovation donne $C(h)=e^{hA}\Sigma$. Si $\Sigma$ est définie positive, la dérivée à droite en zéro détermine $A=C'(0+)\Sigma^{-1}$. En dérivant la covariance marginale stationnaire, Lean obtient l’équation de Lyapunov et sépare $A\Sigma$ en une partie antisymétrique $J$ et une partie dissipative $-R$, avec $R=BB^\top/2$. La preuve travaille avec les moments de population de la transition linéaire. Une réalisation gaussienne construit l’innovation à partir de sa covariance intégrée et accepte un bruit de rang déficient. [Reconstruction temporelle](TST/LagIdentification.lean)
 - **13.5 · Ambiguïté de phase.** Dans le modèle plan de 13.2, pour tout pas $\Delta>0$ et tout entier $n$, les fréquences $\omega$ et $\omega+2\pi n/\Delta$ ont la même transition. La covariance du bruit sur un pas vaut $(1-e^{-2r\Delta})I$. La construction conserve l’historique à chaque tirage, ce qui donne l’égalité des lois jointes de tous les préfixes. L’unicité d’une loi à partir de ses projections finies donne l’égalité des lois des suites échantillonnées correspondantes. [Preuve de l’ambiguïté de phase](TST/SampledRotation.lean)
+
+## Lot 14
+
+**13.6 · Identification d’un modèle linéaire discret complet.** Les états mesurés exactement et les commandes connues forment les colonnes de $Z$. Si ses lignes sont indépendantes, l’estimateur $\widehat\Theta=X_+ Z^+$ vérifie $\widehat\Theta-\Theta=EZ^+$, où $\Theta=[A_d\; B_d]$. Pour au moins une ligne de données, la preuve spectrale donne $\|Z^+\|_2=1/\sigma_{\min}(Z)$ et donc $\|\widehat\Theta-\Theta\|_2\leq\|E\|_2/\sigma_{\min}(Z)$. Lorsque $E=0$, les données déterminent exactement les deux matrices. Si le rang est déficient et qu’il existe au moins une coordonnée de sortie, Lean construit pour chaque modèle un autre modèle linéaire donnant les mêmes observations exactes. [Preuve Lean](TST/DiscreteIdentification.lean)
 
 ## Reproduire la vérification
 

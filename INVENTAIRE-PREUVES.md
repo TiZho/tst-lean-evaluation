@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 13 couvrent 102 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 14 couvrent 103 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -29,6 +29,7 @@
 - Lot 11c — les résultats 12.10 à 12.12 figurent dans le [bilan du lot 11c](README.md#lot-11c). Le théorème 12.10 est vérifié sous sa formulation en lois de transition.
 - Lot 12 — le théorème 13.2 et la proposition 13.3 figurent dans le [bilan du lot 12](README.md#lot-12).
 - Lot 13 — le théorème 13.4 et la proposition 13.5 figurent dans le [bilan du lot 13](README.md#lot-13).
+- Lot 14 — le théorème 13.6 figure dans le [bilan du lot 14](README.md#lot-14).
 
 ### Découpage du lot 2
 
@@ -452,7 +453,7 @@ Déclarer la classe compatible, les observations, les retards, les entrées et l
 
 **I04 · Actions, excitation et erreur d’identification** (T, § 13.4, p. 49)
 
-- Théorème **13.6** — Identification d’un modèle linéaire discret complet (p. 49).
+- Théorème **13.6** — Identification d’un modèle linéaire discret complet (p. 49). [Preuve Lean](TST/DiscreteIdentification.lean).
 
 **I05 · Information partielle et décisions communes** (R, § 13.5, p. 50)
 
