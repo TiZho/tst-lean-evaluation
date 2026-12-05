@@ -542,7 +542,7 @@ Déclarer le domaine, les conditions au bord et la régularité des densités. L
 
 **S16 · Familles de réalisations non gaussiennes** (T + R, § 16.2, p. 61)
 
-- Théorème **16.2** — Existence et invariance dans une classe lipschitzienne (p. 61). [Lot 24a, preuve partielle](README.md#lot-24a) : stationnarité de Fokker–Planck et stabilité trajectorielle. Le résultat complet reste à démontrer.
+- Théorème **16.2** — Existence et invariance dans une classe lipschitzienne (p. 61). [Lot 24a, preuve partielle](README.md#lot-24a) : stationnarité de Fokker–Planck et stabilité trajectorielle. Le [lot 24b](README.md#lot-24b) construit une solution adaptée globale pour un conducteur continu. L’invariance de la loi de Gibbs reste à démontrer.
 - Corollaire **16.3** — Convergence dans un sous-cas fortement convexe (p. 61).
 - Proposition **16.4** — Bilan potentiel et convention de flux de moyenne (p. 62).
 

@@ -73,3 +73,4 @@ public import TST.PrecisionGraph
 public import TST.CollectiveInteraction
 public import TST.LocationFisher
 public import TST.Langevin
+public import TST.LangevinPath

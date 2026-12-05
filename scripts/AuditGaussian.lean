@@ -1,3 +1,4 @@
+import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
 import TST.CollectiveInteraction
@@ -80,6 +81,9 @@ run_cmd do
       ``TST.StatisticalCoupling.mixed_partial, ``TST.StatisticalCoupling.information_zero_iff,
       ``TST.StatisticalCoupling.information_integral, ``TST.StatisticalCoupling.information_transport,
       ``TST.GaussianCoupling.three_couplings, ``TST.GaussianCoupling.marginals_covariance,
+      ``TST.Langevin.exists_on_horizon, ``TST.Langevin.prefix_unique, ``TST.Langevin.exists_global_path,
+      ``TST.Langevin.input_stability, ``TST.Langevin.solutionPath_spec,
+      ``TST.Langevin.solutionPath_adapted, ``TST.Langevin.exists_adapted_langevin,
       ``TST.Langevin.normalized, ``TST.Langevin.density_partial, ``TST.Langevin.gibbs_current,
       ``TST.Langevin.stationary, ``TST.Langevin.drift_lipschitz, ``TST.Langevin.drift_growth,
       ``TST.Langevin.synchronous_stability,
