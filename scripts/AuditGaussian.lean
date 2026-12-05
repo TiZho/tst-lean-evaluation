@@ -1,3 +1,4 @@
+import TST.GibbsStationary
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -81,6 +82,10 @@ run_cmd do
       ``TST.StatisticalCoupling.mixed_partial, ``TST.StatisticalCoupling.information_zero_iff,
       ``TST.StatisticalCoupling.information_integral, ``TST.StatisticalCoupling.information_transport,
       ``TST.GaussianCoupling.three_couplings, ``TST.GaussianCoupling.marginals_covariance,
+      ``TST.Langevin.gibbs_integral, ``TST.Langevin.gibbs_probability, ``TST.Langevin.gibbs_parts,
+      ``TST.Langevin.gibbs_generator_zero, ``TST.Langevin.gibbs_second_moment,
+      ``TST.Langevin.gibbs_weak_forward, ``TST.Langevin.weak_forward_of_martingale,
+      ``TST.Langevin.generator_test, ``TST.Langevin.langevin_marginals_weak_forward,
       ``TST.Langevin.exists_on_horizon, ``TST.Langevin.prefix_unique, ``TST.Langevin.exists_global_path,
       ``TST.Langevin.input_stability, ``TST.Langevin.solutionPath_spec,
       ``TST.Langevin.solutionPath_adapted, ``TST.Langevin.exists_adapted_langevin,
