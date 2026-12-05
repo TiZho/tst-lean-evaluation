@@ -1,3 +1,4 @@
+import TST.LocationFisher
 import TST.CollectiveInteraction
 import TSTGaussian
 import TSTStationary
@@ -78,6 +79,10 @@ run_cmd do
       ``TST.StatisticalCoupling.mixed_partial, ``TST.StatisticalCoupling.information_zero_iff,
       ``TST.StatisticalCoupling.information_integral, ``TST.StatisticalCoupling.information_transport,
       ``TST.GaussianCoupling.three_couplings, ``TST.GaussianCoupling.marginals_covariance,
+      ``TST.LocationFisher.location_score, ``TST.LocationFisher.integration_by_parts,
+      ``TST.LocationFisher.centered, ``TST.LocationFisher.mean_stiffness,
+      ``TST.LocationFisher.precision_quadratic, ``TST.LocationFisher.residual,
+      ``TST.LocationFisher.information_bound, ``TST.LocationFisher.equality_iff_gaussian,
       ``TST.CollectiveInteraction.potential_sum, ``TST.CollectiveInteraction.anchored_factors,
       ``TST.CollectiveInteraction.integrate_last, ``TST.CollectiveInteraction.positive_mass,
       ``TST.CollectiveInteraction.pair_marginals, ``TST.CollectiveInteraction.single_marginals,

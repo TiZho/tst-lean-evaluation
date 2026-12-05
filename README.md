@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 22 couvrent 115 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 23 couvrent 116 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -258,6 +258,10 @@ Le chapitre 14 illustre les résultats d’identification par cinq exemples synt
 - **15.9 · Interaction de trois bits.** Pour chaque $|ε|<1$, les huit masses sont strictement positives et leur somme vaut 1. Chaque marginale simple vaut 1/2 pour chaque valeur du bit, et chaque marginale par paire vaut 1/4 pour chaque configuration. La probabilité de parité paire vaut $(1+ε)/2$ et distingue les lois jointes.
 
 [Preuves de factorisation et de parité](TST/CollectiveInteraction.lean)
+
+## Lot 23
+
+**16.1 · Information de localisation et raideur moyenne.** Pour une densité strictement positive de logarithme $g$ de classe $C^2$, le score de translation est l’opposé de la dérivée spatiale de $g$. Les intégrales nulles des dérivées totales expriment les conditions de bord. Lean en déduit que le score est centré et que son second moment est la Hessienne moyenne de $-g$, dans toute paire de directions. Avec une covariance définie positive $Σ=LL^T$, la différence entre l’information dans la direction $v$ et $‖L^{-1}v‖^2$ est l’espérance du carré du score résiduel. Cette différence est positive ou nulle. L’égalité dans toutes les directions équivaut à la densité gaussienne de moyenne $μ$ et de covariance $Σ$, avec sa constante fixée par normalisation. [Preuves de Fisher](TST/LocationFisher.lean)
 
 ## Reproduire la vérification
 
