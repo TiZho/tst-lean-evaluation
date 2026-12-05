@@ -75,3 +75,4 @@ public import TST.LocationFisher
 public import TST.Langevin
 public import TST.LangevinPath
 public import TST.GibbsStationary
+public import TST.LangevinMoments

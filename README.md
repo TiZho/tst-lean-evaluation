@@ -277,6 +277,16 @@ Le chapitre 14 illustre les résultats d’identification par cinq exemples synt
 
 Le même module établit que les lois marginales d’un processus vérifient cette équation sous des hypothèses explicites de second moment, de mesurabilité, d’intégrabilité et de martingale pour les observables compensées. Pour le générateur de Langevin, Lean déduit l’intégrabilité sur chaque horizon fini du support compact des tests et de la mesurabilité conjointe du processus. La condition initiale peut être aléatoire. Pour achever le théorème, il reste à vérifier ces hypothèses pour la solution brownienne du lot 24b et à identifier ses marginales au flot constant, par exemple par unicité de l’évolution faible pour la dérive $(J-R)∇H$. [Preuves de stationnarité faible](TST/GibbsStationary.lean)
 
+## Lot 24d
+
+**Théorème 16.2, moments de la solution brownienne.** Pour une dérive $b$ de constante de Lipschitz $K$, on écrit $X_t=F_t+u_t$, où $u_t=ξ+σW_t$ est l’entrée additive et $F_t$ l’intégrale de la dérive. La preuve par facteur intégrant donne, trajectoire par trajectoire,
+
+$$
+‖F_t‖^2 ≤ e^{(2K+1)t} ∫_0^t ‖b(u_s)‖^2\,ds.
+$$
+
+L’identité $E[(W_s^i)^2]=s$ fournit l’intégrabilité quadratique du bruit, à temps fixé et sur le produit temps-probabilité de chaque intervalle borné. Par Fubini, la solution adaptée de dérive $(J-R)∇H$ issue d’une variable de loi de Gibbs a un second moment fini à tout instant sous l’hypothèse de moment du manuscrit. La continuité des trajectoires et l’adaptation donnent aussi la mesurabilité conjointe en temps et en aléa. Ces estimations valent pour toute matrice de bruit constante. Pour l’invariance, il reste à établir la propriété de martingale des observables compensées avec le bruit de covariance $2R$, puis à identifier les marginales au flot constant de Gibbs. [Estimation et processus de Langevin](TST/LangevinMoments.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
