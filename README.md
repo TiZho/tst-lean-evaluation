@@ -293,6 +293,12 @@ L’identité $E[(W_s^i)^2]=s$ fournit l’intégrabilité quadratique du bruit,
 
 Pour toute observable $C^2$ à support compact, le processus compensé est adapté et sa valeur absolue est majorée par $A+Bt$ pour des constantes dépendant du test et du générateur. Si les processus arrêtés sont des martingales et si leurs temps d’arrêt dépassent finalement tout horizon fixé presque sûrement, la convergence dominée donne la propriété de martingale sur tout l’intervalle et le lot 24c donne l’équation faible des marginales. L’application de la formule d’Itô au processus arrêté pour les tests non linéaires, puis l’identification des marginales à la loi de Gibbs, restent ouvertes. [Preuves de compensation](TST/LangevinCompensation.lean)
 
+## Lot 24f
+
+**Théorème 16.2, compensation des tests non linéaires.** Pour une solution de l’équation en coordonnées $dX=a\,dt+S\,dW$, avec $S$ constante, la formule d’Itô s’applique à un état initial aléatoire $ξ$ mesurable au temps zéro. Pour tout test $f$ de classe $C^2$ à support compact, on retranche à $f(X_t)-f(ξ)$ l’intégrale de la dérive du test, composée du terme de premier ordre et de la contraction de la Hessienne avec $SS^T/2$. Le résidu $M_t$ est intégrable et vérifie $E[M_t\mid\mathcal F_s]=M_s$ presque sûrement pour $0≤s≤t$. La preuve représente les résidus aux deux instants à l’aide des mêmes noyaux d’intégration stochastique. Elle s’applique aux matrices de bruit rectangulaires. [Formule d’Itô et compensation en coordonnées](TSTFinite.lean)
+
+Pour le processus de Langevin du lot 24d issu de la loi de Gibbs, Lean établit ces identités sur la même solution que les bornes de second moment, pour une matrice de bruit carrée et des canaux browniens filtrés satisfaisant l’hypothèse d’indépendance par paires de MathFin. Pour conclure le théorème 16.2, il reste à relier dans Lean ce résidu en coordonnées au générateur du lot 24e lorsque $SS^T=2R$, à en déduire l’équation faible des marginales et à identifier son évolution à la loi constante de Gibbs. [Application à la solution de Langevin](TSTStationary.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
@@ -315,7 +321,7 @@ lake env lean scripts/AuditGaussian.lean
 
 Pour revérifier les déclarations du projet et de ses dépendances dans un environnement vierge du noyau, exécuter `LEAN_NUM_THREADS=2 lake env leanchecker --fresh -v TST`.
 
-Le module `TST` couvre les lots 1 à 8. Pour le lot 9a, importer `TSTIto` et remplacer `TST` par `TSTIto` dans la commande du noyau. Utiliser `TSTFinite` pour le lot 9b. BrownianMotion contient des déclarations inachevées. L’[audit](scripts/AuditIto.lean) contrôle les dépendances transitives de la formule importée et des dix-huit théorèmes publics locaux. Seuls `propext`, `Classical.choice` et `Quot.sound` sont admis. Pour examiner les axiomes utilisés par une preuve depuis Lean, employer par exemple le fragment suivant.
+Le module `TST` couvre les lots 1 à 8. Pour le lot 9a, importer `TSTIto` et remplacer `TST` par `TSTIto` dans la commande du noyau. Utiliser `TSTFinite` pour le lot 9b. BrownianMotion contient des déclarations inachevées. L’[audit](scripts/AuditIto.lean) contrôle les dépendances transitives de la formule importée et des résultats locaux de la formule d’Itô. Seuls `propext`, `Classical.choice` et `Quot.sound` sont admis. Pour examiner les axiomes utilisés par une preuve depuis Lean, employer par exemple le fragment suivant.
 
 ```lean
 import TST

@@ -6,6 +6,13 @@ open Lean Elab Command
 run_cmd do
   for name in [``MathFin.FilteredIto.CommonIto.ito_formula_stochasticIntegral,
       ``TST.Generator.two_trace, ``TST.Generator.twoGenerator_eq, ``TST.Generator.ito_two,
+      ``TST.FiniteIto.finite_bounded_random,
+      ``TST.FiniteIto.compact_test,
+      ``TST.FiniteIto.random_residual_representation,
+      ``TST.FiniteIto.compact_residual_integrable,
+      ``TST.FiniteIto.compact_residual_condExp,
+      ``TST.FiniteIto.additive_compact_compensation,
+      ``TST.FiniteIto.real_time,
       ``TST.FiniteIto.finite_bounded,
       ``TST.FiniteIto.cut_test,
       ``TST.FiniteIto.cut_near,

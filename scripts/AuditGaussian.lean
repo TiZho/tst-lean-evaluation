@@ -90,7 +90,7 @@ run_cmd do
       ``TST.Langevin.brownian_martingale, ``TST.Langevin.affine_martingale,
       ``TST.Langevin.drift_energy, ``TST.Langevin.path_second_moment,
       ``TST.Langevin.brownian_driver_L2, ``TST.Langevin.langevin_process_bounds,
-      ``TST.Langevin.exists_gibbs_started_langevin,
+      ``TST.Langevin.exists_gibbs_started_langevin, ``TST.Langevin.exists_gibbs_started_compensation,
       ``TST.Langevin.gibbs_integral, ``TST.Langevin.gibbs_probability, ``TST.Langevin.gibbs_parts,
       ``TST.Langevin.gibbs_generator_zero, ``TST.Langevin.gibbs_second_moment,
       ``TST.Langevin.gibbs_weak_forward, ``TST.Langevin.weak_forward_of_martingale,

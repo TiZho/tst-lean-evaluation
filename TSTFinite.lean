@@ -1,5 +1,6 @@
 module
 public import TSTIto
+public import MathFin.Probability.Brownian.Ito.Filtered.CommonHorizon
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
@@ -126,17 +127,26 @@ variable {H : (I → ℝ) → ℝ} {A B : ℝ}
 def stochastic (hf : ItoTest H A B) (ω : Ω) :=
   ∑ i, ∑ j, noise D (goodProcess_pd D.proc hf i) i j ω
 
-theorem finite_bounded (hf : ItoTest H A B) :
-    ∀ᵐ ω ∂μ, H (state D T ω) = H D.x + compensator D H ω + stochastic D hf ω := by
+/-- Finite-dimensional Itô formula with a sample-dependent initial point.
+The drift, noise kernels and Brownian drivers are those of D; the observed
+trajectory Y may start at a random translation of the reference trajectory. -/
+theorem finite_bounded_random (Y : ℝ≥0 → Ω → I → ℝ) (y : Ω → I → ℝ)
+    (proc : ∀ i, ContProcess ℱ μ T (fun t ω => Y t ω i))
+    (decomp : ∀ᵐ ω ∂μ, ∀ i, ∀ t ≤ T, Y t ω i = y ω i +
+      ∫ s in Set.Ioc 0 t, D.a i s ω ∂leb + total D i ω t) (hf : ItoTest H A B) :
+    ∀ᵐ ω ∂μ, H (Y T ω) = H (y ω) +
+      ((∑ i, ∫ s in Set.Ioc 0 T, pd H i (Y s ω) * D.a i s ω ∂leb) +
+        (1/2) * ∑ i, ∑ k, ∑ j, cov D (fun s z => pd2 H i k (Y s z)) i k j ω) +
+      ∑ i, ∑ j, noise D (goodProcess_pd proc hf i) i j ω := by
   let E : I ⊕ (I × I) ⊕ I → ℕ → Ω → ℝ := Sum.elim
-    (fun i n ω => ∑ j, rs D (goodProcess_pd D.proc hf i) i j n ω)
-    (Sum.elim (fun ik n ω => ∑ j, ∑ l, qe D (second D H ik.1 ik.2) ik.1 ik.2 j l n ω)
+    (fun i n ω => ∑ j, rs D (goodProcess_pd proc hf i) i j n ω)
+    (Sum.elim (fun ik n ω => ∑ j, ∑ l, qe D (fun t ω => pd2 H ik.1 ik.2 (Y t ω)) ik.1 ik.2 j l n ω)
       (fun i n ω => ∑ j, ∑ l, qe D (fun _ _ => 1) i i j l n ω))
   have he : ∀ k, Vanishes μ (E k) := by
     rintro (i | ik | i)
-    · exact sum_ok fun j => rs_ok D (goodProcess_pd D.proc hf i) i j
+    · exact sum_ok fun j => rs_ok D (goodProcess_pd proc hf i) i j
     · exact sum_ok fun j => sum_ok fun l =>
-        qe_ok D (goodProcess_pd2 D.proc hf ik.1 ik.2) ik.1 ik.2 j l
+        qe_ok D (goodProcess_pd2 proc hf ik.1 ik.2) ik.1 ik.2 j l
     · exact sum_ok fun j => sum_ok fun l => qe_ok D (goodProcess_one T) i i j l
   obtain ⟨ns, hn, hae⟩ := exists_subseq_ae_of_integral_abs_fintype
     (fun k => (he k).1) (fun k => (he k).2)
@@ -146,12 +156,12 @@ theorem finite_bounded (hf : ItoTest H A B) :
   have hz : ∀ᵐ ω ∂μ, ∀ i j, M D i j ω 0 = 0 :=
     ae_all_iff.mpr fun i => ae_all_iff.mpr fun j =>
       itoContinuousMod_zero_ae (D.law j) T (D.wc j) (D.φ i j)
-  filter_upwards [D.eq, D.drift, hc, hz, ae_all_iff.mpr (fun i => (D.proc i).cont), hae]
+  filter_upwards [decomp, D.drift, hc, hz, ae_all_iff.mpr (fun i => (proc i).cont), hae]
     with ω eq ha cont zero xc lim
-  have key := ito_assembly hf (y := D.x) (Y := fun t => state D t ω)
+  have key := ito_assembly hf (y := y ω) (Y := fun t => Y t ω)
     (MB := fun i => total D i ω) (MZ := fun _ _ => 0) (a := fun i s => D.a i s ω)
-    (IR := fun i => ∑ j, noise D (goodProcess_pd D.proc hf i) i j ω)
-    (LQ := fun i k => ∑ j, cov D (second D H i k) i k j ω)
+    (IR := fun i => ∑ j, noise D (goodProcess_pd proc hf i) i j ω)
+    (LQ := fun i k => ∑ j, cov D (fun t ω => pd2 H i k (Y t ω)) i k j ω)
     (LQ1 := fun i => ∑ j, cov D (fun _ _ => 1) i i j ω)
     (fun i t ht => by rw [add_zero]; exact eq i t ht) ha
     (fun i => continuousOn_finsetSum _ fun j _ => cont i j) (fun _ => continuousOn_const)
@@ -161,22 +171,25 @@ theorem finite_bounded (hf : ItoTest H A B) :
       have h := lim (Sum.inl i)
       simp only [E, Sum.elim_inl, rs_sum] at h
       apply tendsto_sub_nhds_zero_iff.mp
-      simpa only [gridIncr, sub_self, add_zero, one_mul, second, state] using h)
+      simpa only [gridIncr, sub_self, add_zero, one_mul] using h)
     (by
       intro i k
       have h := lim (Sum.inr (Sum.inl (i,k)))
       simp only [E, Sum.elim_inl, Sum.elim_inr, qe_sum] at h
       apply tendsto_sub_nhds_zero_iff.mp
-      simpa only [gridIncr, sub_self, add_zero, one_mul, second, state] using h)
+      simpa only [gridIncr, sub_self, add_zero, one_mul] using h)
     (by
       intro i
       have h := lim (Sum.inr (Sum.inr i))
       simp only [E, Sum.elim_inr, qe_sum] at h
       apply tendsto_sub_nhds_zero_iff.mp
-      simpa only [gridIncr, sub_self, add_zero, one_mul, second, state] using h)
-  unfold compensator stochastic first
+      simpa only [gridIncr, sub_self, add_zero, one_mul] using h)
   rw [key]
   ring
+
+theorem finite_bounded (hf : ItoTest H A B) :
+    ∀ᵐ ω ∂μ, H (state D T ω) = H D.x + compensator D H ω + stochastic D hf ω := by
+  exact finite_bounded_random D (state D) (fun _ => D.x) D.proc D.eq hf
 
 def bump (n : ℕ) : ContDiffBump (0 : I → ℝ) :=
   ⟨n + 1, n + 2, by positivity, by linarith⟩
@@ -184,12 +197,11 @@ def bump (n : ℕ) : ContDiffBump (0 : I → ℝ) :=
 def cut (H : (I → ℝ) → ℝ) (n : ℕ) := fun x => H x * (bump (I := I) n) x
 
 omit [DecidableEq I] in
-theorem cut_test (hH : ContDiff ℝ 2 H) (n : ℕ) : ∃ a b, ItoTest (cut H n) a b := by
+theorem compact_test (h : ContDiff ℝ 2 H) (hc : HasCompactSupport H) :
+    ∃ a b, ItoTest H a b := by
   let _ : NormedAddCommGroup ((I → ℝ) →L[ℝ] ℝ) := inferInstance
   let _ : NormedSpace ℝ ((I → ℝ) →L[ℝ] ℝ) := inferInstance
-  have h : ContDiff ℝ 2 (cut H n) := hH.mul (bump (I := I) n).contDiff
-  have hc : HasCompactSupport (cut H n) := (bump (I := I) n).hasCompactSupport.mul_left
-  have d : ContDiff ℝ 1 (fderiv ℝ (cut H n)) := h.fderiv_right (by norm_num)
+  have d : ContDiff ℝ 1 (fderiv ℝ H) := h.fderiv_right (by norm_num)
   have q := d.continuous_fderiv (by norm_num)
   have k := hc.fderiv ℝ
   have l := k.fderiv ℝ
@@ -197,6 +209,209 @@ theorem cut_test (hH : ContDiff ℝ 2 H) (n : ℕ) : ∃ a b, ItoTest (cut H n) 
   obtain ⟨b, hb⟩ := (l.isCompact_range q).isBounded.exists_norm_le
   refine ⟨a,b,h,fun x => ha _ ⟨x,rfl⟩,fun x => hb _ ⟨x,rfl⟩,?_⟩
   simpa only [dist_eq_norm] using Metric.uniformContinuous_iff.mp (l.uniformContinuous_of_continuous q)
+
+omit [DecidableEq I] in
+theorem cut_test (hH : ContDiff ℝ 2 H) (n : ℕ) : ∃ a b, ItoTest (cut H n) a b :=
+  compact_test (hH.mul (bump (I := I) n).contDiff) (bump (I := I) n).hasCompactSupport.mul_left
+
+section RandomStart
+open CommonHorizon
+
+omit [IsProbabilityMeasure μ] in
+private theorem cont_restrict {u : ℝ≥0 → Ω → ℝ} (hu : ContProcess ℱ μ T u)
+    {t : ℝ≥0} (ht : t ≤ T) : ContProcess ℱ μ t u :=
+  ⟨hu.adapted, hu.pred, hu.cont.mono fun _ h => h.mono (Set.Icc_subset_Icc le_rfl ht)⟩
+
+omit [DecidableEq J] [DecidableEq I] in
+private theorem same_noise {t : ℝ≥0} (ht : t ≤ T) :
+    ∀ᵐ ω ∂μ, ∀ i j, ∀ s ≤ t,
+      itoContinuousMod t (D.law j).measurable_eval (restrictKernel ht (D.φ i j)) s ω =
+        M D i j ω s :=
+  ae_all_iff.mpr fun i => ae_all_iff.mpr fun j =>
+    itoContinuousMod_restrictKernel (D.law j) (D.wc j) ht (D.φ i j)
+
+private def restrictTime {t : ℝ≥0} (ht : t ≤ T) : Diffusion I J ℱ μ t where
+  W := D.W
+  law := D.law
+  wc := D.wc
+  pair := D.pair
+  X := D.X
+  x := D.x
+  a := D.a
+  b := D.b
+  φ i j := restrictKernel ht (D.φ i j)
+  proc i := cont_restrict (D.proc i) ht
+  drift := D.drift.mono fun _ ha i => (ha i).mono (Set.Icc_subset_Icc le_rfl ht)
+  diff i j := cont_restrict (D.diff i j) ht
+  ker i j := (coeFn_restrictKernel ht _).trans (ae_mono (trimMeasure_T_mono ht) (D.ker i j))
+  eq := by
+    filter_upwards [D.eq, same_noise D ht] with ω eq same i s hs
+    rw [eq i s (hs.trans ht)]
+    exact congrArg (_ + ·) (sum_congr rfl fun j _ => (same i j s hs).symm)
+
+/-- Compensated, centered test along a trajectory with a random initial state. -/
+def randomResidual (Y : ℝ≥0 → Ω → I → ℝ) (y : Ω → I → ℝ) (H : (I → ℝ) → ℝ)
+    (t : ℝ≥0) (ω : Ω) :=
+  H (Y t ω) - H (y ω) - ((∑ i, ∫ s in Set.Ioc 0 t, pd H i (Y s ω) * D.a i s ω ∂leb) +
+    (1/2) * ∑ i, ∑ k, ∑ j, ∫ s in Set.Ioc 0 t,
+      pd2 H i k (Y s ω) * D.b i j s ω * D.b k j s ω ∂leb)
+
+variable (Y : ℝ≥0 → Ω → I → ℝ) (y : Ω → I → ℝ)
+    (proc : ∀ i, ContProcess ℱ μ T (fun t ω => Y t ω i))
+    (decomp : ∀ᵐ ω ∂μ, ∀ i, ∀ t ≤ T, Y t ω i = y ω i +
+      ∫ s in Set.Ioc 0 t, D.a i s ω ∂leb + total D i ω t)
+
+def testKernel (hf : ItoTest H A B) (i : I) (j : J) :=
+  mulKernel T (goodProcess_pd proc hf i).pred (goodProcess_pd proc hf i).bdd (D.φ i j)
+
+include proc decomp
+
+/-- Every time uses the same horizon-T kernels. This is needed to compare
+conditional expectations at two times. -/
+theorem random_residual_representation (hf : ItoTest H A B) {t : ℝ≥0} (ht : t ≤ T) :
+    randomResidual D Y y H t =ᵐ[μ] fun ω => ∑ i, ∑ j,
+      itoProcessCLM (D.law j) T t (D.law j).measurable_eval (testKernel D Y proc hf i j) ω := by
+  let Dt := restrictTime D ht
+  have pt (i) := cont_restrict (proc i) ht
+  have eqt : ∀ᵐ ω ∂μ, ∀ i, ∀ s ≤ t, Y s ω i = y ω i +
+      ∫ r in Set.Ioc 0 s, Dt.a i r ω ∂leb + total Dt i ω s := by
+    filter_upwards [decomp, same_noise D ht] with ω eq same i s hs
+    rw [eq i s (hs.trans ht)]
+    exact congrArg (_ + ·) (sum_congr rfl fun j _ => (same i j s hs).symm)
+  have terms (i j) : noise Dt (goodProcess_pd pt hf i) i j =
+      fun ω => itoProcessCLM (D.law j) T t (D.law j).measurable_eval
+        (testKernel D Y proc hf i j) ω := by
+    have ker : restrictKernel ht (testKernel D Y proc hf i j) =
+        mulKernel t (goodProcess_pd pt hf i).pred (goodProcess_pd pt hf i).bdd (Dt.φ i j) := by
+      apply Lp.ext
+      filter_upwards [coeFn_restrictKernel ht (testKernel D Y proc hf i j),
+        ae_mono (trimMeasure_T_mono ht) (coeFn_mulKernel T (goodProcess_pd proc hf i).pred
+          (goodProcess_pd proc hf i).bdd (D.φ i j)),
+        coeFn_mulKernel t (goodProcess_pd pt hf i).pred (goodProcess_pd pt hf i).bdd (Dt.φ i j),
+        coeFn_restrictKernel ht (D.φ i j)] with p h₁ h₂ h₃ h₄
+      exact h₁.trans (h₂.trans (by rw [h₃]; exact congrArg (_ * ·) h₄.symm))
+    unfold noise
+    rw [← itoIntegralCLM_T_restrictKernel (D.law j) ht, ker]
+    rfl
+  filter_upwards [finite_bounded_random Dt Y y pt eqt hf] with ω e
+  have kernels := sum_congr (s₁ := univ) rfl fun i _ =>
+    sum_congr (s₁ := univ) rfl fun j _ => congrFun (terms i j) ω
+  unfold randomResidual
+  rw [← kernels]
+  unfold cov at e
+  change H (Y t ω) = H (y ω) + _ + _ at e
+  rw [e]
+  simp only [Dt, restrictTime]
+  ring
+
+/-- Conditional-increment identity on [0,T] for every compact C² test. -/
+theorem compact_residual_condExp (h : ContDiff ℝ 2 H) (hc : HasCompactSupport H)
+    {s t : ℝ≥0} (hst : s ≤ t) (ht : t ≤ T) :
+    μ[randomResidual D Y y H t | ℱ s] =ᵐ[μ] randomResidual D Y y H s := by
+  obtain ⟨A,B,hf⟩ := compact_test h hc
+  let N (u : ℝ≥0) (i : I) (j : J) :=
+    itoProcessCLM (D.law j) T u (D.law j).measurable_eval (testKernel D Y proc hf i j)
+  have repr (u : ℝ≥0) (hu : u ≤ T) : randomResidual D Y y H u =ᵐ[μ]
+      ∑ i, ∑ j, (N u i j : Ω → ℝ) := by
+    filter_upwards [random_residual_representation D Y y proc decomp hf hu] with ω eq
+    simpa only [Finset.sum_apply] using eq
+  have int (i j) : Integrable (N t i j : Ω → ℝ) μ :=
+    (Lp.memLp _).integrable (by norm_num)
+  apply (condExp_congr_ae (repr t ht)).trans
+  apply (condExp_finsetSum (fun i _ => integrable_finsetSum' univ fun j _ => int i j) (ℱ s)).trans
+  apply EventuallyEq.trans _ (repr s (hst.trans ht)).symm
+  have row (i : I) := condExp_finsetSum (fun j (_ : j ∈ univ) => int i j) (ℱ s)
+  have cell (i : I) (j : J) := itoIntegralProcessGen_isMartingale (D.law j)
+    T (D.law j).measurable_eval (testKernel D Y proc hf i j) hst
+  filter_upwards [ae_all_iff.mpr row, ae_all_iff.mpr fun i => ae_all_iff.mpr (cell i)]
+    with ω hr he
+  simp only [Finset.sum_apply] at hr ⊢
+  exact sum_congr rfl fun i _ => (hr i).trans (sum_congr rfl fun j _ => he i j)
+
+theorem compact_residual_integrable (h : ContDiff ℝ 2 H) (hc : HasCompactSupport H)
+    {t : ℝ≥0} (ht : t ≤ T) : Integrable (randomResidual D Y y H t) μ := by
+  obtain ⟨A,B,hf⟩ := compact_test h hc
+  apply Integrable.congr _ (random_residual_representation D Y y proc decomp hf ht).symm
+  exact integrable_finsetSum univ fun i _ => integrable_finsetSum univ fun j _ =>
+    (Lp.memLp _).integrable (by norm_num)
+
+end RandomStart
+
+section Additive
+omit [IsProbabilityMeasure μ] in
+private theorem contProcess_of_adapted {u : ℝ≥0 → Ω → ℝ} (ha : Adapted ℱ u)
+    (hc : ∀ ω, Continuous (fun t => u t ω)) : ContProcess ℱ μ T u := by
+  have hp := StronglyAdapted.isStronglyPredictable_of_leftContinuous
+    (fun t => (ha t).stronglyMeasurable) (fun ω _ => (hc ω).continuousWithinAt)
+  exact ⟨ha, hp.measurable, ae_of_all _ fun ω => (hc ω).continuousOn⟩
+
+private theorem constant_noise {W : ℝ≥0 → Ω → ℝ} (hw : IsFilteredPreBrownian W ℱ μ)
+    (cw : ∀ ω, Continuous (fun t => W t ω)) (c : ℝ) :
+    ∀ᵐ ω ∂μ, ∀ t ≤ T, itoContinuousMod T hw.measurable_eval (c • oneKernel (μ := μ) (ℱ := ℱ) T) t ω =
+      c * (W t ω - W 0 ω) := by
+  refine ae_forall_eq_of_continuousOn T (itoContinuousMod_continuousOn hw T _ cw _)
+    (ae_of_all _ fun ω => (continuous_const.mul ((cw ω).sub continuous_const)).continuousOn)
+    fun t ht => ?_
+  apply (itoContinuousMod_modification hw T _ cw _ ht).trans
+  rw [map_smul]
+  filter_upwards [Lp.coeFn_smul c (itoProcessCLM hw T t hw.measurable_eval (oneKernel T)),
+    itoProcessCLM_oneKernel hw T t ht] with ω hs h
+  simpa only [Pi.smul_apply, smul_eq_mul, h] using hs
+
+/-- Itô compensation for the coordinate equation with a constant noise matrix. -/
+def additiveResidual (Y : ℝ≥0 → Ω → I → ℝ) (y : Ω → I → ℝ)
+    (a : I → ℝ≥0 → Ω → ℝ) (σ : I → J → ℝ) (H : (I → ℝ) → ℝ) (t : ℝ≥0) (ω : Ω) :=
+  H (Y t ω) - H (y ω) - ((∑ i, ∫ s in Set.Ioc 0 t, pd H i (Y s ω) * a i s ω ∂leb) +
+    (1/2) * ∑ i, ∑ k, ∑ j, ∫ s in Set.Ioc 0 t, pd2 H i k (Y s ω) * σ i j * σ k j ∂leb)
+
+/-- The compensated test has integrable values and zero conditional increments.
+The hypotheses are on the additive equation and its filtered Brownian drivers. -/
+theorem additive_compact_compensation
+    (W : J → ℝ≥0 → Ω → ℝ) (law : ∀ j, IsFilteredPreBrownian (W j) ℱ μ)
+    (cw : ∀ j ω, Continuous (fun t => W j t ω))
+    (pair : ∀ j l, j ≠ l → IndependentPair ℱ (W j) (W l) μ)
+    (Y : ℝ≥0 → Ω → I → ℝ) (y : Ω → I → ℝ) (a : I → ℝ≥0 → Ω → ℝ) (σ : I → J → ℝ)
+    (ad : ∀ i, Adapted ℱ (fun t ω => Y t ω i)) (init : ∀ i, Measurable[ℱ 0] (fun ω => y ω i))
+    (paths : ∀ i ω, Continuous (fun t => Y t ω i))
+    (drift : ∀ᵐ ω ∂μ, ∀ i, ContinuousOn (fun t => a i t ω) (Set.Icc 0 T))
+    (eq : ∀ᵐ ω ∂μ, ∀ i, ∀ t ≤ T, Y t ω i = y ω i + ∫ s in Set.Ioc 0 t, a i s ω ∂leb +
+      ∑ j, σ i j * (W j t ω - W j 0 ω))
+    (h : ContDiff ℝ 2 H) (hc : HasCompactSupport H) {s t : ℝ≥0} (hst : s ≤ t) (ht : t ≤ T) :
+    Integrable (additiveResidual Y y a σ H t) μ ∧
+      μ[additiveResidual Y y a σ H t | ℱ s] =ᵐ[μ] additiveResidual Y y a σ H s := by
+  have ker (i j) : ⇑(σ i j • oneKernel (μ := μ) (ℱ := ℱ) T) =ᵐ[trimMeasureT (μ := μ) T ℱ]
+      fun _ => σ i j := by
+    filter_upwards [Lp.coeFn_smul (σ i j) (oneKernel (μ := μ) (ℱ := ℱ) T),
+      coeFn_oneKernel (μ := μ) (ℱ := ℱ) T] with p hs h1
+    simpa only [Pi.smul_apply, smul_eq_mul, h1, mul_one] using hs
+  have noise_eq := ae_all_iff.mpr (fun i : I => ae_all_iff.mpr
+    (fun j : J => constant_noise (T := T) (law j) (cw j) (σ i j)))
+  let D : Diffusion I J ℱ μ T := {
+    W, law, wc := cw, pair
+    X := fun i t ω => Y t ω i - y ω i
+    x := 0, a, b := fun i j _ _ => σ i j
+    φ := fun i j => σ i j • oneKernel T
+    proc := fun i => contProcess_of_adapted
+      (fun t => (ad i t).sub ((init i).mono (ℱ.mono (zero_le : 0 ≤ t)) le_rfl))
+      (fun ω => (paths i ω).sub continuous_const)
+    drift, diff := fun _ _ => ⟨fun _ => measurable_const, measurable_const,
+      ae_of_all _ fun _ => continuousOn_const⟩, ker
+    eq := by
+      filter_upwards [eq, noise_eq] with ω he hn i u hu
+      simp only [Pi.zero_apply, zero_add]
+      rw [he i u hu]
+      simp_rw [fun j => hn i j u hu]
+      ring }
+  have proc (i : I) : ContProcess ℱ μ T (fun t ω => Y t ω i) :=
+    contProcess_of_adapted (ad i) (paths i)
+  have decomp : ∀ᵐ ω ∂μ, ∀ i, ∀ u ≤ T, Y u ω i = y ω i +
+      ∫ r in Set.Ioc 0 u, D.a i r ω ∂leb + total D i ω u := by
+    filter_upwards [eq, noise_eq] with ω he hn i u hu
+    exact (he i u hu).trans (congrArg (_ + ·) (sum_congr rfl fun j _ => (hn i j u hu).symm))
+  exact ⟨compact_residual_integrable D Y y proc decomp h hc ht,
+    compact_residual_condExp D Y y proc decomp h hc hst ht⟩
+
+end Additive
 
 omit [DecidableEq I] in
 theorem cut_near (n : ℕ) {x : I → ℝ} (hx : ‖x‖ < (n:ℝ)+1) :
@@ -280,7 +495,7 @@ theorem generator_eq (H : (I → ℝ) → ℝ) (s : ℝ≥0) (ω : Ω) :
   change D.b i j s ω * (second D H i k s ω * D.b k j s ω) = _
   ring
 
-private theorem real_time (g : ℝ≥0 → ℝ) (T : ℝ≥0) :
+theorem real_time (g : ℝ≥0 → ℝ) (T : ℝ≥0) :
     (∫ s in Set.Ioc 0 T, g s ∂leb) = ∫ s in (0:ℝ)..(T:ℝ), g s.toNNReal := by
   let e := MathFin.ItoIntegralL2.measurableEmbedding_nnrealCoe
   have hm : ((leb).restrict (Set.Ioc 0 T)).map ((↑) : ℝ≥0 → ℝ) =

@@ -1,6 +1,7 @@
 module
 
 public import TSTFinite
+public import TST.LangevinMoments
 public import TST.GaussianFlow
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
@@ -176,3 +177,73 @@ theorem expected_balance (D : FiniteIto.Diffusion I J ℱ P T) (K A R : Matrix I
   simp
 
 end TST.GaussianRealization
+
+namespace TST.Langevin
+open GaussianModel MeasureTheory ProbabilityTheory Matrix MathFin.FilteredIto.CommonNoise
+open scoped NNReal Matrix.Norms.L2Operator
+
+variable {d : ℕ} {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+
+/-- Centered Itô residual in the coordinates of the Euclidean Langevin path. -/
+def coordinateResidual (b : Space d → Space d) (S : Matrix (Fin d) (Fin d) ℝ)
+    (X : Ω → C(ℝ, Space d)) (ξ : Ω → Space d) (f : (Fin d → ℝ) → ℝ) :=
+  FiniteIto.additiveResidual (fun t ω i => X ω (t : ℝ) i) (fun ω i => ξ ω i)
+    (fun i t ω => b (X ω (t : ℝ)) i) S f
+
+/-- The same Gibbs-started solution has finite second moments and satisfies
+the conditional Itô identity for every compact C² coordinate test. -/
+theorem exists_gibbs_started_compensation (fil : Filtration ℝ≥0 m)
+    (J R : Space d →L[ℝ] Space d) (S : Matrix (Fin d) (Fin d) ℝ)
+    {H : Space d → ℝ} {K : ℝ≥0} (reg : Continuous H) (lip : LipschitzWith K (gradient H))
+    {Z : ℝ} (hz : 0 < Z) (moment : Integrable (fun x => ‖x‖^2 * Real.exp (-H x)))
+    (ξ : Ω → Space d) (init : Measurable[fil 0] ξ) (law : P.map ξ = gibbs H Z)
+    (W : ℝ≥0 → Ω → Space d) (ad : Adapted fil W) (cw : ∀ ω, Continuous (fun t => W t ω))
+    (w₀ : ∀ ω, W 0 ω = 0)
+    (bm : ∀ i : Fin d, IsFilteredPreBrownian (fun s ω => W s ω i) fil P)
+    (pair : ∀ i j : Fin d, i ≠ j →
+      IndependentPair fil (fun t ω => W t ω i) (fun t ω => W t ω j) P) :
+    let b := fun x => (J - R) (gradient H x)
+    ∃ X : Ω → C(ℝ, Space d), Adapted fil (fun t ω => X ω (t : ℝ)) ∧
+      (∀ ω, X ω 0 = ξ ω) ∧ (∀ ω (t : ℝ≥0), X ω t =
+        (ξ ω + ∫ s in 0..(t : ℝ), b (X ω s)) + (Matrix.toEuclideanCLM (𝕜 := ℝ) S) (W t ω)) ∧
+      Measurable (fun z : ℝ × Ω => X z.2 (z.1.toNNReal : ℝ)) ∧
+      (∀ t : ℝ≥0, Integrable (fun ω => ‖X ω (t : ℝ)‖^2) P) ∧
+      ∀ f : (Fin d → ℝ) → ℝ, ContDiff ℝ 2 f → HasCompactSupport f → ∀ s t : ℝ≥0, s ≤ t →
+        Integrable (coordinateResidual b S X ξ f t) P ∧
+        P[coordinateResidual b S X ξ f t | fil s] =ᵐ[P] coordinateResidual b S X ξ f s := by
+  intro b
+  obtain ⟨X, ax, atZero, eq, joint, moments⟩ := exists_gibbs_started_langevin fil J R
+    (Matrix.toEuclideanCLM (𝕜 := ℝ) S) reg lip hz moment ξ init law W ad cw w₀ (fun i => (bm i).toIsPreBrownianReal)
+  refine ⟨X, ax, atZero, eq, joint, moments, ?_⟩
+  intro f hf cf s t hst
+  let p (i : Fin d) : Space d →L[ℝ] ℝ := PiLp.proj _ _ i
+  have cb : Continuous b := (J-R).continuous.comp lip.continuous
+  apply FiniteIto.additive_compact_compensation (T := t) (fun j u ω => W u ω j) bm
+    (fun j ω => (p j).continuous.comp (cw ω)) pair
+    (fun u ω i => X ω (u : ℝ) i) (fun ω i => ξ ω i) (fun i u ω => b (X ω (u : ℝ)) i) S
+    (fun i u => (p i).continuous.measurable.comp (ax u))
+    (fun i => (p i).continuous.measurable.comp init)
+    (fun i ω => (p i).continuous.comp ((X ω).continuous.comp NNReal.continuous_coe))
+    (ae_of_all _ fun ω i => ((p i).continuous.comp
+      (cb.comp ((X ω).continuous.comp NNReal.continuous_coe))).continuousOn) _ hf cf hst le_rfl
+  refine ae_of_all _ fun ω i u _ => ?_
+  have hi := (p i).intervalIntegral_comp_comm ((cb.comp (X ω).continuous).intervalIntegrable
+    (μ := volume) 0 (u : ℝ))
+  have clock := FiniteIto.real_time (fun v : ℝ≥0 => b (X ω (v : ℝ)) i) u
+  have ci : (∫ r in (0 : ℝ)..(u : ℝ), b (X ω (r.toNNReal : ℝ)) i) =
+      ∫ r in (0 : ℝ)..(u : ℝ), p i (b (X ω r)) := by
+    apply intervalIntegral.integral_congr
+    intro r hr
+    rw [Set.uIcc_of_le u.coe_nonneg] at hr
+    change b (X ω (r.toNNReal : ℝ)) i = b (X ω r) i
+    rw [Real.coe_toNNReal r hr.1]
+  rw [clock.trans (ci.trans hi)]
+  have he := congrArg (p i) (eq ω u)
+  rw [map_add, map_add] at he
+  apply he.trans
+  congr 1
+  change WithLp.ofLp ((Matrix.toEuclideanCLM (𝕜 := ℝ) S) (W u ω)) i = _
+  rw [ofLp_toEuclideanCLM, w₀]
+  simp [mulVec, dotProduct]
+
+end TST.Langevin
