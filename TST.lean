@@ -70,3 +70,4 @@ public import TST.GaussianRegression
 public import TST.ConditionalResponse
 public import TST.ConditionalMode
 public import TST.PrecisionGraph
+public import TST.CollectiveInteraction

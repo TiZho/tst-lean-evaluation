@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 21 couvrent 113 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 22 couvrent 115 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -37,6 +37,7 @@
 - Lot 19 — les propositions 15.2 et 15.3 figurent dans le [bilan du lot 19](README.md#lot-19).
 - Lot 20 — les propositions 15.4 et 15.5 figurent dans le [bilan du lot 20](README.md#lot-20).
 - Lot 21 — le théorème 15.6 et la proposition 15.7 figurent dans le [bilan du lot 21](README.md#lot-21).
+- Lot 22 — les propositions 15.8 et 15.9 figurent dans le [bilan du lot 22](README.md#lot-22).
 
 ### Découpage du lot 2
 
@@ -527,8 +528,8 @@ Fixer les variables conditionnées et la partition. Vérifier la non-dégénére
 
 **S14 · Factorisation hiérarchique et interactions d’ordre supérieur** (R, § 15.4, p. 59)
 
-- Proposition **15.8** — Composition logarithmique exacte (p. 59).
-- Proposition **15.9** — Les couples ne déterminent pas toujours le collectif (p. 59).
+- Proposition **15.8** — [Composition logarithmique exacte](TST/CollectiveInteraction.lean) (p. 59).
+- Proposition **15.9** — [Les couples ne déterminent pas toujours le collectif](TST/CollectiveInteraction.lean) (p. 59).
 
 ### 16. Fisher, réalisations non gaussiennes et dissipation des lois (p. 60–64)
 

@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 21 couvrent 113 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 22 couvrent 115 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -251,6 +251,13 @@ Le chapitre 14 illustre les résultats d’identification par cinq exemples synt
 
 - **15.6 · Sensibilité d’un mode conditionnel.** Pour un potentiel de classe $C^2$ près d’un point stationnaire en $y$, la positivité définie du bloc $K_{YY}$ au point donne une unique branche locale de points stationnaires. Sur cette branche, la densité proportionnelle à $e^{-H}$ atteint un maximum local en $y$. La dérivée de la branche vaut $-K_{YY}^{-1} K_{YX}$. Avec une raideur verticale minorée par $m>0$ et un couplage croisé de norme au plus $M$, cette dérivée a une norme au plus $M/m$. [Preuve du théorème implicite appliqué au mode](TST/ConditionalMode.lean)
 - **15.7 · Graphe de précision gaussien.** Les coordonnées restantes forment le premier bloc de la loi gaussienne et la paire étudiée le second. Pour la version conditionnelle construite au lot 20, les deux coordonnées sont indépendantes exactement quand $K_{ij}=0$. Le critère vaut aussi presque sûrement sous la marginale des coordonnées observées. La corrélation conditionnelle vaut $-K_{ij}/\sqrt{K_{ii}K_{jj}}$ pour toute valeur observée. [Preuve du critère de précision](TST/PrecisionGraph.lean)
+
+## Lot 22
+
+- **15.8 · Composition logarithmique exacte.** Pour une factorisation finie à facteurs positifs au point considéré, le potentiel joint est la somme des potentiels des facteurs, à la constante d’ancrage près. Si chaque facteur est rapporté à une borne positive propre à ses parents, la formule conserve la correction par les logarithmes des bornes. Intégrer le dernier facteur conditionnel normalisé préserve la masse des prédécesseurs.
+- **15.9 · Interaction de trois bits.** Pour chaque $|ε|<1$, les huit masses sont strictement positives et leur somme vaut 1. Chaque marginale simple vaut 1/2 pour chaque valeur du bit, et chaque marginale par paire vaut 1/4 pour chaque configuration. La probabilité de parité paire vaut $(1+ε)/2$ et distingue les lois jointes.
+
+[Preuves de factorisation et de parité](TST/CollectiveInteraction.lean)
 
 ## Reproduire la vérification
 

@@ -1,3 +1,4 @@
+import TST.CollectiveInteraction
 import TSTGaussian
 import TSTStationary
 import TST.InverseObservation
@@ -77,6 +78,11 @@ run_cmd do
       ``TST.StatisticalCoupling.mixed_partial, ``TST.StatisticalCoupling.information_zero_iff,
       ``TST.StatisticalCoupling.information_integral, ``TST.StatisticalCoupling.information_transport,
       ``TST.GaussianCoupling.three_couplings, ``TST.GaussianCoupling.marginals_covariance,
+      ``TST.CollectiveInteraction.potential_sum, ``TST.CollectiveInteraction.anchored_factors,
+      ``TST.CollectiveInteraction.integrate_last, ``TST.CollectiveInteraction.positive_mass,
+      ``TST.CollectiveInteraction.pair_marginals, ``TST.CollectiveInteraction.single_marginals,
+      ``TST.CollectiveInteraction.normalized_mass, ``TST.CollectiveInteraction.even_parity,
+      ``TST.CollectiveInteraction.distinct_laws,
       ``TST.ConditionalMode.local_mode, ``TST.ConditionalMode.gain_bound, ``TST.PrecisionGraph.bivariate,
       ``TST.PrecisionGraph.conditional_pair,
       ``TST.GaussianRegression.mean_derivative, ``TST.GaussianRegression.residual_pos,
