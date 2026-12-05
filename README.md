@@ -287,6 +287,12 @@ $$
 
 L’identité $E[(W_s^i)^2]=s$ fournit l’intégrabilité quadratique du bruit, à temps fixé et sur le produit temps-probabilité de chaque intervalle borné. Par Fubini, la solution adaptée de dérive $(J-R)∇H$ issue d’une variable de loi de Gibbs a un second moment fini à tout instant sous l’hypothèse de moment du manuscrit. La continuité des trajectoires et l’adaptation donnent aussi la mesurabilité conjointe en temps et en aléa. Ces estimations valent pour toute matrice de bruit constante. Pour l’invariance, il reste à établir la propriété de martingale des observables compensées avec le bruit de covariance $2R$, puis à identifier les marginales au flot constant de Gibbs. [Estimation et processus de Langevin](TST/LangevinMoments.lean)
 
+## Lot 24e
+
+**Théorème 16.2, générateur et martingales compensées.** Pour toute matrice de bruit $S$ telle que $SS^T=2R$, Lean identifie le terme de dérive d’Itô au générateur $L$ du lot 24c. La preuve vaut aussi pour un nombre de canaux de bruit différent de la dimension de l’état. Pour une observable affine $f(x)=a+ℓ(x)$, l’équation intégrale donne directement $f(X_t)-∫_0^t Lf(X_s)\,ds=a+ℓ(ξ)+ℓ(SW_t)$. Il s’agit d’une martingale pour un état initial intégrable mesurable au temps zéro et des coordonnées browniennes dont les accroissements futurs sont indépendants du passé de la filtration considérée.
+
+Pour toute observable $C^2$ à support compact, le processus compensé est adapté et sa valeur absolue est majorée par $A+Bt$ pour des constantes dépendant du test et du générateur. Si les processus arrêtés sont des martingales et si leurs temps d’arrêt dépassent finalement tout horizon fixé presque sûrement, la convergence dominée donne la propriété de martingale sur tout l’intervalle et le lot 24c donne l’équation faible des marginales. L’application de la formule d’Itô au processus arrêté pour les tests non linéaires, puis l’identification des marginales à la loi de Gibbs, restent ouvertes. [Preuves de compensation](TST/LangevinCompensation.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.

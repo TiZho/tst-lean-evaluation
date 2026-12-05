@@ -1,3 +1,4 @@
+import TST.LangevinCompensation
 import TST.LangevinMoments
 import TST.GibbsStationary
 import TST.LangevinPath
@@ -83,6 +84,10 @@ run_cmd do
       ``TST.StatisticalCoupling.mixed_partial, ``TST.StatisticalCoupling.information_zero_iff,
       ``TST.StatisticalCoupling.information_integral, ``TST.StatisticalCoupling.information_transport,
       ``TST.GaussianCoupling.three_couplings, ``TST.GaussianCoupling.marginals_covariance,
+      ``TST.Langevin.gradient_coordinate, ``TST.Langevin.ito_generator,
+      ``TST.Langevin.compensated_bound, ``TST.Langevin.compensated_adapted,
+      ``TST.Langevin.compensated_martingale_of_stopped, ``TST.Langevin.weak_forward_of_stopped,
+      ``TST.Langevin.brownian_martingale, ``TST.Langevin.affine_martingale,
       ``TST.Langevin.drift_energy, ``TST.Langevin.path_second_moment,
       ``TST.Langevin.brownian_driver_L2, ``TST.Langevin.langevin_process_bounds,
       ``TST.Langevin.exists_gibbs_started_langevin,
