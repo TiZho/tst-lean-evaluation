@@ -1,3 +1,4 @@
+import TST.Langevin
 import TST.LocationFisher
 import TST.CollectiveInteraction
 import TSTGaussian
@@ -79,6 +80,9 @@ run_cmd do
       ``TST.StatisticalCoupling.mixed_partial, ``TST.StatisticalCoupling.information_zero_iff,
       ``TST.StatisticalCoupling.information_integral, ``TST.StatisticalCoupling.information_transport,
       ``TST.GaussianCoupling.three_couplings, ``TST.GaussianCoupling.marginals_covariance,
+      ``TST.Langevin.normalized, ``TST.Langevin.density_partial, ``TST.Langevin.gibbs_current,
+      ``TST.Langevin.stationary, ``TST.Langevin.drift_lipschitz, ``TST.Langevin.drift_growth,
+      ``TST.Langevin.synchronous_stability,
       ``TST.LocationFisher.location_score, ``TST.LocationFisher.integration_by_parts,
       ``TST.LocationFisher.centered, ``TST.LocationFisher.mean_stiffness,
       ``TST.LocationFisher.precision_quadratic, ``TST.LocationFisher.residual,

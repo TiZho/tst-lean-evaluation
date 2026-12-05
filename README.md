@@ -263,6 +263,10 @@ Le chapitre 14 illustre les résultats d’identification par cinq exemples synt
 
 **16.1 · Information de localisation et raideur moyenne.** Pour une densité strictement positive de logarithme $g$ de classe $C^2$, le score de translation est l’opposé de la dérivée spatiale de $g$. Les intégrales nulles des dérivées totales expriment les conditions de bord. Lean en déduit que le score est centré et que son second moment est la Hessienne moyenne de $-g$, dans toute paire de directions. Avec une covariance définie positive $Σ=LL^T$, la différence entre l’information dans la direction $v$ et $‖L^{-1}v‖^2$ est l’espérance du carré du score résiduel. Cette différence est positive ou nulle. L’égalité dans toutes les directions équivaut à la densité gaussienne de moyenne $μ$ et de covariance $Σ$, avec sa constante fixée par normalisation. [Preuves de Fisher](TST/LocationFisher.lean)
 
+## Lot 24a
+
+**Théorème 16.2, preuve partielle.** Pour un potentiel de classe $C^2$ sur $ℝ^d$, la densité de Gibbs normalisée vérifie l’équation stationnaire de Fokker–Planck. La preuve calcule ses dérivées, écrit le courant sous la forme $-J∇p$ et annule sa divergence par symétrie des dérivées secondes et antisymétrie de $J$. Pour un gradient globalement lipschitzien, la dérive est lipschitzienne et de croissance au plus linéaire. Sur chaque intervalle $[0,T]$, deux solutions continues de l’équation intégrale soumises au même bruit additif restent à distance au plus $e^{Kt}$ fois leur distance initiale, où $K$ est une constante de Lipschitz de la dérive. La construction de la solution forte globale et l’identification de sa loi à partir de la densité stationnaire restent ouvertes en dimension générale. [Preuves de Langevin](TST/Langevin.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
