@@ -1,7 +1,7 @@
 module
 
 public import TSTFinite
-public import TST.LangevinMoments
+public import TST.LangevinCompensation
 public import TST.GaussianFlow
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
@@ -245,5 +245,187 @@ theorem exists_gibbs_started_compensation (fil : Filtration ℝ≥0 m)
   change WithLp.ofLp ((Matrix.toEuclideanCLM (𝕜 := ℝ) S) (W u ω)) i = _
   rw [ofLp_toEuclideanCLM, w₀]
   simp [mulVec, dotProduct]
+
+open Finset MathFin.FilteredIto.CommonIto
+
+private abbrev euclideanCoords (d : ℕ) : (Fin d → ℝ) ≃L[ℝ] Space d :=
+  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin d => ℝ)).symm
+
+private theorem pd_coords {f : Space d → ℝ} (hf : Differentiable ℝ f) (i : Fin d) (y : Fin d → ℝ) :
+    pd (f ∘ euclideanCoords d) i y = partialD i f (euclideanCoords d y) := by
+  unfold pd partialD
+  rw [fderiv_comp _ (hf _) (euclideanCoords d).differentiableAt, (euclideanCoords d).fderiv]
+  rfl
+
+private theorem pd2_coords {f : Space d → ℝ} (hf : ContDiff ℝ 2 f) (i k : Fin d) (y : Fin d → ℝ) :
+    pd2 (f ∘ euclideanCoords d) i k y = partialD i (partialD k f) (euclideanCoords d y) := by
+  let g := f ∘ euclideanCoords d
+  have hg : ContDiff ℝ 2 g := hf.comp (euclideanCoords d).contDiff
+  have dg := (hg.fderiv_right (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).differentiable one_ne_zero
+  have hk : pd g k = partialD k f ∘ euclideanCoords d :=
+    funext (pd_coords (hf.differentiable (by norm_num)) k)
+  have dp : Differentiable ℝ (partialD k f) :=
+    ((hf.fderiv_right (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).differentiable
+      one_ne_zero).clm_apply (differentiable_const _)
+  rw [← pd_coords dp, ← hk]
+  unfold pd2 pd
+  rw [fderiv_clm_apply (dg y) (differentiableAt_const (c := Pi.single k 1))]
+  simp [g]
+
+/-- Euclidean drift determined by the interconnection, dissipation and energy. -/
+abbrev matrixDrift (J R : Matrix (Fin d) (Fin d) ℝ) (H : Space d → ℝ) (x : Space d) :=
+  Matrix.toEuclideanCLM (𝕜 := ℝ) (J - R) (gradient H x)
+
+/-- Identification of the coordinate Itô drift with the Euclidean Langevin generator. -/
+theorem coordinate_ito_generator (J R S : Matrix (Fin d) (Fin d) ℝ)
+    (cov : S * S.transpose = (2 : ℝ) • R) (H f : Space d → ℝ)
+    (hf : ContDiff ℝ 2 f) (x : Space d) :
+    (∑ i, pd (f ∘ WithLp.toLp 2) i x.ofLp * matrixDrift J R H x i) +
+      (1/2 : ℝ) * ∑ i, ∑ k, ∑ j, pd2 (f ∘ WithLp.toLp 2) i k x.ofLp * S i j * S k j =
+      langevinGenerator J R H f x := by
+  have drift (i : Fin d) : matrixDrift J R H x i =
+      ∑ j, (J i j - R i j) * partialD j H x := by
+    simp [matrixDrift, ofLp_toEuclideanCLM, mulVec, dotProduct, gradient_coordinate,
+      sub_mul, sum_sub_distrib]
+  have first (i) : pd (f ∘ WithLp.toLp 2) i x.ofLp = partialD i f x :=
+    pd_coords (hf.differentiable (by norm_num)) i x.ofLp
+  have second (i k) : pd2 (f ∘ WithLp.toLp 2) i k x.ofLp = partialD i (partialD k f) x :=
+    pd2_coords hf i k x.ofLp
+  have contract (i k : Fin d) : (∑ j, pd2 (f ∘ WithLp.toLp 2) i k x.ofLp * S i j * S k j) =
+      partialD i (partialD k f) x * (2 * R k i) := by
+    have e : ∑ j, S k j * S i j = 2 * R k i := congrFun (congrFun cov k) i
+    rw [second, ← e, mul_sum]
+    exact sum_congr rfl fun j _ => by ring
+  simp_rw [contract, first, drift]
+  rw [sum_comm (f := fun i k => partialD i (partialD k f) x * (2 * R k i)),
+    mul_sum, ← sum_add_distrib]
+  apply sum_congr rfl
+  intro i _
+  rw [mul_sum, mul_sum, ← sum_add_distrib]
+  exact sum_congr rfl fun j _ => by ring
+
+omit m in
+/-- The compensator obtained by coordinate Itô is the time integral of the generator. -/
+theorem coordinate_residual_eq (J R S : Matrix (Fin d) (Fin d) ℝ)
+    (cov : S * S.transpose = (2 : ℝ) • R) {H f : Space d → ℝ}
+    (cg : Continuous (gradient H)) (hf : ContDiff ℝ 2 f)
+    (X : Ω → C(ℝ, Space d)) (ξ : Ω → Space d) (t : ℝ≥0) (ω : Ω) :
+    coordinateResidual (matrixDrift J R H) S X ξ (f ∘ WithLp.toLp 2) t ω =
+      compensated (langevinGenerator J R H) f (fun s z => X z (s.toNNReal : ℝ)) t ω -
+        f (ξ ω) := by
+  let g : (Fin d → ℝ) → ℝ := f ∘ WithLp.toLp 2
+  let x (s : ℝ≥0) := X ω (s : ℝ)
+  let a (i : Fin d) (s : ℝ≥0) := pd g i (x s).ofLp * matrixDrift J R H (x s) i
+  let q (i k j : Fin d) (s : ℝ≥0) := pd2 g i k (x s).ofLp * S i j * S k j
+  have cx : Continuous x := (X ω).continuous.comp NNReal.continuous_coe
+  have cy : Continuous (fun s => (x s).ofLp) := (euclideanCoords d).symm.continuous.comp cx
+  have hg : ContDiff ℝ 2 g := hf.comp (euclideanCoords d).contDiff
+  have df := hg.fderiv_right (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)
+  have bd : Continuous (matrixDrift J R H) :=
+    (Matrix.toEuclideanCLM (𝕜 := ℝ) (J-R)).continuous.comp cg
+  have ia (i) : IntegrableOn (a i) (Set.Ioc 0 t) MathFin.ItoIntegralL2.timeMeasure :=
+    integrableOn_of_continuousOn (((df.continuous.comp cy).clm_apply continuous_const).mul
+      ((PiLp.proj 2 (fun _ : Fin d => ℝ) i : Space d →L[ℝ] ℝ).continuous.comp (bd.comp cx))).continuousOn
+  have iq (i k j) : IntegrableOn (q i k j) (Set.Ioc 0 t) MathFin.ItoIntegralL2.timeMeasure :=
+    integrableOn_of_continuousOn (((((df.continuous_fderiv (by norm_num)).comp cy).clm_apply
+      continuous_const).clm_apply continuous_const).mul_const _ |>.mul_const _).continuousOn
+  have iq₁ i k := integrable_finsetSum univ (fun j _ => iq i k j)
+  have iq₂ i := integrable_finsetSum univ (fun k _ => iq₁ i k)
+  have integ : (∫ s in Set.Ioc 0 t, langevinGenerator J R H f (x s) ∂MathFin.ItoIntegralL2.timeMeasure) =
+      (∑ i, ∫ s in Set.Ioc 0 t, a i s ∂MathFin.ItoIntegralL2.timeMeasure) +
+      (1/2 : ℝ) * ∑ i, ∑ k, ∑ j, ∫ s in Set.Ioc 0 t, q i k j s ∂MathFin.ItoIntegralL2.timeMeasure := by
+    have e (s) : langevinGenerator J R H f (x s) =
+        (∑ i, a i s) + (1/2 : ℝ) * ∑ i, ∑ k, ∑ j, q i k j s :=
+      (coordinate_ito_generator J R S cov H f hf (x s)).symm
+    simp_rw [e]
+    rw [integral_add (integrable_finsetSum _ fun i _ => ia i)
+      ((integrable_finsetSum _ fun i _ => iq₂ i).const_mul _), integral_const_mul,
+      integral_finsetSum _ (fun i _ => ia i), integral_finsetSum _ (fun i _ => iq₂ i)]
+    congr 2
+    exact sum_congr rfl fun i _ => by
+      rw [integral_finsetSum _ (fun k _ => iq₁ i k)]
+      exact sum_congr rfl fun k _ => integral_finsetSum _ (fun j _ => iq i k j)
+  unfold coordinateResidual FiniteIto.additiveResidual compensated
+  simp only [Function.comp_apply, Real.toNNReal_coe]
+  rw [← FiniteIto.real_time (fun s : ℝ≥0 => langevinGenerator J R H f (x s)) t, integ]
+  change f (x t) - f (ξ ω) - _ = f (x t) - _ - f (ξ ω)
+  ring
+
+private theorem weakForward_congr {T : ℝ} {L : (Space d → ℝ) → Space d → ℝ}
+    {ρ ν : ℝ → Measure (Space d)} (h : Set.EqOn ρ ν (Set.Icc 0 T))
+    (forward : WeakForward L T ρ) : WeakForward L T ν := by
+  intro t ht
+  obtain ⟨prob, moment, tests⟩ := forward t ht
+  rw [← h ht]
+  refine ⟨prob, moment, ?_⟩
+  intro f hf cf
+  obtain ⟨hi, eq⟩ := tests f hf cf
+  have rate : Set.EqOn (fun s => ∫ x, L f x ∂ρ s) (fun s => ∫ x, L f x ∂ν s)
+      (Set.uIcc 0 t) := by
+    rw [Set.uIcc_of_le ht.1]
+    intro s hs
+    simp only [h ⟨hs.1, hs.2.trans ht.2⟩]
+  exact ⟨hi.congr (rate.mono Set.uIoc_subset_uIcc), by
+    rw [eq, h ⟨le_rfl, ht.1.trans ht.2⟩, intervalIntegral.integral_congr rate]⟩
+
+/-- The probability marginals of the Gibbs-started solution solve the weak forward
+equation on every finite horizon for a noise factor with covariance 2R. -/
+theorem exists_gibbs_started_weak_forward (fil : Filtration ℝ≥0 m)
+    (J R S : Matrix (Fin d) (Fin d) ℝ) (cov : S * S.transpose = (2 : ℝ) • R)
+    {H : Space d → ℝ} {K : ℝ≥0} (reg : ContDiff ℝ 1 H) (lip : LipschitzWith K (gradient H))
+    {Z : ℝ} (hz : 0 < Z) (moment : Integrable (fun x => ‖x‖^2 * Real.exp (-H x)))
+    (ξ : Ω → Space d) (init : Measurable[fil 0] ξ) (law : P.map ξ = gibbs H Z)
+    (W : ℝ≥0 → Ω → Space d) (ad : Adapted fil W) (cw : ∀ ω, Continuous (fun t => W t ω))
+    (w₀ : ∀ ω, W 0 ω = 0)
+    (bm : ∀ i : Fin d, IsFilteredPreBrownian (fun s ω => W s ω i) fil P)
+    (pair : ∀ i j : Fin d, i ≠ j →
+      IndependentPair fil (fun t ω => W t ω i) (fun t ω => W t ω j) P) :
+    ∃ X : Ω → C(ℝ, Space d), Adapted fil (fun t ω => X ω (t : ℝ)) ∧
+      (∀ ω, X ω 0 = ξ ω) ∧ (∀ ω (t : ℝ≥0), X ω t =
+        (ξ ω + ∫ s in 0..(t : ℝ), matrixDrift J R H (X ω s)) +
+          Matrix.toEuclideanCLM (𝕜 := ℝ) S (W t ω)) ∧
+      ∀ T : ℝ, WeakForward (langevinGenerator J R H) T
+        (fun t => P.map (fun ω => X ω t)) := by
+  obtain ⟨X, ax, atZero, eq, joint, moments, tests⟩ := exists_gibbs_started_compensation fil
+    (Matrix.toEuclideanCLM (𝕜 := ℝ) J) (Matrix.toEuclideanCLM (𝕜 := ℝ) R) S
+    reg.continuous lip hz moment ξ init law W ad cw w₀ bm pair
+  simp only [← map_sub] at eq tests
+  refine ⟨X, ax, atZero, eq, ?_⟩
+  let Y (s : ℝ) (ω : Ω) := X ω (s.toNNReal : ℝ)
+  have ay : Adapted fil (fun t ω => Y t ω) := by simpa [Y] using ax
+  have cy (ω) : Continuous (fun s => Y s ω) :=
+    (X ω).continuous.comp (NNReal.continuous_coe.comp continuous_real_toNNReal)
+  intro T
+  apply weakForward_congr (ρ := fun s => P.map (Y s))
+  · intro s hs
+    change P.map (fun ω => X ω (s.toNNReal : ℝ)) = P.map (fun ω => X ω s)
+    rw [Real.coe_toNNReal s hs.1]
+  apply langevin_marginals_weak_forward P fil Y joint T (fun t _ => moments t.toNNReal) J R reg
+  intro f hf cf
+  let g : (Fin d → ℝ) → ℝ := f ∘ WithLp.toLp 2
+  have hg : ContDiff ℝ 2 g := hf.comp (euclideanCoords d).contDiff
+  have cg : HasCompactSupport g := cf.comp_homeomorph (euclideanCoords d).toHomeomorph
+  let N := coordinateResidual (matrixDrift J R H) S X ξ g
+  let F : Ω → ℝ := f ∘ ξ
+  let M := compensated (langevinGenerator J R H) f Y
+  have identity (u : ℝ≥0) : M u = N u + F := by
+    funext ω
+    have e := coordinate_residual_eq J R S cov lip.continuous hf X ξ u ω
+    change M u ω = N u ω + F ω
+    change N u ω = M u ω - F ω at e
+    linarith
+  have mf : Measurable[fil 0] F := hf.continuous.measurable.comp init
+  obtain ⟨C,hC⟩ := cf.exists_bound_of_continuous hf.continuous
+  have intF : Integrable F P := Integrable.of_bound
+    (mf.mono (fil.le 0) le_rfl).aestronglyMeasurable C (ae_of_all _ fun ω => hC (ξ ω))
+  refine ⟨compensated_adapted ay cy hf.continuous (generator_test J R reg hf cf).1, ?_⟩
+  intro s t hst
+  obtain ⟨intN, condN⟩ := tests g hg cg s t hst
+  change P[M t | fil s] =ᵐ[P] M s
+  rw [identity t, identity s]
+  apply (condExp_add intN intF (fil s)).trans
+  rw [condExp_of_stronglyMeasurable (fil.le s)
+    ((mf.mono (fil.mono (zero_le : 0 ≤ s)) le_rfl).stronglyMeasurable) intF]
+  exact condN.add (Filter.EventuallyEq.rfl : F =ᵐ[P] F)
 
 end TST.Langevin

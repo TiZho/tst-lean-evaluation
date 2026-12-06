@@ -299,6 +299,18 @@ Pour toute observable $C^2$ à support compact, le processus compensé est adapt
 
 Pour le processus de Langevin du lot 24d issu de la loi de Gibbs, Lean établit ces identités sur la même solution que les bornes de second moment, pour une matrice de bruit carrée et des canaux browniens filtrés satisfaisant l’hypothèse d’indépendance par paires de MathFin. Pour conclure le théorème 16.2, il reste à relier dans Lean ce résidu en coordonnées au générateur du lot 24e lorsque $SS^T=2R$, à en déduire l’équation faible des marginales et à identifier son évolution à la loi constante de Gibbs. [Application à la solution de Langevin](TSTStationary.lean)
 
+## Lot 24g
+
+**Théorème 16.2, équation faible des marginales de Langevin.** Soit $X$ la solution du lot 24f, issue d’une variable de loi de Gibbs, avec un potentiel $H$ de classe $C^1$ à gradient globalement lipschitzien et une matrice de bruit carrée constante $S$ telle que $SS^T=2R$. Pour chaque observable euclidienne $f$ de classe $C^2$ à support compact, Lean identifie le compensateur d’Itô en coordonnées à $\int_0^t Lf(X_s)\,ds$. La propriété d’espérance conditionnelle du lot 24f montre alors que $f(X_t)-\int_0^t Lf(X_s)\,ds$ est une martingale.
+
+Sous les hypothèses de moment et de bruit filtré du lot 24f, les lois $\rho_t$ de cette solution ont un second moment fini et vérifient, sur tout horizon fini,
+
+$$
+\int f\,d\rho_t = \int f\,d\rho_0 + \int_0^t \!\int Lf\,d\rho_s\,ds.
+$$
+
+Lorsque $J^T=-J$ et que la densité de Gibbs est normalisée, le lot 24c établit que le flot constant de Gibbs vérifie la même équation avec la même loi initiale. Il reste à démontrer que ces deux évolutions coïncident pour établir l’invariance de Gibbs. [Équation faible pour le processus construit](TSTStationary.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
