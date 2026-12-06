@@ -77,3 +77,4 @@ public import TST.LangevinPath
 public import TST.GibbsStationary
 public import TST.LangevinMoments
 public import TST.LangevinCompensation
+public import TST.LangevinDuality

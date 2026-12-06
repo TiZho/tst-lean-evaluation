@@ -1,3 +1,4 @@
+import TST.LangevinDuality
 import TST.LangevinCompensation
 import TST.LangevinMoments
 import TST.GibbsStationary
@@ -91,6 +92,11 @@ run_cmd do
       ``TST.Langevin.drift_energy, ``TST.Langevin.path_second_moment,
       ``TST.Langevin.brownian_driver_L2, ``TST.Langevin.langevin_process_bounds,
       ``TST.Langevin.exists_gibbs_started_langevin, ``TST.Langevin.exists_gibbs_started_compensation,
+      ``TST.Langevin.measure_eq_of_compact_tests, ``TST.Langevin.WeakForward.continuousOn_pairing,
+      ``TST.Langevin.WeakForward.hasDerivWithinAt_pairing,
+      ``TST.Langevin.gibbs_initial_pairing_derivative, ``TST.Langevin.WeakForward.backward_test_derivative,
+      ``TST.Langevin.weak_forward_comparison, ``TST.Langevin.weak_forward_unique_of_backward_approximation,
+      ``TST.Langevin.gibbs_invariant_of_backward_approximation, ``TST.Langevin.smooth_drift_approximation,
       ``TST.Langevin.coordinate_ito_generator, ``TST.Langevin.coordinate_residual_eq,
       ``TST.Langevin.exists_gibbs_started_weak_forward,
       ``TST.Langevin.gibbs_integral, ``TST.Langevin.gibbs_probability, ``TST.Langevin.gibbs_parts,

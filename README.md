@@ -311,6 +311,18 @@ $$
 
 Lorsque $J^T=-J$ et que la densité de Gibbs est normalisée, le lot 24c établit que le flot constant de Gibbs vérifie la même équation avec la même loi initiale. Il reste à démontrer que ces deux évolutions coïncident pour établir l’invariance de Gibbs. [Équation faible pour le processus construit](TSTStationary.lean)
 
+## Lot 24h
+
+**Théorème 16.2, comparaison de deux évolutions faibles.** Pour toute solution faible, l’espérance d’une observable continue à support compact est continue en temps. Pour un test $C^2$ à support compact du générateur de Langevin, Lean identifie aussi sa dérivée temporelle à l’espérance de $Lf$. En particulier, si la loi initiale est celle de Gibbs, cette dérivée est nulle à l’instant initial sous les hypothèses de stationnarité du lot 24c.
+
+Pour comparer deux solutions $\rho$ et $\nu$ de même loi initiale, on choisit un test dépendant du temps $u(s,x)$ dont les tranches spatiales sont $C^2$ à support compact. Sa dérivée temporelle existe en norme uniforme et a un support spatial compact à chaque instant. Supposons que $u(T,\cdot)$ approche l’observable $f$ à une erreur uniforme $\delta$ près et que $|\partial_su+Lu|\leq\varepsilon$ sur $[0,T]$. La formule de dérivation de l’espérance donne
+
+$$
+\left|\int f\,d\rho_T-\int f\,d\nu_T\right|\leq 2\delta+2T\varepsilon.
+$$
+
+Lean prouve que les tests $C^2$ à support compact distinguent les mesures de probabilité. Si l’on construit ces approximations avec des erreurs arbitrairement petites pour chaque test terminal, les deux lois au temps $T$ coïncident. Ce critère s’applique aux marginales du lot 24g et au flot constant de Gibbs. Pour préparer la construction, Lean établit qu’une dérive de constante de Lipschitz $K$ admet, à chaque échelle $r>0$, une approximation lisse de constante de Lipschitz au plus $K$ et d’erreur uniforme au plus $Kr$. La construction des tests rétrogrades pour la dérive générale $(J-R)\nabla H$ reste ouverte. [Comparaison, critère d’unicité et régularisation](TST/LangevinDuality.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
