@@ -329,6 +329,14 @@ Lean prouve que les tests $C^2$ à support compact distinguent les mesures de pr
 
 Pour $L$ le générateur de Langevin, Lean calcule le résidu $(\partial_t+L)(\chi_r u)$. À l’intérieur de la boule ouverte de rayon $r$, il coïncide avec celui de $u$. Au-delà de $2r$, il est nul. Dans la couronne fermée, les termes supplémentaires sont $uL\chi_r$ et les produits de dérivées premières de $u$ et de $\chi_r$ pondérés par $R$. Une borne $\varepsilon$ sur le résidu initial jusqu’au rayon $2r$ et une borne $\delta$ sur la somme de ces termes dans la couronne donnent une borne globale $\varepsilon+\delta$. Pour conclure l’invariance, il reste à construire les familles rétrogrades associées à la dérive et à rendre ces deux erreurs arbitrairement petites. [Troncature et estimation du résidu](TST/LangevinCutoff.lean)
 
+## Lot 24j
+
+**Théorème 16.2, troncature à erreur arbitrairement petite.** Pour un potentiel à gradient globalement lipschitzien, les dérivées premières des troncatures du lot 24i compensent la croissance au plus linéaire de la dérive dans chaque couronne. Si la famille rétrograde et ses dérivées spatiales premières sont uniformément bornées sur l’horizon considéré, la contribution supplémentaire dans chaque couronne est majorée par une constante $C$ indépendante du rayon $r\geq 1$.
+
+Lean construit la moyenne des troncatures aux rayons $a,3a,\ldots,3^{N-1}a$, avec $a$ assez grand pour contenir le support du test terminal. Chaque point appartient à au plus une des couronnes fermées $[r,2r]$ en norme. Pour un résidu initial borné par $\varepsilon$, la moyenne donne donc un test compact de même valeur terminale dont le résidu est borné par $\varepsilon+C/N$. Le nombre de rayons peut être choisi après la famille, même si ses bornes dépendent de la précision recherchée.
+
+Il suffit désormais de construire, pour chaque test terminal $C^2$ à support compact et chaque précision, une famille rétrograde sur tout l’espace, de classe $C^2$ en espace, dérivable en temps en norme uniforme, de valeur et gradient uniformément bornés, avec le résidu demandé. La construction de ces familles pour la dérive générale reste ouverte. [Preuve et réduction au problème sur tout l’espace](TST/LangevinAnnuli.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.

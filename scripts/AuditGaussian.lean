@@ -1,3 +1,4 @@
+import TST.LangevinAnnuli
 import TST.LangevinCutoff
 import TST.LangevinDuality
 import TST.LangevinCompensation
@@ -93,6 +94,9 @@ run_cmd do
       ``TST.Langevin.drift_energy, ``TST.Langevin.path_second_moment,
       ``TST.Langevin.brownian_driver_L2, ``TST.Langevin.langevin_process_bounds,
       ``TST.Langevin.exists_gibbs_started_langevin, ``TST.Langevin.exists_gibbs_started_compensation,
+      ``TST.Langevin.meanBackwardTest, ``TST.Langevin.meanBackwardTest_residual,
+      ``TST.Langevin.annular_error_bounded, ``TST.Langevin.compact_backward_of_bounded_family,
+      ``TST.Langevin.backward_approximation_of_global_families,
       ``TST.Langevin.spatialCutoff_properties, ``TST.Langevin.spatialCutoff_derivative_bounds,
       ``TST.Langevin.langevinGenerator_mul, ``TST.Langevin.cutoffBackwardTest,
       ``TST.Langevin.cutoffBackwardTest_residual, ``TST.Langevin.cutoffBackwardTest_regions,
