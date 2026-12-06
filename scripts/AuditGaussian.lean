@@ -1,3 +1,4 @@
+import TST.LangevinExpectation
 import TST.LangevinAnnuli
 import TST.LangevinCutoff
 import TST.LangevinDuality
@@ -94,6 +95,15 @@ run_cmd do
       ``TST.Langevin.drift_energy, ``TST.Langevin.path_second_moment,
       ``TST.Langevin.brownian_driver_L2, ``TST.Langevin.langevin_process_bounds,
       ``TST.Langevin.exists_gibbs_started_langevin, ``TST.Langevin.exists_gibbs_started_compensation,
+      ``TST.Langevin.drivenPath_spec, ``TST.Langevin.drivenPath_initial,
+      ``TST.Langevin.drivenPath_dist, ``TST.Langevin.drivenPath_restart,
+      ``TST.Langevin.expectedTest_initial, ``TST.Langevin.expectedTest_bound,
+      ``TST.Langevin.expectedTest_lipschitz, ``TST.Langevin.expectedTest_continuous_time,
+      ``TST.Langevin.compact_terminal_lipschitz, ``TST.Langevin.expectedBackward_derivative_bound,
+      ``TST.Langevin.expectedBackward_bounds, ``TST.Langevin.expectedBackward_generator_error,
+      ``TST.Langevin.drivenPath_drift_stability, ``TST.Langevin.expectedTest_drift_stability,
+      ``TST.Langevin.smooth_expectedTest_approximation, ``TST.Langevin.expectedTest_compose,
+      ``TST.Langevin.expectedBackward,
       ``TST.Langevin.meanBackwardTest, ``TST.Langevin.meanBackwardTest_residual,
       ``TST.Langevin.annular_error_bounded, ``TST.Langevin.compact_backward_of_bounded_family,
       ``TST.Langevin.backward_approximation_of_global_families,

@@ -337,6 +337,14 @@ Lean construit la moyenne des troncatures aux rayons $a,3a,\ldots,3^{N-1}a$, ave
 
 Il suffit désormais de construire, pour chaque test terminal $C^2$ à support compact et chaque précision, une famille rétrograde sur tout l’espace, de classe $C^2$ en espace, dérivable en temps en norme uniforme, de valeur et gradient uniformément bornés, avec le résidu demandé. La construction de ces familles pour la dérive générale reste ouverte. [Preuve et réduction au problème sur tout l’espace](TST/LangevinAnnuli.lean)
 
+## Lot 24k
+
+**Théorème 16.2, construction de la candidate rétrograde.** Pour une dérive $b$ de constante de Lipschitz $K$, on utilise la solution additive $X^x$ issue de $x$ et un même conducteur continu adapté. À l’horizon $T$, on pose $u(s,x)=\mathbb E[f(X^x_{T-s})]$ pour $0\leq s\leq T$. Lean démontre que $u(T,x)=f(x)$, que $|u|$ est borné par la borne de $|f|$ et que l’espérance est continue en temps à état initial fixé. Tout test terminal $C^2$ à support compact est globalement lipschitzien. Si $A$ est sa constante de Lipschitz, la constante spatiale de $u(s,\cdot)$ est au plus $A e^{K(T-s)}$.
+
+La solution redémarrée avec les accroissements futurs du conducteur coïncide trajectoire par trajectoire avec la solution initiale. Lorsque la trajectoire des accroissements futurs est indépendante de l’état au temps $s$ et a la même loi que le conducteur initial, les opérateurs d’espérance satisfont $P_{s+t}f=P_s(P_tf)$.
+
+À l’échelle de lissage $r$, il existe une dérive lisse de même borne de Lipschitz et d’erreur uniforme au plus $Kr$. Pour une durée $t$, l’erreur entre les deux espérances est au plus $A e^{Kt}Krt$, uniformément en $x$. À covariance fixée $SS^T=2R$, pour une tranche déjà reconnue $C^2$, une perturbation uniforme $\delta$ de la dérive modifie la valeur du générateur sur cette tranche d’au plus $A e^{KT}\delta$. Pour appliquer le lot 24j à la candidate brownienne, il reste à établir sa régularité spatiale $C^2$ pour la dérive lissée et sa dérivabilité en temps en norme uniforme avec l’équation rétrograde correspondante. [Construction et preuves sur les espérances](TST/LangevinExpectation.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.

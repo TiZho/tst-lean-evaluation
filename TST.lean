@@ -80,3 +80,4 @@ public import TST.LangevinCompensation
 public import TST.LangevinDuality
 public import TST.LangevinCutoff
 public import TST.LangevinAnnuli
+public import TST.LangevinExpectation
