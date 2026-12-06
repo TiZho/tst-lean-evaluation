@@ -345,6 +345,12 @@ La solution redémarrée avec les accroissements futurs du conducteur coïncide 
 
 À l’échelle de lissage $r$, il existe une dérive lisse de même borne de Lipschitz et d’erreur uniforme au plus $Kr$. Pour une durée $t$, l’erreur entre les deux espérances est au plus $A e^{Kt}Krt$, uniformément en $x$. À covariance fixée $SS^T=2R$, pour une tranche déjà reconnue $C^2$, une perturbation uniforme $\delta$ de la dérive modifie la valeur du générateur sur cette tranche d’au plus $A e^{KT}\delta$. Pour appliquer le lot 24j à la candidate brownienne, il reste à établir sa régularité spatiale $C^2$ pour la dérive lissée et sa dérivabilité en temps en norme uniforme avec l’équation rétrograde correspondante. [Construction et preuves sur les espérances](TST/LangevinExpectation.lean)
 
+## Lot 24l
+
+**Théorème 16.2, approximation spatiale du test rétrograde.** Soit $u(s,x)$ l’espérance construite au lot 24k. Pour un noyau lisse normalisé de rayon $r$, on pose $v(s)=f+φ*(u(s)-f)$. Chaque tranche de $v$ est de classe $C^2$ et $v(T)=f$. Si $A$ est une constante de Lipschitz de $f$ et $L=Ae^{KT}$, l’erreur uniforme entre $u$ et $v$ est au plus $(L+A)r$ sur tout l’horizon. La constante de Lipschitz spatiale de $v$ est au plus $L+2A$, indépendamment de $r$. Ces estimations valent pour une dérive lipschitzienne et un conducteur continu adapté.
+
+Pour une transition de durée $t$, la différence uniforme entre $φ*(P_t f)$ et $P_t(φ*f)$ est au plus $Ae^{Kt}Krt$. Lean obtient cette borne en translatant la dérive, puis en intégrant sur les translations du noyau. L’estimation contrôle l’erreur par unité de temps quand $t$ tend vers zéro. Pour appliquer le lot 24j par cette voie, il reste à relier les transitions browniennes au générateur, à établir la régularité temporelle exigée et à borner le résidu de la famille corrigée au temps terminal. [Preuves de régularisation spatiale](TST/LangevinSpatial.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.

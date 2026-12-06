@@ -68,7 +68,7 @@ theorem drivenPath_restart (hb : LipschitzWith K b) (z : C(ℝ, Space d)) (x : S
 variable {Ω : Type*} [m : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {fil : Filtration ℝ≥0 m} (hb : LipschitzWith K b) (z : Ω → C(ℝ, Space d))
 
-private theorem driven_adapted (ad : Adapted fil (fun t ω => z ω (t : ℝ))) (x : Space d) :
+theorem driven_adapted (ad : Adapted fil (fun t ω => z ω (t : ℝ))) (x : Space d) :
     Adapted fil (fun t ω => drivenPath hb (z ω) x (t : ℝ)) := by
   apply solutionPath_adapted fil hb (fun ω => initialInput (z ω) x)
   intro t

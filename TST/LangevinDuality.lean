@@ -238,17 +238,14 @@ theorem gibbs_invariant_of_backward_approximation
 
 open scoped Convolution NNReal ContDiff
 
-/-- Smoothing an unbounded Lipschitz drift on scale r preserves its Lipschitz
-constant and incurs a uniform error of at most K r. -/
-theorem smooth_drift_approximation {b : Space d → Space d} {K : ℝ≥0}
-    (lip : LipschitzWith K b) {r : ℝ} (hr : 0 < r) :
-    ∃ g : Space d → Space d, ContDiff ℝ ∞ g ∧ LipschitzWith K g ∧
-      ∀ x, dist (g x) (b x) ≤ K * r := by
-  let φ : ContDiffBump (0 : Space d) := ⟨r/2, r, half_pos hr, half_lt_self hr⟩
-  let g : Space d → Space d := φ.normed volume ⋆ b
-  have smooth : ContDiff ℝ ∞ g := φ.hasCompactSupport_normed.contDiff_convolution_left _
+/-- Spatial convolution with a normalized bump preserves the Lipschitz bound. -/
+theorem mollify_lipschitz {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    (φ : ContDiffBump (0 : Space d)) {b : Space d → E} {K : ℝ≥0} (lip : LipschitzWith K b) :
+    ContDiff ℝ ∞ (φ.normed volume ⋆ b) ∧ LipschitzWith K (φ.normed volume ⋆ b) ∧
+      ∀ x, dist ((φ.normed volume ⋆ b) x) (b x) ≤ K * φ.rOut := by
+  have smooth : ContDiff ℝ ∞ (φ.normed volume ⋆ b) := φ.hasCompactSupport_normed.contDiff_convolution_left _
     φ.contDiff_normed lip.continuous.locallyIntegrable
-  refine ⟨g, smooth, LipschitzWith.of_dist_le_mul fun x y => ?_, fun x => ?_⟩
+  refine ⟨smooth, LipschitzWith.of_dist_le_mul fun x y => ?_, fun x => ?_⟩
   · have existsAt := (φ.hasCompactSupport_normed (μ := volume)).convolutionExists_left
       (ContinuousLinearMap.lsmul ℝ ℝ) φ.continuous_normed (lip.continuous.locallyIntegrable (μ := volume))
     have hi (a : Space d) : Integrable (fun z => φ.normed volume z • b (a-z)) volume :=
@@ -266,5 +263,14 @@ theorem smooth_drift_approximation {b : Space d → Space d} {K : ℝ≥0}
   · apply φ.dist_normed_convolution_le lip.continuous.aestronglyMeasurable
     intro y hy
     exact (lip.dist_le_mul y x).trans (mul_le_mul_of_nonneg_left hy.le K.coe_nonneg)
+
+/-- Smoothing an unbounded Lipschitz drift on scale r preserves its Lipschitz
+constant and incurs a uniform error of at most K r. -/
+theorem smooth_drift_approximation {b : Space d → Space d} {K : ℝ≥0}
+    (lip : LipschitzWith K b) {r : ℝ} (hr : 0 < r) :
+    ∃ g : Space d → Space d, ContDiff ℝ ∞ g ∧ LipschitzWith K g ∧
+      ∀ x, dist (g x) (b x) ≤ K * r := by
+  let φ : ContDiffBump (0 : Space d) := ⟨r/2, r, half_pos hr, half_lt_self hr⟩
+  exact ⟨_, mollify_lipschitz φ lip⟩
 
 end TST.Langevin

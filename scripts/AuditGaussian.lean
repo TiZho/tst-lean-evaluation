@@ -1,3 +1,4 @@
+import TST.LangevinSpatial
 import TST.LangevinExpectation
 import TST.LangevinAnnuli
 import TST.LangevinCutoff
@@ -95,6 +96,10 @@ run_cmd do
       ``TST.Langevin.drift_energy, ``TST.Langevin.path_second_moment,
       ``TST.Langevin.brownian_driver_L2, ``TST.Langevin.langevin_process_bounds,
       ``TST.Langevin.exists_gibbs_started_langevin, ``TST.Langevin.exists_gibbs_started_compensation,
+      ``TST.Langevin.mollify_lipschitz, ``TST.Langevin.spatial_approximation,
+      ``TST.Langevin.translated_lipschitz, ``TST.Langevin.driven_adapted,
+      ``TST.Langevin.drivenPath_translate, ``TST.Langevin.expectedTest_translation_error,
+      ``TST.Langevin.expectedTest_mollify_error,
       ``TST.Langevin.drivenPath_spec, ``TST.Langevin.drivenPath_initial,
       ``TST.Langevin.drivenPath_dist, ``TST.Langevin.drivenPath_restart,
       ``TST.Langevin.expectedTest_initial, ``TST.Langevin.expectedTest_bound,
