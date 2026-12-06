@@ -351,6 +351,12 @@ La solution redémarrée avec les accroissements futurs du conducteur coïncide 
 
 Pour une transition de durée $t$, la différence uniforme entre $φ*(P_t f)$ et $P_t(φ*f)$ est au plus $Ae^{Kt}Krt$. Lean obtient cette borne en translatant la dérive, puis en intégrant sur les translations du noyau. L’estimation contrôle l’erreur par unité de temps quand $t$ tend vers zéro. Pour appliquer le lot 24j par cette voie, il reste à relier les transitions browniennes au générateur, à établir la régularité temporelle exigée et à borner le résidu de la famille corrigée au temps terminal. [Preuves de régularisation spatiale](TST/LangevinSpatial.lean)
 
+## Lot 24m
+
+**Théorème 16.2, dérivée temporelle des transitions browniennes.** Pour un état initial déterministe $x$ et un facteur de bruit vérifiant $SS^T=2R$, la trajectoire du lot 24k satisfait l’équation faible sur tout horizon fini, sous les hypothèses browniennes du lot 24g. La preuve réutilise la compensation d’Itô pour cette trajectoire et ses seconds moments avec la condition initiale constante $x$.
+
+Pour un test $f$ de classe $C^2$ à support compact et le générateur $L$ de Langevin, Lean démontre $\partial_t P_t f=P_t(Lf)$. La dérivée existe en norme uniforme sur tout compact fixé d’états initiaux, avec dérivée unilatérale aux extrémités d’un horizon positif. La preuve établit la continuité conjointe en temps et état initial des espérances de tests continus bornés, puis intègre le taux dans l’espace des fonctions continues sur le compact. Pour la famille rétrograde $u(s)=P_{T-s}f$, la dérivée vaut donc $-P_{T-s}(Lf)$. Pour conclure par les tests du lot 24l, il reste à contrôler leur résidu, ce qui demande de relier ce taux au générateur agissant sur les tranches spatiales lissées et de traiter la correction terminale et la troncature. [Passage à la norme uniforme sur un compact](TST/LangevinTransition.lean) · [Application aux trajectoires browniennes](TSTStationary.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.

@@ -1,6 +1,7 @@
 module
 
 public import TSTFinite
+public import TST.LangevinTransition
 public import TST.LangevinCompensation
 public import TST.GaussianFlow
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
@@ -190,34 +191,23 @@ def coordinateResidual (b : Space d → Space d) (S : Matrix (Fin d) (Fin d) ℝ
   FiniteIto.additiveResidual (fun t ω i => X ω (t : ℝ) i) (fun ω i => ξ ω i)
     (fun i t ω => b (X ω (t : ℝ)) i) S f
 
-/-- The same Gibbs-started solution has finite second moments and satisfies
-the conditional Itô identity for every compact C² coordinate test. -/
-theorem exists_gibbs_started_compensation (fil : Filtration ℝ≥0 m)
-    (J R : Space d →L[ℝ] Space d) (S : Matrix (Fin d) (Fin d) ℝ)
-    {H : Space d → ℝ} {K : ℝ≥0} (reg : Continuous H) (lip : LipschitzWith K (gradient H))
-    {Z : ℝ} (hz : 0 < Z) (moment : Integrable (fun x => ‖x‖^2 * Real.exp (-H x)))
-    (ξ : Ω → Space d) (init : Measurable[fil 0] ξ) (law : P.map ξ = gibbs H Z)
-    (W : ℝ≥0 → Ω → Space d) (ad : Adapted fil W) (cw : ∀ ω, Continuous (fun t => W t ω))
+/-- Conditional Itô compensation for a specified additive solution. -/
+theorem coordinate_compensation_of_dynamics (fil : Filtration ℝ≥0 m)
+    {b : Space d → Space d} (cb : Continuous b) (S : Matrix (Fin d) (Fin d) ℝ)
+    (ξ : Ω → Space d) (init : Measurable[fil 0] ξ)
+    (W : ℝ≥0 → Ω → Space d) (cw : ∀ ω, Continuous (fun t => W t ω))
     (w₀ : ∀ ω, W 0 ω = 0)
     (bm : ∀ i : Fin d, IsFilteredPreBrownian (fun s ω => W s ω i) fil P)
     (pair : ∀ i j : Fin d, i ≠ j →
-      IndependentPair fil (fun t ω => W t ω i) (fun t ω => W t ω j) P) :
-    let b := fun x => (J - R) (gradient H x)
-    ∃ X : Ω → C(ℝ, Space d), Adapted fil (fun t ω => X ω (t : ℝ)) ∧
-      (∀ ω, X ω 0 = ξ ω) ∧ (∀ ω (t : ℝ≥0), X ω t =
-        (ξ ω + ∫ s in 0..(t : ℝ), b (X ω s)) + (Matrix.toEuclideanCLM (𝕜 := ℝ) S) (W t ω)) ∧
-      Measurable (fun z : ℝ × Ω => X z.2 (z.1.toNNReal : ℝ)) ∧
-      (∀ t : ℝ≥0, Integrable (fun ω => ‖X ω (t : ℝ)‖^2) P) ∧
-      ∀ f : (Fin d → ℝ) → ℝ, ContDiff ℝ 2 f → HasCompactSupport f → ∀ s t : ℝ≥0, s ≤ t →
-        Integrable (coordinateResidual b S X ξ f t) P ∧
-        P[coordinateResidual b S X ξ f t | fil s] =ᵐ[P] coordinateResidual b S X ξ f s := by
-  intro b
-  obtain ⟨X, ax, atZero, eq, joint, moments⟩ := exists_gibbs_started_langevin fil J R
-    (Matrix.toEuclideanCLM (𝕜 := ℝ) S) reg lip hz moment ξ init law W ad cw w₀ (fun i => (bm i).toIsPreBrownianReal)
-  refine ⟨X, ax, atZero, eq, joint, moments, ?_⟩
+      IndependentPair fil (fun t ω => W t ω i) (fun t ω => W t ω j) P)
+    (X : Ω → C(ℝ, Space d)) (ax : Adapted fil (fun t ω => X ω (t : ℝ)))
+    (eq : ∀ ω (t : ℝ≥0), X ω t =
+      (ξ ω + ∫ s in 0..(t : ℝ), b (X ω s)) + Matrix.toEuclideanCLM (𝕜 := ℝ) S (W t ω)) :
+    ∀ f : (Fin d → ℝ) → ℝ, ContDiff ℝ 2 f → HasCompactSupport f → ∀ s t : ℝ≥0, s ≤ t →
+      Integrable (coordinateResidual b S X ξ f t) P ∧
+      P[coordinateResidual b S X ξ f t | fil s] =ᵐ[P] coordinateResidual b S X ξ f s := by
   intro f hf cf s t hst
   let p (i : Fin d) : Space d →L[ℝ] ℝ := PiLp.proj _ _ i
-  have cb : Continuous b := (J-R).continuous.comp lip.continuous
   apply FiniteIto.additive_compact_compensation (T := t) (fun j u ω => W u ω j) bm
     (fun j ω => (p j).continuous.comp (cw ω)) pair
     (fun u ω i => X ω (u : ℝ) i) (fun ω i => ξ ω i) (fun i u ω => b (X ω (u : ℝ)) i) S
@@ -245,6 +235,34 @@ theorem exists_gibbs_started_compensation (fil : Filtration ℝ≥0 m)
   change WithLp.ofLp ((Matrix.toEuclideanCLM (𝕜 := ℝ) S) (W u ω)) i = _
   rw [ofLp_toEuclideanCLM, w₀]
   simp [mulVec, dotProduct]
+
+/-- The same Gibbs-started solution has finite second moments and satisfies
+the conditional Itô identity for every compact C² coordinate test. -/
+theorem exists_gibbs_started_compensation (fil : Filtration ℝ≥0 m)
+    (J R : Space d →L[ℝ] Space d) (S : Matrix (Fin d) (Fin d) ℝ)
+    {H : Space d → ℝ} {K : ℝ≥0} (reg : Continuous H) (lip : LipschitzWith K (gradient H))
+    {Z : ℝ} (hz : 0 < Z) (moment : Integrable (fun x => ‖x‖^2 * Real.exp (-H x)))
+    (ξ : Ω → Space d) (init : Measurable[fil 0] ξ) (law : P.map ξ = gibbs H Z)
+    (W : ℝ≥0 → Ω → Space d) (ad : Adapted fil W) (cw : ∀ ω, Continuous (fun t => W t ω))
+    (w₀ : ∀ ω, W 0 ω = 0)
+    (bm : ∀ i : Fin d, IsFilteredPreBrownian (fun s ω => W s ω i) fil P)
+    (pair : ∀ i j : Fin d, i ≠ j →
+      IndependentPair fil (fun t ω => W t ω i) (fun t ω => W t ω j) P) :
+    let b := fun x => (J - R) (gradient H x)
+    ∃ X : Ω → C(ℝ, Space d), Adapted fil (fun t ω => X ω (t : ℝ)) ∧
+      (∀ ω, X ω 0 = ξ ω) ∧ (∀ ω (t : ℝ≥0), X ω t =
+        (ξ ω + ∫ s in 0..(t : ℝ), b (X ω s)) + (Matrix.toEuclideanCLM (𝕜 := ℝ) S) (W t ω)) ∧
+      Measurable (fun z : ℝ × Ω => X z.2 (z.1.toNNReal : ℝ)) ∧
+      (∀ t : ℝ≥0, Integrable (fun ω => ‖X ω (t : ℝ)‖^2) P) ∧
+      ∀ f : (Fin d → ℝ) → ℝ, ContDiff ℝ 2 f → HasCompactSupport f → ∀ s t : ℝ≥0, s ≤ t →
+        Integrable (coordinateResidual b S X ξ f t) P ∧
+        P[coordinateResidual b S X ξ f t | fil s] =ᵐ[P] coordinateResidual b S X ξ f s := by
+  intro b
+  obtain ⟨X, ax, atZero, eq, joint, moments⟩ := exists_gibbs_started_langevin fil J R
+    (Matrix.toEuclideanCLM (𝕜 := ℝ) S) reg lip hz moment ξ init law W ad cw w₀ (fun i => (bm i).toIsPreBrownianReal)
+  refine ⟨X, ax, atZero, eq, joint, moments, ?_⟩
+  exact coordinate_compensation_of_dynamics fil ((J-R).continuous.comp lip.continuous) S
+    ξ init W cw w₀ bm pair X ax eq
 
 open Finset MathFin.FilteredIto.CommonIto
 
@@ -368,29 +386,19 @@ private theorem weakForward_congr {T : ℝ} {L : (Space d → ℝ) → Space d �
   exact ⟨hi.congr (rate.mono Set.uIoc_subset_uIcc), by
     rw [eq, h ⟨le_rfl, ht.1.trans ht.2⟩, intervalIntegral.integral_congr rate]⟩
 
-/-- The probability marginals of the Gibbs-started solution solve the weak forward
-equation on every finite horizon for a noise factor with covariance 2R. -/
-theorem exists_gibbs_started_weak_forward (fil : Filtration ℝ≥0 m)
+/-- The compensated identities imply the weak forward equation for the same process. -/
+theorem weak_forward_of_coordinate_compensation (fil : Filtration ℝ≥0 m)
     (J R S : Matrix (Fin d) (Fin d) ℝ) (cov : S * S.transpose = (2 : ℝ) • R)
     {H : Space d → ℝ} {K : ℝ≥0} (reg : ContDiff ℝ 1 H) (lip : LipschitzWith K (gradient H))
-    {Z : ℝ} (hz : 0 < Z) (moment : Integrable (fun x => ‖x‖^2 * Real.exp (-H x)))
-    (ξ : Ω → Space d) (init : Measurable[fil 0] ξ) (law : P.map ξ = gibbs H Z)
-    (W : ℝ≥0 → Ω → Space d) (ad : Adapted fil W) (cw : ∀ ω, Continuous (fun t => W t ω))
-    (w₀ : ∀ ω, W 0 ω = 0)
-    (bm : ∀ i : Fin d, IsFilteredPreBrownian (fun s ω => W s ω i) fil P)
-    (pair : ∀ i j : Fin d, i ≠ j →
-      IndependentPair fil (fun t ω => W t ω i) (fun t ω => W t ω j) P) :
-    ∃ X : Ω → C(ℝ, Space d), Adapted fil (fun t ω => X ω (t : ℝ)) ∧
-      (∀ ω, X ω 0 = ξ ω) ∧ (∀ ω (t : ℝ≥0), X ω t =
-        (ξ ω + ∫ s in 0..(t : ℝ), matrixDrift J R H (X ω s)) +
-          Matrix.toEuclideanCLM (𝕜 := ℝ) S (W t ω)) ∧
-      ∀ T : ℝ, WeakForward (langevinGenerator J R H) T
-        (fun t => P.map (fun ω => X ω t)) := by
-  obtain ⟨X, ax, atZero, eq, joint, moments, tests⟩ := exists_gibbs_started_compensation fil
-    (Matrix.toEuclideanCLM (𝕜 := ℝ) J) (Matrix.toEuclideanCLM (𝕜 := ℝ) R) S
-    reg.continuous lip hz moment ξ init law W ad cw w₀ bm pair
-  simp only [← map_sub] at eq tests
-  refine ⟨X, ax, atZero, eq, ?_⟩
+    (ξ : Ω → Space d) (init : Measurable[fil 0] ξ)
+    (X : Ω → C(ℝ, Space d)) (ax : Adapted fil (fun t ω => X ω (t : ℝ)))
+    (joint : Measurable (fun z : ℝ × Ω => X z.2 (z.1.toNNReal : ℝ)))
+    (moments : ∀ t : ℝ≥0, Integrable (fun ω => ‖X ω (t : ℝ)‖^2) P)
+    (tests : ∀ f : (Fin d → ℝ) → ℝ, ContDiff ℝ 2 f → HasCompactSupport f → ∀ s t : ℝ≥0, s ≤ t →
+      Integrable (coordinateResidual (matrixDrift J R H) S X ξ f t) P ∧
+      P[coordinateResidual (matrixDrift J R H) S X ξ f t | fil s] =ᵐ[P]
+        coordinateResidual (matrixDrift J R H) S X ξ f s) :
+    ∀ T : ℝ, WeakForward (langevinGenerator J R H) T (fun t => P.map (fun ω => X ω t)) := by
   let Y (s : ℝ) (ω : Ω) := X ω (s.toNNReal : ℝ)
   have ay : Adapted fil (fun t ω => Y t ω) := by simpa [Y] using ax
   have cy (ω) : Continuous (fun s => Y s ω) :=
@@ -428,4 +436,126 @@ theorem exists_gibbs_started_weak_forward (fil : Filtration ℝ≥0 m)
     ((mf.mono (fil.mono (zero_le : 0 ≤ s)) le_rfl).stronglyMeasurable) intF]
   exact condN.add (Filter.EventuallyEq.rfl : F =ᵐ[P] F)
 
+/-- The probability marginals of the Gibbs-started solution solve the weak forward
+equation on every finite horizon for a noise factor with covariance 2R. -/
+theorem exists_gibbs_started_weak_forward (fil : Filtration ℝ≥0 m)
+    (J R S : Matrix (Fin d) (Fin d) ℝ) (cov : S * S.transpose = (2 : ℝ) • R)
+    {H : Space d → ℝ} {K : ℝ≥0} (reg : ContDiff ℝ 1 H) (lip : LipschitzWith K (gradient H))
+    {Z : ℝ} (hz : 0 < Z) (moment : Integrable (fun x => ‖x‖^2 * Real.exp (-H x)))
+    (ξ : Ω → Space d) (init : Measurable[fil 0] ξ) (law : P.map ξ = gibbs H Z)
+    (W : ℝ≥0 → Ω → Space d) (ad : Adapted fil W) (cw : ∀ ω, Continuous (fun t => W t ω))
+    (w₀ : ∀ ω, W 0 ω = 0)
+    (bm : ∀ i : Fin d, IsFilteredPreBrownian (fun s ω => W s ω i) fil P)
+    (pair : ∀ i j : Fin d, i ≠ j →
+      IndependentPair fil (fun t ω => W t ω i) (fun t ω => W t ω j) P) :
+    ∃ X : Ω → C(ℝ, Space d), Adapted fil (fun t ω => X ω (t : ℝ)) ∧
+      (∀ ω, X ω 0 = ξ ω) ∧ (∀ ω (t : ℝ≥0), X ω t =
+        (ξ ω + ∫ s in 0..(t : ℝ), matrixDrift J R H (X ω s)) +
+          Matrix.toEuclideanCLM (𝕜 := ℝ) S (W t ω)) ∧
+      ∀ T : ℝ, WeakForward (langevinGenerator J R H) T
+        (fun t => P.map (fun ω => X ω t)) := by
+  obtain ⟨X, ax, atZero, eq, joint, moments, tests⟩ := exists_gibbs_started_compensation fil
+    (Matrix.toEuclideanCLM (𝕜 := ℝ) J) (Matrix.toEuclideanCLM (𝕜 := ℝ) R) S
+    reg.continuous lip hz moment ξ init law W ad cw w₀ bm pair
+  simp only [← map_sub] at eq tests
+  refine ⟨X, ax, atZero, eq, ?_⟩
+  exact weak_forward_of_coordinate_compensation fil J R S cov reg lip ξ init X ax joint moments tests
+
+/-- The factor S applied to a continuous Brownian driver, extended constantly before zero. -/
+def factoredDriver (S : Matrix (Fin d) (Fin d) ℝ) (W : ℝ≥0 → Ω → Space d)
+    (cw : ∀ ω, Continuous (fun t => W t ω)) (ω : Ω) : C(ℝ, Space d) :=
+  ⟨fun s => Matrix.toEuclideanCLM (𝕜 := ℝ) S (W s.toNNReal ω),
+    (Matrix.toEuclideanCLM (𝕜 := ℝ) S).continuous.comp ((cw ω).comp continuous_real_toNNReal)⟩
+
+theorem factoredDriver_adapted (fil : Filtration ℝ≥0 m) (S : Matrix (Fin d) (Fin d) ℝ)
+    (W : ℝ≥0 → Ω → Space d) (ad : Adapted fil W) (cw : ∀ ω, Continuous (fun t => W t ω)) :
+    Adapted fil (fun t ω => factoredDriver S W cw ω (t : ℝ)) := by
+  intro t
+  simpa [factoredDriver, Function.comp_def] using
+    (Matrix.toEuclideanCLM (𝕜 := ℝ) S).continuous.measurable.comp (ad t)
+
+/-- Weak forward equation for the actual transition path from each deterministic point. -/
+theorem drivenPath_weak_forward (fil : Filtration ℝ≥0 m)
+    (J R S : Matrix (Fin d) (Fin d) ℝ) (cov : S * S.transpose = (2 : ℝ) • R)
+    {H : Space d → ℝ} {K B : ℝ≥0} (reg : ContDiff ℝ 1 H) (lip : LipschitzWith K (gradient H))
+    (hb : LipschitzWith B (matrixDrift J R H))
+    (W : ℝ≥0 → Ω → Space d) (ad : Adapted fil W) (cw : ∀ ω, Continuous (fun t => W t ω))
+    (w₀ : ∀ ω, W 0 ω = 0)
+    (bm : ∀ i : Fin d, IsFilteredPreBrownian (fun s ω => W s ω i) fil P)
+    (pair : ∀ i j : Fin d, i ≠ j →
+      IndependentPair fil (fun t ω => W t ω i) (fun t ω => W t ω j) P)
+    (x : Space d) (T : ℝ) :
+    WeakForward (langevinGenerator J R H) T
+      (fun t => P.map (fun ω => drivenPath hb (factoredDriver S W cw ω) x t)) := by
+  let z := factoredDriver S W cw
+  let X (ω : Ω) : C(ℝ, Space d) := ⟨drivenPath hb (z ω) x, (drivenPath_spec hb (z ω) x).1⟩
+  have az := factoredDriver_adapted fil S W ad cw
+  have ax : Adapted fil (fun t ω => X ω (t : ℝ)) := driven_adapted hb z az x
+  have eq (ω : Ω) (t : ℝ≥0) : X ω t =
+      (x + ∫ s in 0..(t : ℝ), matrixDrift J R H (X ω s)) + Matrix.toEuclideanCLM (𝕜 := ℝ) S (W t ω) := by
+    have e := (drivenPath_spec hb (z ω) x).2 t t.coe_nonneg
+    simpa [X, z, factoredDriver, w₀, add_comm, add_left_comm, add_assoc] using e
+  have tests := coordinate_compensation_of_dynamics fil hb.continuous S (fun _ => x) measurable_const
+    W cw w₀ bm pair X ax eq
+  have eq' := eq
+  simp only [matrixDrift, map_sub] at eq'
+  obtain ⟨joint, moments⟩ := langevin_process_bounds fil (Matrix.toEuclideanCLM (𝕜 := ℝ) J)
+    (Matrix.toEuclideanCLM (𝕜 := ℝ) R) (Matrix.toEuclideanCLM (𝕜 := ℝ) S) lip
+    (fun _ => x) (memLp_const x) W ad cw (fun i => (bm i).toIsPreBrownianReal) X ax eq'
+  exact weak_forward_of_coordinate_compensation fil J R S cov reg lip (fun _ => x) measurable_const
+    X ax joint moments tests T
+
+section BrownianDerivative
+variable (fil : Filtration ℝ≥0 m)
+    (J R S : Matrix (Fin d) (Fin d) ℝ) (cov : S * S.transpose = (2 : ℝ) • R)
+    {H : Space d → ℝ} {K B : ℝ≥0} (reg : ContDiff ℝ 1 H) (lip : LipschitzWith K (gradient H))
+    (hb : LipschitzWith B (matrixDrift J R H))
+    (W : ℝ≥0 → Ω → Space d) (ad : Adapted fil W) (cw : ∀ ω, Continuous (fun t => W t ω))
+    (w₀ : ∀ ω, W 0 ω = 0)
+    (bm : ∀ i : Fin d, IsFilteredPreBrownian (fun s ω => W s ω i) fil P)
+    (pair : ∀ i j : Fin d, i ≠ j →
+      IndependentPair fil (fun t ω => W t ω i) (fun t ω => W t ω j) P)
+    {f : Space d → ℝ} (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f)
+    {t T : ℝ} (ht : t ∈ Set.Icc 0 T)
+
+include cov lip w₀ bm pair ht in
+/-- Dynkin's time derivative in the uniform norm on any compact family of starting points. -/
+theorem brownian_compactTransition_derivative {D : Type*} [TopologicalSpace D] [CompactSpace D]
+    (a : C(D, Space d)) :
+    let az := factoredDriver_adapted fil S W ad cw
+    let cg := generator_test J R reg hf hc
+    HasDerivWithinAt (compactTransition hb P (factoredDriver S W cw) az a hf.continuous hc)
+      (compactTransition hb P (factoredDriver S W cw) az a cg.1 cg.2 t) (Set.Icc 0 T) t := by
+  have cg := generator_test J R reg hf hc
+  exact compactTransition_derivative hb P (factoredDriver S W cw) (factoredDriver_adapted fil S W ad cw) a
+    (fun y => drivenPath_weak_forward fil J R S cov reg lip hb W ad cw w₀ bm pair (a y) T)
+    hf hc cg.1 cg.2 ht
+
+include cov reg lip ad w₀ bm pair hf hc ht in
+/-- Scalar transition derivative from a specified initial state, including the endpoints. -/
+theorem expectedTest_brownian_derivative (x : Space d) :
+    let z := factoredDriver S W cw
+    HasDerivWithinAt (fun s : ℝ => expectedTest P hb z f s.toNNReal x)
+      (expectedTest P hb z (langevinGenerator J R H f) t.toNNReal x) (Set.Icc 0 T) t := by
+  exact (ContinuousMap.evalCLM ℝ ()).hasFDerivAt.comp_hasDerivWithinAt t
+    (brownian_compactTransition_derivative fil J R S cov reg lip hb W ad cw w₀ bm pair hf hc ht
+      (ContinuousMap.const Unit x))
+
+include cov lip w₀ bm pair ht in
+/-- Derivative of the backward candidate on a compact family, in the time variable s. -/
+theorem brownian_backward_compact_derivative {D : Type*} [TopologicalSpace D] [CompactSpace D]
+    (a : C(D, Space d)) :
+    let az := factoredDriver_adapted fil S W ad cw
+    let cg := generator_test J R reg hf hc
+    let U := compactTransition hb P (factoredDriver S W cw) az a hf.continuous hc
+    let V := compactTransition hb P (factoredDriver S W cw) az a cg.1 cg.2
+    HasDerivWithinAt (fun s => U (T-s)) (-(V (T-t))) (Set.Icc 0 T) t := by
+  have maps : Set.MapsTo (T - ·) (Set.Icc 0 T) (Set.Icc 0 T) :=
+    fun s hs => ⟨sub_nonneg.mpr hs.2, sub_le_self _ hs.1⟩
+  have rev : HasDerivWithinAt (fun s : ℝ => T-s) (-1) (Set.Icc 0 T) t := by
+    simpa [Pi.sub_def, id_def] using ((hasDerivAt_const t T).sub (hasDerivAt_id t)).hasDerivWithinAt (s := Set.Icc 0 T)
+  have der := brownian_compactTransition_derivative fil J R S cov reg lip hb W ad cw w₀ bm pair hf hc (maps ht) a
+  simpa only [neg_smul, one_smul, Function.comp_def] using der.scomp t rev maps
+
+end BrownianDerivative
 end TST.Langevin
