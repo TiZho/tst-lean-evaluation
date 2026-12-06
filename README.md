@@ -323,6 +323,12 @@ $$
 
 Lean prouve que les tests $C^2$ à support compact distinguent les mesures de probabilité. Si l’on construit ces approximations avec des erreurs arbitrairement petites pour chaque test terminal, les deux lois au temps $T$ coïncident. Ce critère s’applique aux marginales du lot 24g et au flot constant de Gibbs. Pour préparer la construction, Lean établit qu’une dérive de constante de Lipschitz $K$ admet, à chaque échelle $r>0$, une approximation lisse de constante de Lipschitz au plus $K$ et d’erreur uniforme au plus $Kr$. La construction des tests rétrogrades pour la dérive générale $(J-R)\nabla H$ reste ouverte. [Comparaison, critère d’unicité et régularisation](TST/LangevinDuality.lean)
 
+## Lot 24i
+
+**Théorème 16.2, troncature spatiale des tests rétrogrades.** Pour chaque rayon $r>0$, Lean construit une fonction lisse $\chi_r$ comprise entre zéro et un, égale à un sur la boule de rayon $r$ et nulle à partir du rayon $2r$. Ses dérivées premières et secondes sont bornées respectivement par $A/r$ et $B/r^2$, avec des constantes indépendantes de $r$. Multiplier une famille bornée $u$ de classe $C^2$ en espace et dérivable en temps en norme uniforme par $\chi_r$ donne un test compact du lot 24h. Toute donnée terminale à support compact est préservée dès que son support est contenu dans la boule intérieure.
+
+Pour $L$ le générateur de Langevin, Lean calcule le résidu $(\partial_t+L)(\chi_r u)$. À l’intérieur de la boule ouverte de rayon $r$, il coïncide avec celui de $u$. Au-delà de $2r$, il est nul. Dans la couronne fermée, les termes supplémentaires sont $uL\chi_r$ et les produits de dérivées premières de $u$ et de $\chi_r$ pondérés par $R$. Une borne $\varepsilon$ sur le résidu initial jusqu’au rayon $2r$ et une borne $\delta$ sur la somme de ces termes dans la couronne donnent une borne globale $\varepsilon+\delta$. Pour conclure l’invariance, il reste à construire les familles rétrogrades associées à la dérive et à rendre ces deux erreurs arbitrairement petites. [Troncature et estimation du résidu](TST/LangevinCutoff.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
