@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 23 couvrent 116 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 24 couvrent 117 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -363,7 +363,13 @@ Pour un test $f$ de classe $C^2$ à support compact et le générateur $L$ de La
 
 Le test terminal lissé a un support compact et approche $f$ à une erreur au plus $Ar$. Un seul rayon permet de respecter les deux tolérances, puis la moyenne des troncatures préserve ce test terminal. La dérivée temporelle uniforme sur la boule qui contient le support de chaque troncature suffit à obtenir la dérivée de la fonction tronquée en norme uniforme sur tout l’espace. [Construction des tests rétrogrades](TST/LangevinBackward.lean)
 
-Pour le bruit filtré des lots précédents, avec $SS^T=2R$, la dernière déclaration suppose explicitement que la trajectoire des accroissements futurs du bruit multiplié par $S$ est indépendante de la filtration passée et a la même loi que la trajectoire initiale de ce bruit. Sous ces hypothèses, la solution adaptée issue de Gibbs conserve la loi de Gibbs à tout temps positif ou nul. Le raccord de ces deux propriétés avec une formulation standard du brownien vectoriel du manuscrit reste à formaliser. Le théorème 16.2 demeure partiel dans le décompte. [Invariance des marginales de la solution](TSTStationary.lean)
+Pour le bruit filtré des lots précédents, avec $SS^T=2R$, la dernière déclaration suppose explicitement que la trajectoire des accroissements futurs du bruit multiplié par $S$ est indépendante de la filtration passée et a la même loi que la trajectoire initiale de ce bruit. Sous ces hypothèses, la solution adaptée issue de Gibbs conserve la loi de Gibbs à tout temps positif ou nul. Le lot 24o déduit ces propriétés des coordonnées browniennes et achève la preuve. [Invariance des marginales de la solution](TSTStationary.lean)
+
+## Lot 24o
+
+**Théorème 16.2 — Existence et invariance dans une classe lipschitzienne (p. 61).** Pour $R$ symétrique définie positive et $J$ antisymétrique, Lean vérifie l’équation du manuscrit avec le facteur $S=\sqrt{2R}$. Pour tout état initial adapté de second moment fini, la solution forte existe sur tout l’axe des temps positifs ou nuls. Ses trajectoires sont continues, elle est unique pour un même état initial et un même bruit, et son second moment est fini à chaque temps. La preuve vaut dès que $H$ est de classe $C^1$, avec les hypothèses du manuscrit sur le gradient, la normalisation et le moment de Gibbs. [Énoncé et preuve](TSTVectorBrownian.lean)
+
+Le brownien est représenté par une version continue issue de zéro dont les coordonnées sont des browniens standards indépendants. Lean en déduit la loi des accroissements futurs et leur indépendance du passé. Sur le produit de la mesure de Gibbs et de l’espace du bruit, l’évolution jusqu’à tout temps $t$ redonne exactement la mesure de Gibbs. Cette construction exprime directement l’invariance de la mesure par les transitions, même si l’espace de départ ne porte aucune variable initiale de loi de Gibbs. [Preuve de l’invariance des transitions](TSTVectorBrownian.lean)
 
 ## Reproduire la vérification
 
@@ -381,7 +387,7 @@ python3 scripts/mathlib-imports.py | xargs lake exe cache get
 lake build TST --wfail
 lake build TSTFinite
 lake env lean scripts/AuditIto.lean
-lake build TSTGaussian TSTStationary
+lake build TSTGaussian TSTStationary TSTVectorBrownian
 lake env lean scripts/AuditGaussian.lean
 ```
 

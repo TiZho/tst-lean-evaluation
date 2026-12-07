@@ -11,7 +11,7 @@ import TST.Langevin
 import TST.LocationFisher
 import TST.CollectiveInteraction
 import TSTGaussian
-import TSTStationary
+import TSTVectorBrownian
 import TST.InverseObservation
 import TST.LagIdentification
 import TST.SampledRotation
@@ -103,6 +103,9 @@ run_cmd do
       ``TST.Langevin.mollifiedCompactTransition_apply, ``TST.Langevin.mollifiedCompactTransition_derivative,
       ``TST.Langevin.mollifiedTransition_derivative, ``TST.Langevin.mollifiedTransition_residual,
       ``TST.Langevin.mollifiedTransition_approximation, ``TST.Langevin.backward_approximation_of_transitions,
+      ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
+      ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
+      ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
       ``TST.Langevin.gibbs_invariant_of_joint_increments, ``TST.Langevin.exists_gibbs_invariant_langevin,
       ``TST.Langevin.coordinate_compensation_of_dynamics, ``TST.Langevin.weak_forward_of_coordinate_compensation,
       ``TST.Langevin.factoredDriver, ``TST.Langevin.factoredDriver_adapted,
