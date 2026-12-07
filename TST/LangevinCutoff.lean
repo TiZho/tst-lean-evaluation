@@ -105,25 +105,32 @@ theorem langevinGenerator_mul (J R : Matrix (Fin d) (Fin d) ℝ) (H : Space d �
   simp_rw [mixed, partial_mul df dg, mul_sum, ← sum_add_distrib]
   exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
 
-/-- Turn a uniformly time-differentiable bounded family into a compact backward test. -/
-def cutoffBackwardTest {T : ℝ} (r : ℝ) (hr : 0 < r)
+/-- Construct a backward test when the truncated family has a uniform time derivative. -/
+def localizedBackwardTest {T : ℝ} (r : ℝ) (hr : 0 < r)
     (u v : ℝ → Space d →ᵇ ℝ)
     (space : ∀ t ∈ Set.Icc 0 T, ContDiff ℝ 2 (u t : Space d → ℝ))
-    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt u (v t) (Set.Icc 0 T) t) : BackwardTest d T where
+    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt (fun s => spatialCutoff r hr * u s) (spatialCutoff r hr * v t) (Set.Icc 0 T) t) : BackwardTest d T where
   value t := spatialCutoff r hr * u t
   velocity t := spatialCutoff r hr * v t
   smooth t ht := (spatialCutoff_properties hr).1.mul (space t ht)
   compact _ _ := (spatialCutoff_properties hr).2.1.mul_right
-  timeDeriv t ht := (time t ht).const_mul _
+  timeDeriv := time
   velocity_compact _ _ := (spatialCutoff_properties hr).2.1.mul_right
 
-/-- Exact error introduced in the backward equation by spatial truncation. -/
-theorem cutoffBackwardTest_residual {T r : ℝ} (hr : 0 < r) (u v : ℝ → Space d →ᵇ ℝ)
+/-- Turn a uniformly time-differentiable bounded family into a compact backward test. -/
+def cutoffBackwardTest {T : ℝ} (r : ℝ) (hr : 0 < r)
+    (u v : ℝ → Space d →ᵇ ℝ)
     (space : ∀ t ∈ Set.Icc 0 T, ContDiff ℝ 2 (u t : Space d → ℝ))
-    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt u (v t) (Set.Icc 0 T) t)
+    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt u (v t) (Set.Icc 0 T) t) : BackwardTest d T :=
+  localizedBackwardTest r hr u v space (fun t ht => (time t ht).const_mul _)
+
+/-- Exact error introduced in the backward equation by spatial truncation. -/
+theorem localizedBackwardTest_residual {T r : ℝ} (hr : 0 < r) (u v : ℝ → Space d →ᵇ ℝ)
+    (space : ∀ t ∈ Set.Icc 0 T, ContDiff ℝ 2 (u t : Space d → ℝ))
+    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt (fun s => spatialCutoff r hr * u s) (spatialCutoff r hr * v t) (Set.Icc 0 T) t)
     (J R : Matrix (Fin d) (Fin d) ℝ) (H : Space d → ℝ) {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : Space d) :
     let χ := spatialCutoff (d := d) r hr
-    (cutoffBackwardTest r hr u v space time).residual (langevinGenerator J R H) t x =
+    (localizedBackwardTest r hr u v space time).residual (langevinGenerator J R H) t x =
       χ x * (v t x + langevinGenerator J R H (u t) x) + u t x * langevinGenerator J R H χ x +
       ∑ i, ∑ j, R i j * (partialD j χ x * partialD i (u t) x + partialD j (u t) x * partialD i χ x) := by
   intro χ
@@ -131,13 +138,23 @@ theorem cutoffBackwardTest_residual {T r : ℝ} (hr : 0 < r) (u v : ℝ → Spac
   rw [langevinGenerator_mul J R H (f := (χ : Space d → ℝ)) (spatialCutoff_properties hr).1 (space t ht) x]
   ring
 
+theorem cutoffBackwardTest_residual {T r : ℝ} (hr : 0 < r) (u v : ℝ → Space d →ᵇ ℝ)
+    (space : ∀ t ∈ Set.Icc 0 T, ContDiff ℝ 2 (u t : Space d → ℝ))
+    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt u (v t) (Set.Icc 0 T) t)
+    (J R : Matrix (Fin d) (Fin d) ℝ) (H : Space d → ℝ) {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : Space d) :
+    let χ := spatialCutoff (d := d) r hr
+    (cutoffBackwardTest r hr u v space time).residual (langevinGenerator J R H) t x =
+      χ x * (v t x + langevinGenerator J R H (u t) x) + u t x * langevinGenerator J R H χ x +
+      ∑ i, ∑ j, R i j * (partialD j χ x * partialD i (u t) x + partialD j (u t) x * partialD i χ x) :=
+  localizedBackwardTest_residual hr u v space (fun t ht => (time t ht).const_mul _) J R H ht x
+
 open Filter Topology
 
 private theorem partial_germ {f g : Space d → ℝ} {x : Space d}
     (h : f =ᶠ[𝓝 x] g) (i : Fin d) : partialD i f =ᶠ[𝓝 x] partialD i g :=
   (h.fderiv (𝕜 := ℝ)).mono fun _ e => congrArg (fun F : Space d →L[ℝ] ℝ => F (coord i)) e
 
-private theorem generator_germ (J R : Matrix (Fin d) (Fin d) ℝ) (H : Space d → ℝ)
+theorem generator_germ (J R : Matrix (Fin d) (Fin d) ℝ) (H : Space d → ℝ)
     {f g : Space d → ℝ} {x : Space d} (h : f =ᶠ[𝓝 x] g) :
     langevinGenerator J R H f x = langevinGenerator J R H g x := by
   unfold langevinGenerator
@@ -146,11 +163,11 @@ private theorem generator_germ (J R : Matrix (Fin d) (Fin d) ℝ) (H : Space d �
 
 /-- Inside the inner ball the entire residual is preserved. Beyond the outer
 ball it is zero, so new residual terms only need estimates in the annulus. -/
-theorem cutoffBackwardTest_regions {T r : ℝ} (hr : 0 < r) (u v : ℝ → Space d →ᵇ ℝ)
+theorem localizedBackwardTest_regions {T r : ℝ} (hr : 0 < r) (u v : ℝ → Space d →ᵇ ℝ)
     (space : ∀ t ∈ Set.Icc 0 T, ContDiff ℝ 2 (u t : Space d → ℝ))
-    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt u (v t) (Set.Icc 0 T) t)
+    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt (fun s => spatialCutoff r hr * u s) (spatialCutoff r hr * v t) (Set.Icc 0 T) t)
     (J R : Matrix (Fin d) (Fin d) ℝ) (H : Space d → ℝ) (t : ℝ) (x : Space d) :
-    let M := (cutoffBackwardTest r hr u v space time).residual (langevinGenerator J R H) t x
+    let M := (localizedBackwardTest r hr u v space time).residual (langevinGenerator J R H) t x
     (‖x‖ < r → M = v t x + langevinGenerator J R H (u t) x) ∧ (2*r < ‖x‖ → M = 0) := by
   let χ := spatialCutoff (d := d) r hr
   change (‖x‖ < r → χ x * v t x + langevinGenerator J R H (fun y => χ y * u t y) x = _) ∧
@@ -171,6 +188,14 @@ theorem cutoffBackwardTest_regions {T r : ℝ} (hr : 0 < r) (u v : ℝ → Space
       simp [partialD]
     simp [langevinGenerator, zeroPD]
 
+theorem cutoffBackwardTest_regions {T r : ℝ} (hr : 0 < r) (u v : ℝ → Space d →ᵇ ℝ)
+    (space : ∀ t ∈ Set.Icc 0 T, ContDiff ℝ 2 (u t : Space d → ℝ))
+    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt u (v t) (Set.Icc 0 T) t)
+    (J R : Matrix (Fin d) (Fin d) ℝ) (H : Space d → ℝ) (t : ℝ) (x : Space d) :
+    let M := (cutoffBackwardTest r hr u v space time).residual (langevinGenerator J R H) t x
+    (‖x‖ < r → M = v t x + langevinGenerator J R H (u t) x) ∧ (2*r < ‖x‖ → M = 0) :=
+  localizedBackwardTest_regions hr u v space (fun t ht => (time t ht).const_mul _) J R H t x
+
 /-- Every compact terminal observable is preserved by all sufficiently large cutoffs. -/
 theorem spatialCutoff_preserves_terminal {f : Space d → ℝ} (hc : HasCompactSupport f) :
     ∃ r₀ > (0 : ℝ), ∀ r (hr : 0 < r), r₀ ≤ r → ∀ x, spatialCutoff r hr x * f x = f x := by
@@ -182,6 +207,32 @@ theorem spatialCutoff_preserves_terminal {f : Space d → ℝ} (hc : HasCompactS
 
 /-- Uniform error after truncation. Only the closed annulus needs bounds on the
 two terms generated by derivatives of the cutoff. -/
+theorem localizedBackwardTest_bound {T r : ℝ} (hr : 0 < r) (u v : ℝ → Space d →ᵇ ℝ)
+    (space : ∀ t ∈ Set.Icc 0 T, ContDiff ℝ 2 (u t : Space d → ℝ))
+    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt (fun s => spatialCutoff r hr * u s) (spatialCutoff r hr * v t) (Set.Icc 0 T) t)
+    (J R : Matrix (Fin d) (Fin d) ℝ) (H : Space d → ℝ) {t : ℝ} (ht : t ∈ Set.Icc 0 T)
+    {ε δ : ℝ} (hε : 0 ≤ ε) (hδ : 0 ≤ δ)
+    (base : ∀ x, ‖x‖ ≤ 2*r → |v t x + langevinGenerator J R H (u t) x| ≤ ε)
+    (annulus : ∀ x : Space d, r ≤ ‖x‖ → ‖x‖ ≤ 2*r →
+      let χ := spatialCutoff (d := d) r hr
+      |u t x * langevinGenerator J R H χ x +
+        ∑ i, ∑ j, R i j * (partialD j χ x * partialD i (u t) x + partialD j (u t) x * partialD i χ x)| ≤ δ)
+    (x : Space d) :
+    |(localizedBackwardTest r hr u v space time).residual (langevinGenerator J R H) t x| ≤ ε + δ := by
+  have reg := localizedBackwardTest_regions hr u v space time J R H t x
+  by_cases outside : 2*r < ‖x‖
+  · rw [reg.2 outside, abs_zero]
+    positivity
+  have hx := le_of_not_gt outside
+  by_cases inside : ‖x‖ < r
+  · rw [reg.1 inside]
+    linarith [base x hx]
+  rw [localizedBackwardTest_residual hr u v space time J R H ht x, add_assoc]
+  apply (abs_add_le _ _).trans
+  apply add_le_add _ (annulus x (le_of_not_gt inside) hx)
+  rw [abs_mul, abs_of_nonneg ((spatialCutoff_properties hr).2.2 x).1.1]
+  exact (mul_le_of_le_one_left (abs_nonneg _) ((spatialCutoff_properties hr).2.2 x).1.2).trans (base x hx)
+
 theorem cutoffBackwardTest_bound {T r : ℝ} (hr : 0 < r) (u v : ℝ → Space d →ᵇ ℝ)
     (space : ∀ t ∈ Set.Icc 0 T, ContDiff ℝ 2 (u t : Space d → ℝ))
     (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt u (v t) (Set.Icc 0 T) t)
@@ -193,19 +244,7 @@ theorem cutoffBackwardTest_bound {T r : ℝ} (hr : 0 < r) (u v : ℝ → Space d
       |u t x * langevinGenerator J R H χ x +
         ∑ i, ∑ j, R i j * (partialD j χ x * partialD i (u t) x + partialD j (u t) x * partialD i χ x)| ≤ δ)
     (x : Space d) :
-    |(cutoffBackwardTest r hr u v space time).residual (langevinGenerator J R H) t x| ≤ ε + δ := by
-  have reg := cutoffBackwardTest_regions hr u v space time J R H t x
-  by_cases outside : 2*r < ‖x‖
-  · rw [reg.2 outside, abs_zero]
-    positivity
-  have hx := le_of_not_gt outside
-  by_cases inside : ‖x‖ < r
-  · rw [reg.1 inside]
-    linarith [base x hx]
-  rw [cutoffBackwardTest_residual hr u v space time J R H ht x, add_assoc]
-  apply (abs_add_le _ _).trans
-  apply add_le_add _ (annulus x (le_of_not_gt inside) hx)
-  rw [abs_mul, abs_of_nonneg ((spatialCutoff_properties hr).2.2 x).1.1]
-  exact (mul_le_of_le_one_left (abs_nonneg _) ((spatialCutoff_properties hr).2.2 x).1.2).trans (base x hx)
+    |(cutoffBackwardTest r hr u v space time).residual (langevinGenerator J R H) t x| ≤ ε + δ :=
+  localizedBackwardTest_bound hr u v space (fun t ht => (time t ht).const_mul _) J R H ht hε hδ base annulus x
 
 end TST.Langevin

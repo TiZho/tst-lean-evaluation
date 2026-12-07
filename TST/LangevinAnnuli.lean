@@ -147,11 +147,12 @@ private theorem separated_radii {a : ℝ} (ha : 0 < a) {k l : ℕ} (h : k < l) :
 
 /-- A bounded global backward family with bounded first derivatives can be made
 compact at arbitrarily small extra cost, without decay of the family at infinity. -/
-theorem compact_backward_of_bounded_family {T : ℝ}
+theorem compact_backward_of_locally_differentiable_family {T : ℝ}
     (J R : Matrix (Fin d) (Fin d) ℝ) {H : Space d → ℝ} {K : ℝ≥0}
     (lip : LipschitzWith K (gradient H)) (u v : ℝ → Space d →ᵇ ℝ)
     (space : ∀ t ∈ Set.Icc 0 T, ContDiff ℝ 2 (u t : Space d → ℝ))
-    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt u (v t) (Set.Icc 0 T) t)
+    (time : ∀ r (hr : 0 < r), ∀ t ∈ Set.Icc 0 T,
+      HasDerivWithinAt (fun s => spatialCutoff r hr * u s) (spatialCutoff r hr * v t) (Set.Icc 0 T) t)
     {M G ε : ℝ} (hε : 0 ≤ ε)
     (bounded : ∀ t ∈ Set.Icc 0 T, ∀ x, |u t x| ≤ M)
     (grad : ∀ t ∈ Set.Icc 0 T, ∀ x i, |partialD i (u t) x| ≤ G)
@@ -167,7 +168,7 @@ theorem compact_backward_of_bounded_family {T : ℝ}
   have r₁ (k : Fin n) : max a 1 ≤ r k := le_mul_of_one_le_right
     (le_max_of_le_right zero_le_one) (one_le_pow₀ (by norm_num))
   have pos (k : Fin n) : 0 < r k := ha.trans_le ((le_max_left ..).trans (r₁ k))
-  let w (k : Fin n) := cutoffBackwardTest (r k) (pos k) u v space time
+  let w (k : Fin n) := localizedBackwardTest (r k) (pos k) u v space (time _ (pos k))
   refine ⟨meanBackwardTest w, ?_, ?_⟩
   · intro x
     have e (k : Fin n) : (w k).value T x = u T x :=
@@ -198,17 +199,17 @@ theorem compact_backward_of_bounded_family {T : ℝ}
   have bound (k : Fin n) : |(w k).residual L t x| ≤ ε + (if active k then C else 0) := by
     by_cases h : active k
     · rw [ite_eq_left h]
-      apply cutoffBackwardTest_bound (pos k) u v space time J R H ht hε hC (fun y _ => base t ht y)
+      apply localizedBackwardTest_bound (pos k) u v space (time _ (pos k)) J R H ht hε hC (fun y _ => base t ht y)
       exact fun y _ hy => err _ (pos k) ((le_max_right ..).trans (r₁ k)) _ y hy
         (bounded t ht y) (grad t ht y)
     · rw [ite_eq_right h, add_zero]
-      have reg := cutoffBackwardTest_regions (pos k) u v space time J R H t x
+      have reg := localizedBackwardTest_regions (pos k) u v space (time _ (pos k)) J R H t x
       by_cases inside : ‖x‖ < r k
-      · change |(cutoffBackwardTest (r k) (pos k) u v space time).residual _ t x| ≤ ε
+      · change |(localizedBackwardTest (r k) (pos k) u v space (time _ (pos k))).residual _ t x| ≤ ε
         rw [reg.1 inside]
         exact base t ht x
       · have out : 2*r k < ‖x‖ := lt_of_not_ge (fun hh => h ⟨le_of_not_gt inside, hh⟩)
-        change |(cutoffBackwardTest (r k) (pos k) u v space time).residual _ t x| ≤ ε
+        change |(localizedBackwardTest (r k) (pos k) u v space (time _ (pos k))).residual _ t x| ≤ ε
         rw [reg.2 out, abs_zero]
         exact hε
   rw [meanBackwardTest_residual _ J R H ht, abs_mul, abs_of_nonneg (inv_nonneg.mpr hn'.le)]
@@ -219,6 +220,23 @@ theorem compact_backward_of_bounded_family {T : ℝ}
   change (n : ℝ)⁻¹ * |∑ k, (w k).residual L t x| ≤ _
   rw [inv_mul_eq_div, div_le_iff₀ hn']
   nlinarith [(div_lt_iff₀ hη).mp hn]
+
+/-- A bounded global backward family with bounded first derivatives can be made
+compact at arbitrarily small extra cost, without decay of the family at infinity. -/
+theorem compact_backward_of_bounded_family {T : ℝ}
+    (J R : Matrix (Fin d) (Fin d) ℝ) {H : Space d → ℝ} {K : ℝ≥0}
+    (lip : LipschitzWith K (gradient H)) (u v : ℝ → Space d →ᵇ ℝ)
+    (space : ∀ t ∈ Set.Icc 0 T, ContDiff ℝ 2 (u t : Space d → ℝ))
+    (time : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt u (v t) (Set.Icc 0 T) t)
+    {M G ε : ℝ} (hε : 0 ≤ ε)
+    (bounded : ∀ t ∈ Set.Icc 0 T, ∀ x, |u t x| ≤ M)
+    (grad : ∀ t ∈ Set.Icc 0 T, ∀ x i, |partialD i (u t) x| ≤ G)
+    (base : ∀ t ∈ Set.Icc 0 T, ∀ x, |v t x + langevinGenerator J R H (u t) x| ≤ ε)
+    (terminal : HasCompactSupport (u T : Space d → ℝ)) {η : ℝ} (hη : 0 < η) :
+    ∃ w : BackwardTest d T, (∀ x, w.value T x = u T x) ∧
+      ∀ t ∈ Set.Icc 0 T, ∀ x, |w.residual (langevinGenerator J R H) t x| ≤ ε + η :=
+  compact_backward_of_locally_differentiable_family J R lip u v space
+    (fun _ _ t ht => (time t ht).const_mul _) hε bounded grad base terminal hη
 
 /-- For Lipschitz gradients it suffices to construct backward families on the
 whole space with bounded values and first derivatives and the given terminal test. -/

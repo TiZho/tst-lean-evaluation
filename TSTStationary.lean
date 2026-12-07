@@ -1,7 +1,7 @@
 module
 
 public import TSTFinite
-public import TST.LangevinTransition
+public import TST.LangevinBackward
 public import TST.LangevinCompensation
 public import TST.GaussianFlow
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
@@ -556,6 +556,62 @@ theorem brownian_backward_compact_derivative {D : Type*} [TopologicalSpace D] [C
     simpa [Pi.sub_def, id_def] using ((hasDerivAt_const t T).sub (hasDerivAt_id t)).hasDerivWithinAt (s := Set.Icc 0 T)
   have der := brownian_compactTransition_derivative fil J R S cov reg lip hb W ad cw w₀ bm pair hf hc (maps ht) a
   simpa only [neg_smul, one_smul, Function.comp_def] using der.scomp t rev maps
+
+include cov reg lip ad w₀ bm pair in
+/-- Gibbs invariance at every fixed horizon under the joint future-increment
+independence and stationarity assumptions on the factored driver. -/
+theorem gibbs_invariant_of_joint_increments (skew : J.transpose = -J)
+    {Z : ℝ} (hz : 0 < Z) (mass : ∫ x, Real.exp (-H x) = Z)
+    (moment : Integrable (fun x => ‖x‖^2 * Real.exp (-H x))) (τ : ℝ≥0)
+    (indep : ∀ (h : ℝ≥0) (x : Space d), IndepFun
+      (fun ω => drivenPath hb (factoredDriver S W cw ω) x h)
+      (fun ω => incrementPath h (factoredDriver S W cw ω)) P)
+    (stationary : ∀ h : ℝ≥0, P.map (fun ω => incrementPath h (factoredDriver S W cw ω)) =
+      P.map (factoredDriver S W cw))
+    {ρ : ℝ → Measure (Space d)} (forward : WeakForward (langevinGenerator J R H) τ ρ)
+    (initial : ρ 0 = gibbs H Z) : ρ τ = gibbs H Z := by
+  let z := factoredDriver S W cw
+  have az := factoredDriver_adapted fil S W ad cw
+  have mz : Measurable z := by
+    apply ContinuousMap.measurable_iff_eval.mpr
+    intro s
+    exact (Matrix.toEuclideanCLM (𝕜 := ℝ) S).continuous.measurable.comp (ad.measurable (i := s.toNNReal))
+  apply gibbs_invariant_of_backward_approximation J R skew reg hz mass moment τ.coe_nonneg forward initial
+  apply backward_approximation_of_transitions P hb z az J R reg lip
+    (fun T x => drivenPath_weak_forward fil J R S cov reg lip hb W ad cw w₀ bm pair x T)
+  intro f hf hc q _ h
+  obtain ⟨M, bound⟩ := hc.exists_bound_of_continuous hf.continuous
+  funext x
+  rw [add_comm q h]
+  exact expectedTest_compose P hb z mz h q x (indep h x) (stationary h) hf.continuous bound
+
+include cov reg lip ad w₀ bm pair in
+/-- The adapted Gibbs-started solution has the Gibbs law at every nonnegative time
+when the driver's future increments are stationary and independent of the past filtration. -/
+theorem exists_gibbs_invariant_langevin (skew : J.transpose = -J)
+    {Z : ℝ} (hz : 0 < Z) (mass : ∫ x, Real.exp (-H x) = Z)
+    (moment : Integrable (fun x => ‖x‖^2 * Real.exp (-H x)))
+    (ξ : Ω → Space d) (init : Measurable[fil 0] ξ) (law : P.map ξ = gibbs H Z)
+    (future : ∀ h : ℝ≥0, Indep (fil h)
+      (MeasurableSpace.comap (fun ω => incrementPath h (factoredDriver S W cw ω)) inferInstance) P)
+    (stationary : ∀ h : ℝ≥0, P.map (fun ω => incrementPath h (factoredDriver S W cw ω)) =
+      P.map (factoredDriver S W cw)) :
+    ∃ X : Ω → C(ℝ, Space d), Adapted fil (fun t ω => X ω (t : ℝ)) ∧
+      (∀ ω, X ω 0 = ξ ω) ∧ (∀ ω (t : ℝ≥0), X ω t =
+        (ξ ω + ∫ s in 0..(t : ℝ), matrixDrift J R H (X ω s)) +
+          Matrix.toEuclideanCLM (𝕜 := ℝ) S (W t ω)) ∧
+      ∀ t : ℝ≥0, P.map (fun ω => X ω (t : ℝ)) = gibbs H Z := by
+  obtain ⟨X, ax, start, dynamics, forward⟩ := exists_gibbs_started_weak_forward fil J R S cov
+    reg lip hz moment ξ init law W ad cw w₀ bm pair
+  refine ⟨X, ax, start, dynamics, fun t => ?_⟩
+  let hb := (Matrix.toEuclideanCLM (𝕜 := ℝ) (J-R)).lipschitzWith.comp lip
+  have az := factoredDriver_adapted fil S W ad cw
+  apply gibbs_invariant_of_joint_increments fil J R S cov reg lip hb W ad cw w₀ bm pair skew hz mass moment t
+    _ stationary (forward _) (by simpa only [start] using law)
+  intro h x
+  apply (IndepFun_iff _ _ _).mpr
+  intro u v hu hv
+  exact (Indep_iff _ _ _).mp (future h) u v ((driven_adapted hb _ az x h).comap_le u hu) hv
 
 end BrownianDerivative
 end TST.Langevin
