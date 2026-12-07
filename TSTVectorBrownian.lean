@@ -288,6 +288,17 @@ private theorem solution_gibbs {J R S : Matrix (Fin d) (Fin d) ℝ} (cov : S * S
   exact gibbs_invariant_of_joint_increments fil J R S cov reg lip hb W ad cw w₀ fb pairs skew hz mass moment t
     (fun h => (restart h).1) (fun h => (restart h).2) (forward _) (by simpa only [start] using law)
 
+/-- The canonical positive square root used by the Langevin equation factors 2R. -/
+theorem sqrt_noise_covariance {R : Matrix (Fin d) (Fin d) ℝ} (pos : R.PosSemidef) :
+    let S := CFC.sqrt ((2 : ℝ) • R)
+    S * S.transpose = (2 : ℝ) • R := by
+  intro S
+  have sym : S.transpose = S := by
+    simpa only [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] using
+      (CFC.sqrt_nonneg ((2 : ℝ) • R)).isSelfAdjoint.star_eq
+  rw [sym]
+  exact CFC.sqrt_mul_sqrt_self _ (smul_nonneg (by norm_num) pos.nonneg)
+
 /-- Theorem 16.2. The strong solution with diffusion √(2R) exists globally,
 is pathwise unique and has finite second moments. With an independent Gibbs
 initial state its law is Gibbs at every nonnegative time. -/
@@ -307,12 +318,7 @@ theorem langevin_existence_and_invariance (fil : Filtration ℝ≥0 m)
       (P.map ξ = gibbs H Z → IndepFun ξ (fun ω (i : Fin d) (s : ℝ≥0) => W s ω i) P →
         ∀ t : ℝ≥0, P.map (fun ω => X ω (t : ℝ)) = gibbs H Z) := by
   intro S
-  have sym : S.transpose = S := by
-    simpa only [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial] using
-      (CFC.sqrt_nonneg ((2 : ℝ) • R)).isSelfAdjoint.star_eq
-  have cov : S * S.transpose = (2 : ℝ) • R := by
-    rw [sym]
-    exact CFC.sqrt_mul_sqrt_self _ (smul_nonneg (by norm_num) pos.posSemidef.nonneg)
+  have cov : S * S.transpose = (2 : ℝ) • R := sqrt_noise_covariance pos.posSemidef
   obtain ⟨X, ax, start, dynamics⟩ := exists_adapted_langevin fil (toEuclideanCLM (𝕜 := ℝ) J)
     (toEuclideanCLM (𝕜 := ℝ) R) (toEuclideanCLM (𝕜 := ℝ) S) lip ξ init W ad cw w₀
   have moments := (langevin_process_bounds fil _ _ _ lip ξ l2 W ad cw bm X ax dynamics).2

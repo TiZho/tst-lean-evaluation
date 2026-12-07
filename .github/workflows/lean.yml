@@ -29,5 +29,5 @@ jobs:
           lake env lean scripts/AuditIto.lean
       - name: Vérifier la géométrie, les transitions et les bilans gaussiens
         run: |
-          lake build TSTGaussian TSTStationary TSTVectorBrownian TSTConvergence
+          lake build TSTGaussian TSTStationary TSTVectorBrownian TSTConvergence TSTPotentialBalance
           lake env lean scripts/AuditGaussian.lean

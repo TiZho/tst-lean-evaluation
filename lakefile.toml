@@ -1,6 +1,6 @@
 name = "tst-lean-evaluation"
 version = "0.1.0"
-defaultTargets = ["TST", "TSTIto", "TSTFinite", "TSTGaussian", "TSTStationary", "TSTVectorBrownian", "TSTConvergence"]
+defaultTargets = ["TST", "TSTIto", "TSTFinite", "TSTGaussian", "TSTStationary", "TSTVectorBrownian", "TSTConvergence", "TSTPotentialBalance"]
 
 [[lean_lib]]
 name = "TST"
@@ -27,6 +27,10 @@ leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "TSTConvergence"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "TSTPotentialBalance"
 leanOptions = { warningAsError = true }
 
 [[require]]

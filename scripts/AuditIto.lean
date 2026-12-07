@@ -11,6 +11,7 @@ run_cmd do
       ``TST.FiniteIto.random_residual_representation,
       ``TST.FiniteIto.compact_residual_integrable,
       ``TST.FiniteIto.compact_residual_condExp,
+      ``TST.FiniteIto.RepresentsIto, ``TST.FiniteIto.additive_compact_ito,
       ``TST.FiniteIto.additive_compact_compensation,
       ``TST.FiniteIto.real_time,
       ``TST.FiniteIto.finite_bounded,

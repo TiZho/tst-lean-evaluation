@@ -364,9 +364,18 @@ def additiveResidual (Y : ℝ≥0 → Ω → I → ℝ) (y : Ω → I → ℝ)
   H (Y t ω) - H (y ω) - ((∑ i, ∫ s in Set.Ioc 0 t, pd H i (Y s ω) * a i s ω ∂leb) +
     (1/2) * ∑ i, ∑ k, ∑ j, ∫ s in Set.Ioc 0 t, pd2 H i k (Y s ω) * σ i j * σ k j ∂leb)
 
+/-- A sum of Brownian Itô integrals with predictable L² kernels equal to the
+coordinate derivatives of the test times the entries of the diffusion matrix. -/
+def RepresentsIto (fil : Filtration ℝ≥0 mΩ) (P : Measure Ω) [IsProbabilityMeasure P] (T : ℝ≥0)
+    (W : J → ℝ≥0 → Ω → ℝ) (law : ∀ j, IsFilteredPreBrownian (W j) fil P)
+    (σ : I → J → ℝ) (Y : ℝ≥0 → Ω → I → ℝ) (H : (I → ℝ) → ℝ) (t : ℝ≥0) (res : Ω → ℝ) : Prop :=
+  ∃ k : I → J → Lp ℝ 2 (trimMeasureT (μ := P) T fil),
+    (∀ i j, ⇑(k i j) =ᵐ[trimMeasureT (μ := P) T fil] fun p => pd H i (Y p.1 p.2) * σ i j) ∧
+    res =ᵐ[P] fun ω => ∑ i, ∑ j, itoProcessCLM (law j) T t (law j).measurable_eval (k i j) ω
+
 /-- The compensated test has integrable values and zero conditional increments.
 The hypotheses are on the additive equation and its filtered Brownian drivers. -/
-theorem additive_compact_compensation
+theorem additive_compact_ito
     (W : J → ℝ≥0 → Ω → ℝ) (law : ∀ j, IsFilteredPreBrownian (W j) ℱ μ)
     (cw : ∀ j ω, Continuous (fun t => W j t ω))
     (pair : ∀ j l, j ≠ l → IndependentPair ℱ (W j) (W l) μ)
@@ -377,8 +386,9 @@ theorem additive_compact_compensation
     (eq : ∀ᵐ ω ∂μ, ∀ i, ∀ t ≤ T, Y t ω i = y ω i + ∫ s in Set.Ioc 0 t, a i s ω ∂leb +
       ∑ j, σ i j * (W j t ω - W j 0 ω))
     (h : ContDiff ℝ 2 H) (hc : HasCompactSupport H) {s t : ℝ≥0} (hst : s ≤ t) (ht : t ≤ T) :
-    Integrable (additiveResidual Y y a σ H t) μ ∧
-      μ[additiveResidual Y y a σ H t | ℱ s] =ᵐ[μ] additiveResidual Y y a σ H s := by
+    (Integrable (additiveResidual Y y a σ H t) μ ∧
+      μ[additiveResidual Y y a σ H t | ℱ s] =ᵐ[μ] additiveResidual Y y a σ H s) ∧
+      RepresentsIto ℱ μ T W law σ Y H t (additiveResidual Y y a σ H t) := by
   have ker (i j) : ⇑(σ i j • oneKernel (μ := μ) (ℱ := ℱ) T) =ᵐ[trimMeasureT (μ := μ) T ℱ]
       fun _ => σ i j := by
     filter_upwards [Lp.coeFn_smul (σ i j) (oneKernel (μ := μ) (ℱ := ℱ) T),
@@ -408,8 +418,31 @@ theorem additive_compact_compensation
       ∫ r in Set.Ioc 0 u, D.a i r ω ∂leb + total D i ω u := by
     filter_upwards [eq, noise_eq] with ω he hn i u hu
     exact (he i u hu).trans (congrArg (_ + ·) (sum_congr rfl fun j _ => (hn i j u hu).symm))
-  exact ⟨compact_residual_integrable D Y y proc decomp h hc ht,
-    compact_residual_condExp D Y y proc decomp h hc hst ht⟩
+  refine ⟨⟨compact_residual_integrable D Y y proc decomp h hc ht,
+    compact_residual_condExp D Y y proc decomp h hc hst ht⟩, ?_⟩
+  obtain ⟨A,B,hf⟩ := compact_test h hc
+  refine ⟨testKernel D Y proc hf, fun i j => ?_, random_residual_representation D Y y proc decomp hf ht⟩
+  filter_upwards [coeFn_mulKernel T (goodProcess_pd proc hf i).pred (goodProcess_pd proc hf i).bdd
+    (D.φ i j), ker i j] with p hk hσ
+  exact hk.trans (congrArg (_ * ·) hσ)
+
+/-- The compensated test has integrable values and zero conditional increments.
+The hypotheses are on the additive equation and its filtered Brownian drivers. -/
+theorem additive_compact_compensation
+    (W : J → ℝ≥0 → Ω → ℝ) (law : ∀ j, IsFilteredPreBrownian (W j) ℱ μ)
+    (cw : ∀ j ω, Continuous (fun t => W j t ω))
+    (pair : ∀ j l, j ≠ l → IndependentPair ℱ (W j) (W l) μ)
+    (Y : ℝ≥0 → Ω → I → ℝ) (y : Ω → I → ℝ) (a : I → ℝ≥0 → Ω → ℝ) (σ : I → J → ℝ)
+    (ad : ∀ i, Adapted ℱ (fun t ω => Y t ω i)) (init : ∀ i, Measurable[ℱ 0] (fun ω => y ω i))
+    (paths : ∀ i ω, Continuous (fun t => Y t ω i))
+    (drift : ∀ᵐ ω ∂μ, ∀ i, ContinuousOn (fun t => a i t ω) (Set.Icc 0 T))
+    (eq : ∀ᵐ ω ∂μ, ∀ i, ∀ t ≤ T, Y t ω i = y ω i + ∫ s in Set.Ioc 0 t, a i s ω ∂leb +
+      ∑ j, σ i j * (W j t ω - W j 0 ω))
+    (h : ContDiff ℝ 2 H) (hc : HasCompactSupport H) {s t : ℝ≥0} (hst : s ≤ t) (ht : t ≤ T) :
+    Integrable (additiveResidual Y y a σ H t) μ ∧
+      μ[additiveResidual Y y a σ H t | ℱ s] =ᵐ[μ] additiveResidual Y y a σ H s := by
+  exact (additive_compact_ito W law cw pair Y y a σ ad init paths drift eq h hc hst ht).1
+
 
 end Additive
 

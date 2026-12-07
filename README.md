@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 25 couvrent 118 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 26 couvrent 119 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -379,6 +379,12 @@ $$ W_2(q_t,p) \le e^{-rmt} W_2(q_0,p). $$
 
 La preuve fait évoluer deux états initiaux avec le même bruit. Leur distance décroît au taux $rm$ pour chaque trajectoire. En appliquant cette borne à chaque couplage initial et en prenant l’infimum de la norme quadratique de leur écart, on obtient l’inégalité entre les lois. Si $q_0$ est elle-même invariante, la borne à $t=1$ impose $W_2(q_0,p)=0$. Les deux lois ont alors les mêmes intégrales contre tous les tests lisses à support compact et sont égales. [Énoncé du corollaire](TSTConvergence.lean) · [Couplages et distance de Wasserstein](TST/Wasserstein.lean)
 
+## Lot 26
+
+**Proposition 16.4 — Bilan potentiel et convention de flux de moyenne (p. 62).** Pour la dynamique de Langevin du théorème 16.2, posons $\tau=\nabla H$, $D=\tau^\top R\tau$ et $a=\mathrm{tr}(R\,\mathrm{Hess}\,H)$. Lean démontre le bilan d’Itô du potentiel sur un horizon fini. Le terme de dérive est $a-D$ et le terme brownien a pour intégrande $\tau^\top\sqrt{2R}$. La preuve accepte un état initial aléatoire adapté. Elle utilise un potentiel $C^2$ et l’intégrabilité quadratique des produits entre les composantes du gradient et les coefficients de bruit. La dissipation $D$ est positive ou nulle. En dimension un, pour $R=1$ et $H(x)=x^2/2+2\cos x$, Lean vérifie que $a(0)=-1$. [Bilan d’Itô et exemple](TSTPotentialBalance.lean)
+
+Si le potentiel initial est intégrable et si $a$ et $D$ sont intégrables en temps et en probabilité, les débits moyens sont $P_{\rm in}^E=\mathbb E[\max(a,0)]$ et $P_{\rm res}^E=\mathbb E[D]+\mathbb E[\max(-a,0)]$. Sur toute fenêtre, la variation de $\mathbb E[H]$ égale l’apport intégré moins la résolution intégrée. La loi différentielle en découle presque partout. Lorsque la résolution intégrée est strictement positive, le quotient des deux intégrales satisfait A01. Il vaut un dès que les lois aux deux extrémités de la fenêtre coïncident, en particulier à stationnarité. [Bilan moyen et ratio de fenêtre](TSTPotentialBalance.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
@@ -395,7 +401,7 @@ python3 scripts/mathlib-imports.py | xargs lake exe cache get
 lake build TST --wfail
 lake build TSTFinite
 lake env lean scripts/AuditIto.lean
-lake build TSTGaussian TSTStationary TSTVectorBrownian TSTConvergence
+lake build TSTGaussian TSTStationary TSTVectorBrownian TSTConvergence TSTPotentialBalance
 lake env lean scripts/AuditGaussian.lean
 ```
 

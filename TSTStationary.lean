@@ -192,7 +192,7 @@ def coordinateResidual (b : Space d → Space d) (S : Matrix (Fin d) (Fin d) ℝ
     (fun i t ω => b (X ω (t : ℝ)) i) S f
 
 /-- Conditional Itô compensation for a specified additive solution. -/
-theorem coordinate_compensation_of_dynamics (fil : Filtration ℝ≥0 m)
+theorem coordinate_ito_of_dynamics (fil : Filtration ℝ≥0 m)
     {b : Space d → Space d} (cb : Continuous b) (S : Matrix (Fin d) (Fin d) ℝ)
     (ξ : Ω → Space d) (init : Measurable[fil 0] ξ)
     (W : ℝ≥0 → Ω → Space d) (cw : ∀ ω, Continuous (fun t => W t ω))
@@ -204,11 +204,13 @@ theorem coordinate_compensation_of_dynamics (fil : Filtration ℝ≥0 m)
     (eq : ∀ ω (t : ℝ≥0), X ω t =
       (ξ ω + ∫ s in 0..(t : ℝ), b (X ω s)) + Matrix.toEuclideanCLM (𝕜 := ℝ) S (W t ω)) :
     ∀ f : (Fin d → ℝ) → ℝ, ContDiff ℝ 2 f → HasCompactSupport f → ∀ s t : ℝ≥0, s ≤ t →
-      Integrable (coordinateResidual b S X ξ f t) P ∧
-      P[coordinateResidual b S X ξ f t | fil s] =ᵐ[P] coordinateResidual b S X ξ f s := by
+      (Integrable (coordinateResidual b S X ξ f t) P ∧
+      P[coordinateResidual b S X ξ f t | fil s] =ᵐ[P] coordinateResidual b S X ξ f s) ∧
+      FiniteIto.RepresentsIto fil P t (fun j u ω => W u ω j) bm S
+        (fun u ω => (X ω (u : ℝ)).ofLp) f t (coordinateResidual b S X ξ f t) := by
   intro f hf cf s t hst
   let p (i : Fin d) : Space d →L[ℝ] ℝ := PiLp.proj _ _ i
-  apply FiniteIto.additive_compact_compensation (T := t) (fun j u ω => W u ω j) bm
+  apply FiniteIto.additive_compact_ito (T := t) (fun j u ω => W u ω j) bm
     (fun j ω => (p j).continuous.comp (cw ω)) pair
     (fun u ω i => X ω (u : ℝ) i) (fun ω i => ξ ω i) (fun i u ω => b (X ω (u : ℝ)) i) S
     (fun i u => (p i).continuous.measurable.comp (ax u))
@@ -235,6 +237,24 @@ theorem coordinate_compensation_of_dynamics (fil : Filtration ℝ≥0 m)
   change WithLp.ofLp ((Matrix.toEuclideanCLM (𝕜 := ℝ) S) (W u ω)) i = _
   rw [ofLp_toEuclideanCLM, w₀]
   simp [mulVec, dotProduct]
+
+/-- Conditional Itô compensation for a specified additive solution. -/
+theorem coordinate_compensation_of_dynamics (fil : Filtration ℝ≥0 m)
+    {b : Space d → Space d} (cb : Continuous b) (S : Matrix (Fin d) (Fin d) ℝ)
+    (ξ : Ω → Space d) (init : Measurable[fil 0] ξ)
+    (W : ℝ≥0 → Ω → Space d) (cw : ∀ ω, Continuous (fun t => W t ω))
+    (w₀ : ∀ ω, W 0 ω = 0)
+    (bm : ∀ i : Fin d, IsFilteredPreBrownian (fun s ω => W s ω i) fil P)
+    (pair : ∀ i j : Fin d, i ≠ j →
+      IndependentPair fil (fun t ω => W t ω i) (fun t ω => W t ω j) P)
+    (X : Ω → C(ℝ, Space d)) (ax : Adapted fil (fun t ω => X ω (t : ℝ)))
+    (eq : ∀ ω (t : ℝ≥0), X ω t =
+      (ξ ω + ∫ s in 0..(t : ℝ), b (X ω s)) + Matrix.toEuclideanCLM (𝕜 := ℝ) S (W t ω)) :
+    ∀ f : (Fin d → ℝ) → ℝ, ContDiff ℝ 2 f → HasCompactSupport f → ∀ s t : ℝ≥0, s ≤ t →
+      Integrable (coordinateResidual b S X ξ f t) P ∧
+      P[coordinateResidual b S X ξ f t | fil s] =ᵐ[P] coordinateResidual b S X ξ f s := by
+  intro f hf hc s t hst
+  exact (coordinate_ito_of_dynamics fil cb S ξ init W cw w₀ bm pair X ax eq f hf hc s t hst).1
 
 /-- The same Gibbs-started solution has finite second moments and satisfies
 the conditional Itô identity for every compact C² coordinate test. -/
@@ -266,10 +286,10 @@ theorem exists_gibbs_started_compensation (fil : Filtration ℝ≥0 m)
 
 open Finset MathFin.FilteredIto.CommonIto
 
-private abbrev euclideanCoords (d : ℕ) : (Fin d → ℝ) ≃L[ℝ] Space d :=
+abbrev euclideanCoords (d : ℕ) : (Fin d → ℝ) ≃L[ℝ] Space d :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin d => ℝ)).symm
 
-private theorem pd_coords {f : Space d → ℝ} (hf : Differentiable ℝ f) (i : Fin d) (y : Fin d → ℝ) :
+theorem pd_coords {f : Space d → ℝ} (hf : Differentiable ℝ f) (i : Fin d) (y : Fin d → ℝ) :
     pd (f ∘ euclideanCoords d) i y = partialD i f (euclideanCoords d y) := by
   unfold pd partialD
   rw [fderiv_comp _ (hf _) (euclideanCoords d).differentiableAt, (euclideanCoords d).fderiv]

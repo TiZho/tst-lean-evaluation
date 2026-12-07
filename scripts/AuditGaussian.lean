@@ -12,6 +12,7 @@ import TST.LocationFisher
 import TST.CollectiveInteraction
 import TSTGaussian
 import TSTConvergence
+import TSTPotentialBalance
 import TST.InverseObservation
 import TST.LagIdentification
 import TST.SampledRotation
@@ -107,6 +108,13 @@ run_cmd do
       ``TST.Langevin.wasserstein₂, ``TST.Langevin.wasserstein₂_lt_top,
       ``TST.Langevin.wasserstein₂_shared_noise, ``TST.Langevin.eq_of_wasserstein₂_zero,
       ``TST.Langevin.strongly_convex_langevin,
+      ``TST.FiniteIto.representsIto_of_cuts, ``TST.FiniteIto.additiveResidual_cut_stable,
+      ``TST.FiniteIto.RepresentsIto.centered, ``TST.Langevin.pd_coords, ``TST.Langevin.coordinate_ito_of_dynamics,
+      ``TST.Langevin.sqrt_noise_covariance, ``TST.Langevin.potential_generator, ``TST.Langevin.negative_correction_example,
+      ``TST.Langevin.dissipatedPower_nonneg, ``TST.Langevin.potential_ito,
+      ``TST.Langevin.potential_sqrt_ito, ``TST.Langevin.potential_mean_balance,
+      ``TST.Langevin.MeanFluxBalance.derivative, ``TST.Langevin.MeanFluxBalance.window,
+      ``TST.Langevin.MeanFluxBalance.ratio, ``TST.Langevin.stationary_potential_ratio,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
