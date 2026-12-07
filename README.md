@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 24 couvrent 117 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 25 couvrent 118 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -371,6 +371,14 @@ Pour le bruit filtré des lots précédents, avec $SS^T=2R$, la dernière décla
 
 Le brownien est représenté par une version continue issue de zéro dont les coordonnées sont des browniens standards indépendants. Lean en déduit la loi des accroissements futurs et leur indépendance du passé. Sur le produit de la mesure de Gibbs et de l’espace du bruit, l’évolution jusqu’à tout temps $t$ redonne exactement la mesure de Gibbs. Cette construction exprime directement l’invariance de la mesure par les transitions, même si l’espace de départ ne porte aucune variable initiale de loi de Gibbs. [Preuve de l’invariance des transitions](TSTVectorBrownian.lean)
 
+## Lot 25
+
+**Corollaire 16.3 — Convergence dans le sous-cas fortement convexe (p. 61).** Soient $J=0$, $R=rI$ avec $r>0$, et un potentiel dont la hessienne est minorée par $mI$ avec $m>0$. Si $q_t$ est la loi à l’instant $t$ de la solution du théorème 16.2 issue de $q_0$, et $p$ sa loi de Gibbs, Lean démontre pour toute loi initiale de second moment fini
+
+$$ W_2(q_t,p) \le e^{-rmt} W_2(q_0,p). $$
+
+La preuve fait évoluer deux états initiaux avec le même bruit. Leur distance décroît au taux $rm$ pour chaque trajectoire. En appliquant cette borne à chaque couplage initial et en prenant l’infimum de la norme quadratique de leur écart, on obtient l’inégalité entre les lois. Si $q_0$ est elle-même invariante, la borne à $t=1$ impose $W_2(q_0,p)=0$. Les deux lois ont alors les mêmes intégrales contre tous les tests lisses à support compact et sont égales. [Énoncé du corollaire](TSTConvergence.lean) · [Couplages et distance de Wasserstein](TST/Wasserstein.lean)
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
@@ -387,7 +395,7 @@ python3 scripts/mathlib-imports.py | xargs lake exe cache get
 lake build TST --wfail
 lake build TSTFinite
 lake env lean scripts/AuditIto.lean
-lake build TSTGaussian TSTStationary TSTVectorBrownian
+lake build TSTGaussian TSTStationary TSTVectorBrownian TSTConvergence
 lake env lean scripts/AuditGaussian.lean
 ```
 

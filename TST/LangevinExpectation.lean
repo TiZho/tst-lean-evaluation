@@ -74,7 +74,7 @@ theorem driven_adapted (ad : Adapted fil (fun t ω => z ω (t : ℝ))) (x : Spac
   intro t
   exact measurable_const.add ((ad t).sub ((ad 0).mono (fil.mono (zero_le : 0 ≤ t)) le_rfl))
 
-private theorem measurable_endpoint (t : ℝ≥0) :
+theorem measurable_endpoint (t : ℝ≥0) :
     Measurable (fun p : Space d × C(ℝ, Space d) => drivenPath hb p.2 p.1 t) := by
   let m₀ : MeasurableSpace (Space d × C(ℝ, Space d)) := inferInstance
   let F := Filtration.const ℝ≥0 m₀ (le_refl m₀)
