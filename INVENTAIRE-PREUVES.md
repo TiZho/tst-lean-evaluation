@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 26 couvrent 119 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 27 couvrent 120 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -549,8 +549,8 @@ Déclarer le domaine, les conditions au bord et la régularité des densités. L
 
 **S17 · Tension distributionnelle et bilan de dissipation** (D + R + T, § 16.3, p. 62)
 
-- Définition **16.5** — Écart d’une loi à une référence (p. 62).
-- Théorème **16.6** — Dissipation relative pour une référence fixe (p. 62).
+- Définition **16.5** — Écart d’une loi à une référence (p. 62). **Formalisée.** Divergence KL, finitude, cas d’égalité, transport et asymétrie. [Définition Lean](TST/RelativeDissipation.lean).
+- Théorème **16.6** — Dissipation relative pour une référence fixe (p. 62). **Vérifié.** Pour une densité régulière du flot de Langevin, la dérivée de la divergence KL à Gibbs est l’opposé de la dissipation relative de Fisher. [Lot 27](README.md#lot-27) · [Énoncé Lean](TST/LangevinDensity.lean).
 - Proposition **16.7** — Composition et borne d’événement (p. 63).
 
 **S18 · Paysages multi-puits et premier passage** (R + T, § 16.4, p. 63)

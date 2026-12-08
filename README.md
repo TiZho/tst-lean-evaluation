@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 26 couvrent 119 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 27 couvrent 120 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -384,6 +384,20 @@ La preuve fait évoluer deux états initiaux avec le même bruit. Leur distance 
 **Proposition 16.4 — Bilan potentiel et convention de flux de moyenne (p. 62).** Pour la dynamique de Langevin du théorème 16.2, posons $\tau=\nabla H$, $D=\tau^\top R\tau$ et $a=\mathrm{tr}(R\,\mathrm{Hess}\,H)$. Lean démontre le bilan d’Itô du potentiel sur un horizon fini. Le terme de dérive est $a-D$ et le terme brownien a pour intégrande $\tau^\top\sqrt{2R}$. La preuve accepte un état initial aléatoire adapté. Elle utilise un potentiel $C^2$ et l’intégrabilité quadratique des produits entre les composantes du gradient et les coefficients de bruit. La dissipation $D$ est positive ou nulle. En dimension un, pour $R=1$ et $H(x)=x^2/2+2\cos x$, Lean vérifie que $a(0)=-1$. [Bilan d’Itô et exemple](TSTPotentialBalance.lean)
 
 Si le potentiel initial est intégrable et si $a$ et $D$ sont intégrables en temps et en probabilité, les débits moyens sont $P_{\rm in}^E=\mathbb E[\max(a,0)]$ et $P_{\rm res}^E=\mathbb E[D]+\mathbb E[\max(-a,0)]$. Sur toute fenêtre, la variation de $\mathbb E[H]$ égale l’apport intégré moins la résolution intégrée. La loi différentielle en découle presque partout. Lorsque la résolution intégrée est strictement positive, le quotient des deux intégrales satisfait A01. Il vaut un dès que les lois aux deux extrémités de la fenêtre coïncident, en particulier à stationnarité. [Bilan moyen et ratio de fenêtre](TSTPotentialBalance.lean)
+
+## Lot 27
+
+**Définition 16.5 — Écart d’une loi à une référence (p. 62).** La tension distributionnelle est la divergence de Kullback–Leibler entre deux lois de probabilité. Lean établit le critère de finitude, l’annulation exactement lorsque les lois coïncident et l’invariance par bijection bimesurable. Une masse de Dirac et une référence attribuant à son atome une probabilité strictement comprise entre zéro et un illustrent l’asymétrie. La divergence de la masse de Dirac vers la référence est finie, tandis que la divergence inverse est infinie. [Définition et propriétés](TST/RelativeDissipation.lean)
+
+**Théorème 16.6 — Dissipation relative pour une référence fixe (p. 62).** Pour la référence de Gibbs $p=Z^{-1}e^{-H}$, les densités régulières $q_t>0$ du flot de Langevin et une mobilité $R$ positive semi-définie, Lean vérifie à chaque temps intérieur où les hypothèses analytiques sont satisfaites
+
+$$
+\frac{d}{dt}D_{\mathrm{KL}}(q_t\Vert p)
+=-\int q_t\,\nabla\log(q_t/p)^\top R\,\nabla\log(q_t/p)\,dx
+=-\mathbb E_{q_t}\!\left[(\tau_{q_t}-\tau_p)^\top R(\tau_{q_t}-\tau_p)\right]\le 0.
+$$
+
+Ici $\tau_q=-\nabla\log q$ est le champ de tension de la loi de densité $q$. La preuve part de l’équation faible du théorème 16.2. Elle suppose une densité spatialement $C^2$, une dérivée temporelle continue en espace, la dérivation sous les intégrales des tests lisses à support compact et la finitude locale en temps de la divergence KL. Une majoration intégrable permet de dériver l’entropie sous l’intégrale. L’intégrabilité des produits intervenant dans les deux intégrations par parties élimine le flux de bord. Le courant stationnaire associé à la partie antisymétrique $J$ peut être non nul et sa contribution intégrée à la dérivée de l’entropie vaut zéro. [Passage de l’équation faible aux densités](TST/LangevinDensity.lean) · [Calcul de la dissipation](TST/RelativeDissipation.lean)
 
 ## Reproduire la vérification
 

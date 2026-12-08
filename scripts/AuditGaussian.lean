@@ -6,6 +6,7 @@ import TST.LangevinDuality
 import TST.LangevinCompensation
 import TST.LangevinMoments
 import TST.GibbsStationary
+import TST.LangevinDensity
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -115,6 +116,13 @@ run_cmd do
       ``TST.Langevin.potential_sqrt_ito, ``TST.Langevin.potential_mean_balance,
       ``TST.Langevin.MeanFluxBalance.derivative, ``TST.Langevin.MeanFluxBalance.window,
       ``TST.Langevin.MeanFluxBalance.ratio, ``TST.Langevin.stationary_potential_ratio,
+      ``TST.RelativeDissipation.tension_spec, ``TST.RelativeDissipation.tension_transport,
+      ``TST.RelativeDissipation.tension_asymmetry, ``TST.RelativeDissipation.integral_law,
+      ``TST.RelativeDissipation.density_tension, ``TST.RelativeDissipation.Parts.integral,
+      ``TST.RelativeDissipation.fisher_nonneg, ``TST.RelativeDissipation.fisher_tensions,
+      ``TST.RelativeDissipation.entropy_production, ``TST.RelativeDissipation.fixed_reference_dissipation,
+      ``TST.RelativeDissipation.generator_current_adjoint, ``TST.RelativeDissipation.forward_density_velocity,
+      ``TST.RelativeDissipation.weak_flow_dissipation,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
