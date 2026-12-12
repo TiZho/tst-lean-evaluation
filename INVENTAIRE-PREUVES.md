@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 34 couvrent 127 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 35 couvrent 128 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -582,7 +582,7 @@ Préciser l’information d’observation, la loi d’échantillonnage et les hy
 
 **I12 · Effets d’action, ajustement et décision** (T + C, § 17.4, p. 67)
 
-- Théorème **17.6** — Identification d’un effet sous ajustement déclaré (p. 67).
+- Théorème **17.6** — Identification d’un effet sous ajustement déclaré (p. 67). **Vérifié.** Sous consistance, échangeabilité conditionnelle et positivité, la loi observée de $(Z,A,Y)$ identifie la loi de $Y(a)$. Pour des réponses potentielles intégrables, Lean établit la formule d’ajustement et l’effet moyen entre deux actions sur la population de contexte $P_Z$. [Lot 35](README.md#lot-35) · [Énoncés Lean](TST/CausalAdjustment.lean).
 - Programme ouvert **17.7** — Utilité des relations reconstruites, prolongement de H9 (p. 68).
 
 ### 18. Exemples de relations et de régimes non gaussiens (p. 69–71)

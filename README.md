@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 34 couvrent 127 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 35 couvrent 128 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -514,6 +514,22 @@ R(B)=R(A)+\operatorname{tr}\!\left((B-A)\Sigma(B-A)^\top\right).
 $$
 
 Le terme supplémentaire est strictement positif dès que $B\ne A$. La matrice $A$ est donc l’unique prédicteur linéaire optimal pour cette erreur. Ce critère ne permet à lui seul de conclure ni au caractère markovien du processus observé, ni à un effet causal. [Énoncés et preuves](TST/DiscreteLag.lean)
+
+## Lot 35
+
+**Théorème 17.6 — Identification d’un effet sous ajustement déclaré (p. 67).** Soient $Z$ le contexte avant l’action, $A$ l’action observée, $Y$ la réponse observée et $Y(a)$ la réponse potentielle sous l’action $a$. La preuve suppose la consistance ($Y=Y(a)$ lorsque $A=a$), l’échangeabilité conditionnelle ($Y(a)\perp A\mid Z$) et la positivité ($\Pr(A=a\mid Z=z)>0$ pour $P_Z$-presque tout $z$).
+
+Lean identifie d’abord la loi conditionnelle de $Y(a)$ sachant $Z=z$ à celle de $Y$ sachant $Z=z$ et $A=a$. La positivité permet de passer d’une égalité presque sûre sous la loi de $(Z,A)$ à une égalité pour l’action fixée $a$ dans presque tous les contextes. Pour $Y(a)$ intégrable, en posant $m_a(z)=\mathbb E[Y\mid A=a,Z=z]$, on obtient
+
+$$
+\mathbb E[Y(a)]=\int m_a(z)\,dP_Z(z).
+$$
+
+Si les hypothèses valent aussi pour $b$, l’effet moyen $\mathbb E[Y(a)-Y(b)]$ est l’intégrale de $m_a-m_b$ sous la même loi marginale $P_Z$. Les deux réponses sont ainsi comparées sur la population entière.
+
+**Lien avec le lot 32.** Deux modèles qui satisfont ces hypothèses pour la même action et reproduisent la même loi observée de $(Z,A,Y)$ donnent la même loi de $Y(a)$. Cette conclusion laisse ouverte la justification des hypothèses causales dans chaque application.
+
+La preuve utilise les lois conditionnelles régulières de mathlib. Elle suppose que l’espace des réalisations et celui des actions sont des espaces boréliens standards, ce qui couvre les actions discrètes usuelles. L’espace des contextes est mesurable et peut être continu. [Énoncés et preuves](TST/CausalAdjustment.lean)
 
 ## Reproduire la vérification
 
