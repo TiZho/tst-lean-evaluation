@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 32 couvrent 125 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 33 couvrent 126 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -481,6 +481,21 @@ $$
 $$
 
 Pour $x\ne 0$, augmenter la taille de l’échantillon ne suffit donc pas à garantir une estimation précise dans les deux modèles. Des données d’intervention ou des hypothèses excluant l’un des modèles peuvent lever cette ambiguïté. [Énoncés et preuves](TST/CausalIdentification.lean)
+
+## Lot 33
+
+**Théorème 17.3 — Erreur d’une moyenne conditionnelle par cellule fixe (p. 66).** On observe $N$ couples indépendants de même loi $(X,Y)$, avec $a\leq Y\leq b$ presque sûrement. La cellule mesurable $B$ est fixée avant l’échantillonnage et $\Pr(X\in B)>0$. On note $s$ l’ensemble des indices pour lesquels $X_i\in B$, $n_B$ son cardinal, $\hat m_B$ la moyenne des réponses retenues et $m_B=\mathbb E[Y\mid X\in B]$.
+
+Pour chaque sélection $s$ de probabilité positive avec $n_B>0$, et pour $0<\delta<1$, Lean démontre que, conditionnellement à cette sélection, la borne suivante vaut avec probabilité au moins $1-\delta$.
+
+$$
+|\hat m_B-m_B|\leq r_B,\qquad
+r_B=(b-a)\sqrt{\frac{\log(2/\delta)}{2n_B}}.
+$$
+
+La preuve représente l’échantillon par la loi produit des couples. Elle établit que le conditionnement par toutes les indicatrices conserve l’indépendance et donne à chaque couple retenu la loi conditionnée par $X\in B$. Le lemme de Hoeffding et les deux bornes de queue donnent le rayon $r_B$, y compris lorsque $a=b$.
+
+Si une version $m$ de la moyenne conditionnelle est $L_m$-lipschitzienne sur $B\cup\{x_*\}$ et si chaque point de $B$ est à distance au plus $h$ de $x_*$, alors $|m_B-m(x_*)|\leq L_m h$. Lean vérifie que **sur le même événement**, $|\hat m_B-m(x_*)|\leq r_B+L_m h$. La garantie porte sur la moyenne. Elle ne fournit pas d’intervalle de prédiction pour une nouvelle réponse et ne s’applique pas à une cellule vide. [Énoncés et preuves](TST/CellMean.lean)
 
 ## Reproduire la vérification
 

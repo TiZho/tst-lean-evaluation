@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 32 couvrent 125 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 33 couvrent 126 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -573,7 +573,7 @@ Préciser l’information d’observation, la loi d’échantillonnage et les hy
 
 **I10 · Estimation locale et données appariées** (T + R, § 17.2, p. 66)
 
-- Théorème **17.3** — Erreur d’une moyenne conditionnelle par cellule fixe (p. 66).
+- Théorème **17.3** — Erreur d’une moyenne conditionnelle par cellule fixe (p. 66). **Vérifié.** Pour une cellule fixée et des couples i.i.d. à réponse bornée, la loi conditionnelle se factorise à indicatrices de sélection fixées. Lean établit la borne de Hoeffding pour $n_B>0$ et, sur le même événement, la borne au point cible avec le biais $L_m h$. [Lot 33](README.md#lot-33) · [Énoncés Lean](TST/CellMean.lean).
 
 **I11 · Prédictivité temporelle et dynamique identifiée** (D + R, § 17.3, p. 67)
 
