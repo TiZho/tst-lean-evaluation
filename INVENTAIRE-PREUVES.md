@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 43 couvrent 141 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 44 couvrent 142 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -711,7 +711,7 @@ Déclarer la mobilité et le coût de déplacement. Traiter séparément le supp
 
 **S23 · Résolution gaussienne explicite et limite temporelle** (R + T, § 22.4, p. 85)
 
-- Théorème **22.6** — Pas JKO exact vers une référence gaussienne (p. 85).
+- Théorème **22.6** — Pas JKO exact vers une référence gaussienne (p. 85). **Vérifié.** En dimension un, la gaussienne explicite est l’unique minimiseur parmi toutes les lois de second moment fini. L’écart d’objectif majore la divergence KL à cette gaussienne. [Preuve Lean](TST/GaussianJKO.lean) · [Lot 44](README.md#lot-44).
 - Corollaire **22.7** — Convergence sur tout horizon fixé (p. 86).
 
 ### 23. Géométrie des régimes et information conservée (p. 87–89)

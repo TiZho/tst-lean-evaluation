@@ -25,6 +25,7 @@ import TST.JKO
 import TST.FiniteJKO
 import TST.AtomicJKO
 import TST.CurrentVariation
+import TST.GaussianJKO
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -270,6 +271,14 @@ run_cmd do
       ``TST.CurrentVariation.fisher_integrand, ``TST.CurrentVariation.fisher_integral,
       ``TST.CurrentVariation.optimal_value, ``TST.CurrentVariation.optimal_dissipation,
       ``TST.CurrentVariation.optimal_flux,
+      ``TST.GaussianJKO.normal_moment, ``TST.GaussianJKO.normal_ac,
+      ``TST.GaussianJKO.normal_llr, ``TST.GaussianJKO.potential_integrable,
+      ``TST.GaussianJKO.change_reference, ``TST.GaussianJKO.nextScale_pos,
+      ``TST.GaussianJKO.mean_eq, ``TST.GaussianJKO.scale_eq,
+      ``TST.GaussianJKO.stepMap_law, ``TST.GaussianJKO.quad_line,
+      ``TST.GaussianJKO.pointwise_bound, ``TST.GaussianJKO.objective_gap,
+      ``TST.GaussianJKO.step_finite, ``TST.GaussianJKO.step_gap,
+      ``TST.GaussianJKO.exact_step, ``TST.GaussianJKO.implicit_euler,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

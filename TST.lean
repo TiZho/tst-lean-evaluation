@@ -104,3 +104,4 @@ public import TST.JKO
 public import TST.FiniteJKO
 public import TST.AtomicJKO
 public import TST.CurrentVariation
+public import TST.GaussianJKO

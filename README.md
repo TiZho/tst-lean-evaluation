@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 43 couvrent 141 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 44 couvrent 142 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -693,6 +693,26 @@ A(v)-A(v_*)=\frac12\int q\,(v-v_*)^\top R^{-1}(v-v_*)\,dx.
 $$
 
 Cet écart s’annule exactement quand $v=v_*$ presque partout pour la loi de densité $q$. Le minimum vaut $-I_R/2$ et la dérivée de KL le long du champ optimal vaut $-I_R$. Pour $p=Z^{-1}e^{-H}$, le courant optimal coïncide avec celui du chapitre 16 pour $J=0$. Cette preuve locale laisse ouverte la convergence générale du schéma JKO. [Variation, minimisation et dissipation](TST/CurrentVariation.lean)
+
+## Lot 44
+
+**Théorème 22.6 — Pas JKO exact vers une référence gaussienne (p. 85).** En dimension un, avec $G=1$, on part de $q_k=\mathcal N(m_k,s_k^2)$ et on fixe $p=\mathcal N(0,\sigma^2)$, avec $s_k,\sigma,h>0$. Parmi toutes les lois de probabilité de second moment fini, l’unique minimiseur de l’objectif JKO du lot 42 est $q_{k+1}=\mathcal N(m_{k+1},s_{k+1}^2)$, où
+
+$$
+m_{k+1}=\frac{m_k}{1+h/\sigma^2},
+\qquad
+s_{k+1}=\frac{s_k+\sqrt{s_k^2+4h(1+h/\sigma^2)}}{2(1+h/\sigma^2)}.
+$$
+
+La [preuve Lean](TST/GaussianJKO.lean) donne une borne quantitative. Si $A_h$ désigne l’objectif JKO à ce pas, alors pour toute loi admissible $q$,
+
+$$
+A_h(q_{k+1})+D_{\mathrm{KL}}(q\Vert q_{k+1})\le A_h(q).
+$$
+
+Pour établir cette borne, `step_gap` utilise le changement de référence dans la KL et le transport affine $y\mapsto m_{k+1}+s_{k+1}(y-m_k)/s_k$. Une comparaison point par point s’intègre sous tout couplage de $q$ et $q_k$, puis passe à l’infimum. L’objectif du candidat est fini. L’égalité des valeurs impose donc une KL nulle, ce qui donne l’unicité dans `exact_step`. Les lois de KL infinie restent dans le domaine avec un objectif infini.
+
+Le théorème `implicit_euler` vérifie les deux récurrences du manuscrit pour la moyenne et l’écart-type. La convergence uniforme des interpolations relève du corollaire 22.7.
 
 ## Reproduire la vérification
 
