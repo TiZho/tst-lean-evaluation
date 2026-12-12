@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 37 couvrent 131 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 38 couvrent 132 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -678,8 +678,8 @@ Déclarer la loi ou l’ensemble d’incertitude, le coût d’observation et l�
 
 **I15 · Observer, attendre ou agir sous contraintes** (D + T, § 21.3, p. 80)
 
-- Théorème **21.5** — Récurrence finie avec observations (p. 80).
-- Exemple **21.6** — L’attente consomme la possibilité d’agir (p. 80).
+- Théorème **21.5** — Récurrence finie avec observations (p. 80). **Vérifié.** Sous concordance des supports et des possibilités déclarées, la récurrence donne le coût moyen minimal des politiques causales respectant les contrats et la contrainte terminale. Le minimum est atteint quand il est fini. [Lot 38](README.md#lot-38) · [Énoncés Lean](TST/Sequential.lean).
+- Exemple **21.6** — L’attente consomme la possibilité d’agir (p. 80). **Formalisé.** Dans le réservoir sans compensation, attendre ou mesurer parfaitement expose au débordement dès que le niveau 3 est possible. Au niveau 2 connu, un seul pas est viable. [Lot 38](README.md#lot-38) · [Énoncés Lean](TST/Sequential.lean).
 
 **I16 · Couverture simultanée et élimination adaptative** (T + R, § 21.4, p. 81)
 

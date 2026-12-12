@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 37 couvrent 131 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 38 couvrent 132 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -569,6 +569,25 @@ L’exemple du lot 36 illustre la différence entre information et décision. Po
 **Proposition 21.4 — Quotient de décision terminale (p. 79).** Pour des actions admissibles communes, regrouper les modèles de coûts identiques préserve le risque de chaque action, la valeur et l’ensemble des actions optimales. Une observation qui laisse inchangées les probabilités des classes a donc une valeur nulle pour cette décision terminale. Le résultat ne couvre pas les transitions futures. Lean démontre aussi que minimiser une approximation uniforme des coûts à $\varepsilon$ près entraîne un regret d’au plus $2\varepsilon$ dans chaque modèle.
 
 [Énoncés et preuves du lot 37](TST/Decision.lean)
+
+## Lot 38
+
+**Théorème 21.5 — Récurrence finie avec observations (p. 80).** Une politique causale choisit une action avant de recevoir la prochaine observation. La suite de ses actions peut dépendre de toutes les observations reçues. Lean évalue son coût moyen en sommant sur les états latents, les transitions et les observations. Il vérifie séparément les contraintes de sûreté sur tous les chemins possibles, y compris les états intermédiaires couverts par le contrat de chaque action.
+
+La croyance $b$ est une loi de probabilité sur un ensemble fini. Lean démontre que le support de la croyance mise à jour $b^{a,y}$ contient exactement les états accessibles depuis le support de $b$ par une transition et une observation de probabilités positives. Cette correspondance suppose que les noyaux décrivent toutes les possibilités physiques aux instants d’observation. Si un chemin physiquement possible a une probabilité nulle dans le modèle, la garantie ne le couvre pas.
+
+Le coût terminal vaut $g(b)$ sur les croyances autorisées et $+\infty$ ailleurs. Le minimum vide vaut $+\infty$. Pour des coûts réels, la récurrence est
+
+$$
+J_{n+1}(b)=\min_{a\in A_{\mathrm{sûr}}(b)}
+\left\{\sum_z b(z)c(z,a)+\sum_{y:p(y\mid b,a)>0} p(y\mid b,a)J_n(b^{a,y})\right\}.
+$$
+
+Lean prouve que cette valeur est une borne inférieure du coût de toute politique admissible. Quand elle est finie, choisir une action minimisante à chaque branche accessible donne une politique admissible qui l’atteint. La valeur est infinie exactement quand aucune politique ne respecte toutes les contraintes sur l’horizon fixé. Une seule branche de probabilité positive sans continuation admissible suffit à écarter une action.
+
+**Exemple 21.6 — L’attente consomme la possibilité d’agir.** Le réservoir gagne une unité par pas, avec une limite de 3. Les deux actions disponibles sont attendre et mesurer parfaitement sans compenser l’arrivée d’eau. Si la croyance attribue une probabilité strictement positive au niveau 3, les deux actions sont exclues. Depuis le niveau 2 connu, un pas est possible, mais aucune politique ne reste sûre pendant deux pas.
+
+[Énoncés et preuves du lot 38](TST/Sequential.lean)
 
 ## Reproduire la vérification
 

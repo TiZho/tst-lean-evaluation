@@ -96,3 +96,4 @@ public import TST.DiscreteLag
 public import TST.CausalAdjustment
 public import TST.Experiment
 public import TST.Decision
+public import TST.Sequential

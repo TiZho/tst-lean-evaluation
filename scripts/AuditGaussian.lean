@@ -17,6 +17,7 @@ import TST.DiscreteLag
 import TST.CausalAdjustment
 import TST.Experiment
 import TST.Decision
+import TST.Sequential
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -192,6 +193,18 @@ run_cmd do
       ``TST.Decision.risk_by_class, ``TST.Decision.terminal_quotient,
       ``TST.Decision.voi_zero_of_class_law, ``TST.Decision.regret_le_twice,
       ``TST.Decision.weak_equivalence_counterexample, ``TST.Decision.information_without_value,
+      ``TST.Sequential.Model.prob_nonneg, ``TST.Sequential.Model.prob_sum,
+      ``TST.Sequential.Model.observation_law, ``TST.Sequential.Model.bayes,
+      ``TST.Sequential.Model.support, ``TST.Sequential.Model.feasible_stop,
+      ``TST.Sequential.Model.feasible_act, ``TST.Sequential.Model.expected_stop,
+      ``TST.Sequential.Model.expected_act, ``TST.Sequential.Model.mem_actions,
+      ``TST.Sequential.Model.empty_actions, ``TST.Sequential.Model.step_finite,
+      ``TST.Sequential.Model.step_eq, ``TST.Sequential.Model.value_le_expected,
+      ``TST.Sequential.Model.exists_greedy, ``TST.Sequential.Model.greedy_optimal,
+      ``TST.Sequential.Model.bellman, ``TST.Sequential.Model.infinite_iff,
+      ``TST.Sequential.Reservoir.perfect, ``TST.Sequential.Reservoir.overflow,
+      ``TST.Sequential.Reservoir.wait_or_measure, ``TST.Sequential.Reservoir.full,
+      ``TST.Sequential.Reservoir.one_step_only,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
