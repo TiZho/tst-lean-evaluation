@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 36 couvrent 129 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 37 couvrent 131 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -672,9 +672,9 @@ Déclarer la loi ou l’ensemble d’incertitude, le coût d’observation et l�
 
 **I14 · Équivalence décisionnelle et valeur d’observation** (D + R, § 21.2, p. 79)
 
-- Théorème **21.2** — Valeur bayésienne d’une observation pure (p. 79).
-- Définition **21.3** — Deux niveaux d’équivalence (p. 79).
-- Proposition **21.4** — Quotient de décision terminale (p. 79).
+- Théorème **21.2** — Valeur bayésienne d’une observation pure (p. 79). **Vérifié.** La valeur est comprise entre zéro et le gain procuré par la connaissance exacte du modèle. Une action optimale commune aux modèles du support suffit à l’annuler. Lean donne aussi le critère exact pour une expérience fixée. [Lot 37](README.md#lot-37) · [Énoncés Lean](TST/Decision.lean).
+- Définition **21.3** — Deux niveaux d’équivalence (p. 79). **Formalisée.** Équivalence faible, équivalence en coûts et contre-exemple au remplacement d’un modèle par un autre de même optimum. [Lot 37](README.md#lot-37) · [Énoncés Lean](TST/Decision.lean).
+- Proposition **21.4** — Quotient de décision terminale (p. 79). **Vérifié.** La loi des classes de coûts détermine tous les risques, la valeur et les actions optimales. Un complément établit la borne de regret de $2\varepsilon$. [Lot 37](README.md#lot-37) · [Énoncés Lean](TST/Decision.lean).
 
 **I15 · Observer, attendre ou agir sous contraintes** (D + T, § 21.3, p. 80)
 

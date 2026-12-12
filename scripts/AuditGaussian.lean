@@ -16,6 +16,7 @@ import TST.CellMean
 import TST.DiscreteLag
 import TST.CausalAdjustment
 import TST.Experiment
+import TST.Decision
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -182,6 +183,15 @@ run_cmd do
       ``TST.Experiment.expected_entropy, ``TST.Experiment.surprise_entropy,
       ``TST.Experiment.follow_joint, ``TST.Experiment.follow_predictive,
       ``TST.Experiment.follow_posterior, ``TST.Experiment.information_chain,
+      ``TST.Decision.value_le, ``TST.Decision.value_attained,
+      ``TST.Decision.oracle_le_value, ``TST.Decision.posterior_average,
+      ``TST.Decision.expected_regret, ``TST.Decision.voi_bounds,
+      ``TST.Decision.voi_zero_of_common, ``TST.Decision.voi_zero_iff,
+      ``TST.Decision.weak_equivalence, ``TST.Decision.cost_equivalence,
+      ``TST.Decision.cost_implies_weak, ``TST.Decision.exists_class_loss,
+      ``TST.Decision.risk_by_class, ``TST.Decision.terminal_quotient,
+      ``TST.Decision.voi_zero_of_class_law, ``TST.Decision.regret_le_twice,
+      ``TST.Decision.weak_equivalence_counterexample, ``TST.Decision.information_without_value,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

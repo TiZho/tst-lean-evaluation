@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 36 couvrent 129 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 37 couvrent 131 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -549,6 +549,26 @@ Le gain est nul exactement lorsque le modèle et l’observation sont indépenda
 **Une observation peut augmenter l’ambiguïté.** Dans l’exemple du manuscrit, les deux modèles ont pour probabilités initiales $9/10$ et $1/10$. Ils donnent respectivement à l’observation $y=1$ les probabilités $1/9$ et $1$. Lean vérifie que $p(1)=1/5$ et que cette observation rend les deux modèles équiprobables. L’entropie augmente strictement pour cette observation. En moyenne sur toutes les observations, elle diminue strictement.
 
 **Deux expériences successives.** Lorsque la seconde expérience dépend de la première observation et utilise la loi a posteriori correspondante, Lean démontre que le gain total est la somme du premier gain et de l’espérance des gains de la seconde expérience. [Énoncés et preuves](TST/Experiment.lean)
+
+## Lot 37
+
+**Théorème 21.2 — Valeur bayésienne d’une observation pure (p. 79).** Une observation pure laisse inchangés l’état physique, l’ensemble fini non vide des actions admissibles et les coûts $L(m,a)$. Le risque optimal sous la loi $p$ est $V(p)=\min_a\sum_m p(m)L(m,a)$. Avant déduction du coût de la mesure, Lean démontre
+
+$$
+0\leq \mathrm{VOI}(e)
+=V(\pi)-\sum_y p(y)V(\pi_y)
+\leq V(\pi)-\sum_m\pi(m)\min_a L(m,a).
+$$
+
+L’agent peut ignorer l’observation. À l’autre extrême, connaître exactement le modèle donne la borne supérieure. Si une même action est optimale pour chaque modèle de probabilité initiale positive, toute observation pure a une valeur nulle. Pour une expérience donnée, Lean établit un critère exact. La valeur est nulle si et seulement si une même action est optimale pour toutes les lois a posteriori issues d’observations possibles.
+
+L’exemple du lot 36 illustre la différence entre information et décision. Pour deviner le modèle avec un coût de 1 par erreur, on peut toujours choisir le modèle initialement le plus probable. Après la mesure, il reste optimal, parfois à égalité. L’information attendue est strictement positive et la valeur de la mesure pour cette tâche est nulle.
+
+**Définition 21.3 — Deux niveaux d’équivalence.** Les coûts $(0,1)$ et $(0,100)$ donnent la même action optimale. Si le premier modèle a une probabilité de $0{,}9$ et le modèle de coûts $(20,0)$ une probabilité de $0{,}1$, les risques des deux actions sont $(2,0{,}9)$. Remplacer $(0,1)$ par $(0,100)$ donne $(2,90)$ et inverse le choix. Lean vérifie ces préférences strictes.
+
+**Proposition 21.4 — Quotient de décision terminale (p. 79).** Pour des actions admissibles communes, regrouper les modèles de coûts identiques préserve le risque de chaque action, la valeur et l’ensemble des actions optimales. Une observation qui laisse inchangées les probabilités des classes a donc une valeur nulle pour cette décision terminale. Le résultat ne couvre pas les transitions futures. Lean démontre aussi que minimiser une approximation uniforme des coûts à $\varepsilon$ près entraîne un regret d’au plus $2\varepsilon$ dans chaque modèle.
+
+[Énoncés et preuves du lot 37](TST/Decision.lean)
 
 ## Reproduire la vérification
 
