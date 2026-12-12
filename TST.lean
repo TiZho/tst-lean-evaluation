@@ -99,3 +99,4 @@ public import TST.Decision
 public import TST.Sequential
 public import TST.Adaptive
 public import TST.RobustDecision
+public import TST.Transport

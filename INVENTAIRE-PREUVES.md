@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 40 couvrent 136 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 41 couvrent 138 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -697,8 +697,8 @@ Déclarer la mobilité et le coût de déplacement. Traiter séparément le supp
 
 **S20 · Coût de transport et mobilité déclarée** (D + R, § 22.1, p. 83)
 
-- Proposition **22.1** — Borne sur tout déplacement de particules (p. 83).
-- Proposition **22.2** — Changement linéaire de coordonnées (p. 83).
+- Proposition **22.1** — Borne sur tout déplacement de particules (p. 83). **Vérifié.** Pour les trajectoires presque sûrement absolument continues, le coût de transport quadratique pondéré entre les lois extrêmes est majoré par la durée multipliée par l’énergie moyenne du déplacement. [Lot 41](README.md#lot-41) · [Énoncés Lean](TST/Transport.lean).
+- Proposition **22.2** — Changement linéaire de coordonnées (p. 83). **Vérifié.** Le transport des deux lois par une matrice inversible $B$ conserve la distance si la matrice du coût devient $B^{-\top}GB^{-1}$. [Lot 41](README.md#lot-41) · [Énoncés Lean](TST/Transport.lean).
 
 **S21 · Pas variationnel et budget de déplacement** (T + R, § 22.2, p. 84)
 

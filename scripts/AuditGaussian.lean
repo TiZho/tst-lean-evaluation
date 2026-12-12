@@ -20,6 +20,7 @@ import TST.Decision
 import TST.Sequential
 import TST.Adaptive
 import TST.RobustDecision
+import TST.Transport
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -227,6 +228,14 @@ run_cmd do
       ``TST.RobustDecision.strict_gain_iff, ``TST.RobustDecision.no_gain_of_common_response,
       ``TST.RobustDecision.minimax_congr, ``TST.RobustDecision.posterior_support,
       ``TST.RobustDecision.informative_without_gain,
+      ``TST.Transport.quad_nonneg, ``TST.Transport.quad_continuous,
+      ``TST.Transport.identity_metric, ``TST.Transport.distance_identity,
+      ``TST.Transport.squared_lt_top, ``TST.Transport.displacement,
+      ``TST.Transport.squared_le_joint, ``TST.Transport.squared_self,
+      ``TST.Transport.particle_bound, ``TST.Transport.squared_dirac,
+      ``TST.Transport.wasserstein_dirac, ``TST.Transport.transformed_posDef,
+      ``TST.Transport.quad_transformed, ``TST.Transport.squared_coordinates,
+      ``TST.Transport.distance_coordinates,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

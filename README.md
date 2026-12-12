@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 40 couvrent 136 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 41 couvrent 138 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -627,6 +627,36 @@ Le maximum est atteint même si les réponses possibles sont en nombre infini, c
 Dans l’exemple binaire du lot 36, la réponse $0$ identifie le modèle mais la réponse $1$ laisse les deux modèles possibles. Pour la tâche de classification du lot 37, Lean vérifie conjointement que l’information attendue est strictement positive et que les gains bayésien et minimax sont tous deux nuls.
 
 [Énoncés et preuves du lot 40](TST/RobustDecision.lean)
+
+## Lot 41
+
+**Coût de transport pondéré (p. 83).** Pour deux lois sur $\mathbb R^d$, le module reprend les [couplages du chapitre 16](TST/Wasserstein.lean) et définit
+
+$$
+W_{2,G}^2(q,p)=\inf_{\gamma\in\Gamma(q,p)}
+\int (x-y)^\top G(x-y)\,d\gamma(x,y).
+$$
+
+Le coût est fini pour des lois de probabilité de second moment fini. Lean retrouve exactement la distance de Wasserstein du chapitre 16 pour $G=I$. Il vérifie aussi que le coût de transport d’une loi vers elle-même est nul et que $W_2(\delta_x,\delta_y)=\lVert x-y\rVert$.
+
+**Proposition 22.1 — Borne sur tout déplacement de particules.** Pour $T\geq 0$, des positions initiale et finale mesurables et des trajectoires presque sûrement absolument continues, Lean démontre
+
+$$
+W_{2,G}^2(q_0,q_T)\leq
+T\,\mathbb E\!\int_0^T \dot X_t^\top G\dot X_t\,dt.
+$$
+
+La preuve intègre d’abord une inégalité quadratique le long de chaque trajectoire absolument continue. La loi jointe des positions aux deux extrémités fournit ensuite un couplage des lois initiale et finale. La borne reste valable pour une matrice symétrique positive semi-définie. Dans ce cas, un déplacement non nul peut avoir un coût nul. La preuve donne une borne et ne garantit pas que les commandes physiques permettent de l’atteindre.
+
+**Proposition 22.2 — Changement linéaire de coordonnées.** Pour toute matrice inversible $B$, Lean vérifie que $G_y=B^{-\top}GB^{-1}$ reste définie positive lorsque $G$ l’est et que
+
+$$
+W_{2,G_y}(B_\#q,B_\#p)=W_{2,G}(q,p).
+$$
+
+L’application de $B$ puis de son inverse aux couplages donne les deux inégalités sans supposer que l’infimum est atteint.
+
+[Énoncés et preuves du lot 41](TST/Transport.lean)
 
 ## Reproduire la vérification
 
