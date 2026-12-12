@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 44 couvrent 142 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 45 couvrent 143 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -713,6 +713,26 @@ $$
 Pour établir cette borne, `step_gap` utilise le changement de référence dans la KL et le transport affine $y\mapsto m_{k+1}+s_{k+1}(y-m_k)/s_k$. Une comparaison point par point s’intègre sous tout couplage de $q$ et $q_k$, puis passe à l’infimum. L’objectif du candidat est fini. L’égalité des valeurs impose donc une KL nulle, ce qui donne l’unicité dans `exact_step`. Les lois de KL infinie restent dans le domaine avec un objectif infini.
 
 Le théorème `implicit_euler` vérifie les deux récurrences du manuscrit pour la moyenne et l’écart-type. La convergence uniforme des interpolations relève du corollaire 22.7.
+
+## Lot 45
+
+**Corollaire 22.7 — Convergence sur tout horizon fixé (p. 86).** Dans le cadre gaussien unidimensionnel du lot 44, on fixe $m_0\in\mathbb R$, $s_0>0$ et $\sigma>0$. À chaque pas de durée $h>0$, `iterates_minimize` identifie la loi obtenue à l’unique minimiseur JKO. On interpole linéairement les moyennes et les écarts-types successifs pour obtenir $m_h$ et $s_h$. Quand $h$ tend vers zéro par valeurs positives, ces deux fonctions convergent uniformément sur tout intervalle $[0,T]$ vers
+
+$$
+m(t)=m_0 e^{-t/\sigma^2},
+\qquad
+s(t)=\sqrt{\sigma^2+(s_0^2-\sigma^2)e^{-2t/\sigma^2}}.
+$$
+
+La [preuve Lean](TST/GaussianJKOLimit.lean) donne des bornes indépendantes de $T$. Pour tout $t\ge 0$, y compris entre deux pas,
+
+$$
+|m_h(t)-m(t)|\le h\frac{|m_0|}{\sigma^2},
+\qquad
+|s_h(t)-s(t)|\le h\left|\frac{1}{s_0}-\frac{s_0}{\sigma^2}\right|.
+$$
+
+Le lemme `euler_error` utilise la décroissance des champs de vitesse en fonction de leur argument et le théorème des accroissements finis. L’écart-type exact et son interpolation restent entre $s_0$ et $\sigma$. L’erreur sur la variance $|s_h(t)^2-s(t)^2|$ est donc majorée par $2\max(s_0,\sigma)$ fois la borne sur l’écart-type. Le théorème `uniform_limit` établit ces trois convergences uniformes sur $[0,+\infty[$ et `fixed_horizon` en déduit le corollaire du manuscrit.
 
 ## Reproduire la vérification
 

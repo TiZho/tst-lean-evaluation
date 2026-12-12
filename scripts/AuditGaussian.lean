@@ -26,6 +26,7 @@ import TST.FiniteJKO
 import TST.AtomicJKO
 import TST.CurrentVariation
 import TST.GaussianJKO
+import TST.GaussianJKOLimit
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -279,6 +280,15 @@ run_cmd do
       ``TST.GaussianJKO.pointwise_bound, ``TST.GaussianJKO.objective_gap,
       ``TST.GaussianJKO.step_finite, ``TST.GaussianJKO.step_gap,
       ``TST.GaussianJKO.exact_step, ``TST.GaussianJKO.implicit_euler,
+      ``TST.GaussianJKO.euler_error, ``TST.GaussianJKO.scales_pos,
+      ``TST.GaussianJKO.iterates_minimize, ``TST.GaussianJKO.mean_deriv,
+      ``TST.GaussianJKO.mean_error, ``TST.GaussianJKO.scale_between,
+      ``TST.GaussianJKO.scale_pos, ``TST.GaussianJKO.scale_sq,
+      ``TST.GaussianJKO.scale_antitone, ``TST.GaussianJKO.scale_deriv,
+      ``TST.GaussianJKO.scale_error, ``TST.GaussianJKO.interpolate_node,
+      ``TST.GaussianJKO.scales_bounds, ``TST.GaussianJKO.scaleApprox_bounds,
+      ``TST.GaussianJKO.variance_error, ``TST.GaussianJKO.uniform_limit,
+      ``TST.GaussianJKO.fixed_horizon,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
