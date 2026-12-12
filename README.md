@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 42 couvrent 140 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 43 couvrent 141 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -674,6 +674,25 @@ Si la divergence initiale est finie, elle borne donc la dépense cumulée de tra
 
 - [Problème sur le simplexe](TST/FiniteJKO.lean). La compacité des matrices de couplage et la continuité de la fonction objectif donnent l’existence. Le mélange de couplages prouve la convexité du coût optimal. La stricte convexité de la divergence KL entraîne l’unicité de la loi, sans assurer celle du couplage.
 - [Équivalence avec les mesures](TST/AtomicJKO.lean). Lean représente tout couplage des lois à support fini par une matrice et vérifie les deux marginales. Il démontre que les sommes finies donnent exactement la divergence KL et le coût pondéré du lot 41. Le théorème `unique_atomic_step` établit ainsi l’unicité pour la fonction objectif de la proposition 22.3 restreinte à ces lois.
+
+## Lot 43
+
+**Proposition 22.5 — Variation de KL par le courant (p. 84).** Soit $p$ une densité de référence fixe. Si $q_t$ satisfait l’équation de continuité $\partial_t q_t + \nabla\cdot(q_t v_t)=0$, la variation de KL vaut
+
+$$
+\frac{d}{dt}D_{\mathrm{KL}}(q_t\Vert p)
+=\int q_t\,\nabla\log(q_t/p)^\top v_t\,dx.
+$$
+
+La structure `RegularAt` précise les hypothèses locales sur les densités de probabilité strictement positives. La divergence reste finie au voisinage de l’instant considéré, une borne intégrable permet de dériver sous l’intégrale et les conditions d’intégration par parties éliminent les termes de bord. Le [lemme de dérivation](TST/RelativeDissipation.lean) sert aussi à la preuve du chapitre 16.
+
+À densité $q$ fixée, on ajoute au terme de variation le coût $\frac12\int q\,v^\top R^{-1}v\,dx$ pour une mobilité constante $R$ symétrique définie positive. Si l’information de Fisher relative $I_R$ est finie, le champ $v_*=-R\nabla\log(q/p)$ a un coût fini. Pour tout champ mesurable $v$ de coût fini, Lean calcule l’écart exact entre les valeurs de l’objectif pénalisé $A$,
+
+$$
+A(v)-A(v_*)=\frac12\int q\,(v-v_*)^\top R^{-1}(v-v_*)\,dx.
+$$
+
+Cet écart s’annule exactement quand $v=v_*$ presque partout pour la loi de densité $q$. Le minimum vaut $-I_R/2$ et la dérivée de KL le long du champ optimal vaut $-I_R$. Pour $p=Z^{-1}e^{-H}$, le courant optimal coïncide avec celui du chapitre 16 pour $J=0$. Cette preuve locale laisse ouverte la convergence générale du schéma JKO. [Variation, minimisation et dissipation](TST/CurrentVariation.lean)
 
 ## Reproduire la vérification
 

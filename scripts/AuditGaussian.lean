@@ -24,6 +24,7 @@ import TST.Transport
 import TST.JKO
 import TST.FiniteJKO
 import TST.AtomicJKO
+import TST.CurrentVariation
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -259,6 +260,16 @@ run_cmd do
       ``TST.FiniteJKO.atomic_transport, ``TST.FiniteJKO.transport_nonneg,
       ``TST.FiniteJKO.objective_nonneg, ``TST.FiniteJKO.atomic_objective,
       ``TST.FiniteJKO.unique_atomic_step,
+      ``TST.RelativeDissipation.flux_derivative,
+      ``TST.CurrentVariation.flux_pairing, ``TST.CurrentVariation.variation,
+      ``TST.CurrentVariation.quad_zero_iff, ``TST.CurrentVariation.complete_square,
+      ``TST.CurrentVariation.objective_density, ``TST.CurrentVariation.measurable_score,
+      ``TST.CurrentVariation.optimal_cost, ``TST.CurrentVariation.optimal_finite,
+      ``TST.CurrentVariation.integrable_objective, ``TST.CurrentVariation.gap_at,
+      ``TST.CurrentVariation.objective_gap, ``TST.CurrentVariation.minimization,
+      ``TST.CurrentVariation.fisher_integrand, ``TST.CurrentVariation.fisher_integral,
+      ``TST.CurrentVariation.optimal_value, ``TST.CurrentVariation.optimal_dissipation,
+      ``TST.CurrentVariation.optimal_flux,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

@@ -205,6 +205,48 @@ theorem entropy_production (J R : Matrix (Fin d) (Fin d) ℝ) (skew : J.transpos
   rw [integral_sub iref finite]
   linarith
 
+/-- Differentiate KL along a continuity equation with an arbitrary flux.
+The reference law is fixed and need not be given in Gibbs form. -/
+theorem flux_derivative {p : Space d → ℝ} (mp : Measurable p) (hp : ∀ x, 0 < p x)
+    [IsProbabilityMeasure (law p)] (q : ℝ → Space d → ℝ)
+    (flux : ℝ → Fin d → Space d → ℝ) {t : ℝ} {U : Set ℝ} (nh : U ∈ 𝓝 t)
+    (mq : ∀ s ∈ U, Measurable (q s)) (hq : ∀ s ∈ U, ∀ x, 0 < q s x)
+    (prob : ∀ s ∈ U, IsProbabilityMeasure (law (q s)))
+    (finite : ∀ s ∈ U, tension (law (q s)) (law p) ≠ ∞)
+    (forward : ∀ᵐ x ∂volume, ∀ s ∈ U, HasDerivAt (fun u => q u x)
+      (-divergence (flux s) x) s)
+    (evolving : Parts (fun x => logRatio (q t) p x + 1) (flux t))
+    (bound : Space d → ℝ) (bound_int : Integrable bound)
+    (dominated : ∀ᵐ x ∂volume, ∀ s ∈ U, |(logRatio (q s) p x + 1) *
+      (-divergence (flux s) x)| ≤ bound x) :
+    HasDerivAt (fun s => (tension (law (q s)) (law p)).toReal)
+      (∫ x, (logRatio (q t) p x + 1) * (-divergence (flux t) x)) t := by
+  let F s x := q s x * logRatio (q s) p x
+  let rate s x := (logRatio (q s) p x + 1) * (-divergence (flux s) x)
+  have ht := mem_of_mem_nhds nh
+  have entropy (s) (hs : s ∈ U) : Integrable (F s) ∧
+      (tension (law (q s)) (law p)).toReal = ∫ x, F s x := by
+    let := prob s hs
+    exact density_tension (mq s hs) mp (hq s hs) hp (finite s hs)
+  have rate_int : Integrable (rate t) := by
+    have right := integrable_finsetSum univ fun i _ => evolving.right_int i
+    apply right.neg.congr
+    filter_upwards with x
+    simp only [rate, divergence, mul_neg, mul_sum, Pi.neg_apply]
+  have diff : ∀ᵐ x ∂volume, ∀ s ∈ U, HasDerivAt (fun u => F u x) (rate s x) s := by
+    filter_upwards [forward] with x hx s hs
+    have d := hx s hs
+    have h := d.mul ((d.div_const (p x)).log (div_pos (hq s hs x) (hp x)).ne')
+    apply h.congr_deriv
+    change _ = (Real.log (q s x / p x) + 1) * _
+    field_simp [(hp x).ne', (hq s hs x).ne']
+    ring
+  have near : ∀ᶠ s in 𝓝 t, s ∈ U := nh
+  have deriv := (hasDerivAt_integral_of_dominated_loc_of_deriv_le (F := F) (F' := rate)
+    nh (near.mono fun s hs => (entropy s hs).1.aestronglyMeasurable) (entropy t ht).1
+    rate_int.aestronglyMeasurable dominated bound_int diff).2
+  exact deriv.congr_of_eventuallyEq (near.mono fun s hs => (entropy s hs).2)
+
 /-- 16.6 at an interior time. The density solves the forward equation with the
 current of 16.2. A local integrable bound permits differentiation under the
 integral, and the two whole-space integration-by-parts tests control the boundary. -/
@@ -227,37 +269,14 @@ theorem fixed_reference_dissipation (J R : Matrix (Fin d) (Fin d) ℝ)
       (-fisher R (q t) (density H Z)) t ∧
     0 ≤ fisher R (q t) (density H Z) := by
   let p := density H Z
-  let F s x := q s x * logRatio (q s) p x
-  let rate s x := (logRatio (q s) p x + 1) * (-divergence (current J R H (q s)) x)
-  have ht := mem_of_mem_nhds nh
   have hp (x) : 0 < p x := mul_pos (inv_pos.mpr hZ) (Real.exp_pos _)
   have mp : Measurable p := (continuous_const.mul (Real.continuous_exp.comp hH.continuous.neg)).measurable
   let : IsProbabilityMeasure (law p) := gibbs_probability mass hZ
-  have entropy (s) (hs : s ∈ U) : Integrable (F s) ∧
-      (tension (law (q s)) (gibbs H Z)).toReal = ∫ x, F s x := by
-    let := prob s hs
-    exact density_tension (dq s hs).continuous.measurable mp (hq s hs) hp (finite s hs)
-  have rate_int : Integrable (rate t) := by
-    have right := integrable_finsetSum univ fun i _ => evolving.right_int i
-    apply right.neg.congr
-    filter_upwards with x
-    simp only [rate, divergence, mul_neg, mul_sum, Pi.neg_apply, p]
-  have diff : ∀ᵐ x ∂volume, ∀ s ∈ U, HasDerivAt (fun u => F u x) (rate s x) s := by
-    filter_upwards [forward] with x hx s hs
-    have d := hx s hs
-    have h := d.mul ((d.div_const (p x)).log (div_pos (hq s hs x) (hp x)).ne')
-    apply h.congr_deriv
-    change _ = (Real.log (q s x / p x) + 1) * _
-    field_simp [(hp x).ne', (hq s hs x).ne']
-    ring
-  have near : ∀ᶠ s in 𝓝 t, s ∈ U := nh
-  have deriv := (hasDerivAt_integral_of_dominated_loc_of_deriv_le (F := F) (F' := rate)
-    nh (near.mono fun s hs => (entropy s hs).1.aestronglyMeasurable) (entropy t ht).1
-    rate_int.aestronglyMeasurable dominated bound_int diff).2
+  have deriv := flux_derivative mp hp q (fun s => current J R H (q s)) nh
+    (fun s hs => (dq s hs).continuous.measurable) hq prob finite forward evolving
+    bound bound_int dominated
+  have ht := mem_of_mem_nhds nh
   have production := entropy_production J R skew hH hZ (dq t ht) (hq t ht) evolving reference
-  have result : (∫ x, rate t x) = -fisher R (q t) p := production.2
-  rw [result] at deriv
-  exact ⟨deriv.congr_of_eventuallyEq (near.mono fun s hs => (entropy s hs).2),
-    fisher_nonneg pos (fun x => (hq t ht x).le)⟩
+  exact ⟨deriv.congr_deriv production.2, fisher_nonneg pos (fun x => (hq t ht x).le)⟩
 
 end TST.RelativeDissipation

@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 42 couvrent 140 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 43 couvrent 141 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -707,7 +707,7 @@ Déclarer la mobilité et le coût de déplacement. Traiter séparément le supp
 
 **S22 · Géométrie de continuité et dissipation relative** (R + T, § 22.3, p. 84)
 
-- Proposition **22.5** — Variation de KL par le courant (p. 84).
+- Proposition **22.5** — Variation de KL par le courant (p. 84). **Vérifié.** Sous les hypothèses de régularité et d’intégrabilité, l’équation de continuité donne la dérivée de KL. Pour une mobilité constante symétrique définie positive et une information de Fisher finie, le champ optimal est unique $q$-presque partout. [Preuve Lean](TST/CurrentVariation.lean) · [Lot 43](README.md#lot-43).
 
 **S23 · Résolution gaussienne explicite et limite temporelle** (R + T, § 22.4, p. 85)
 
