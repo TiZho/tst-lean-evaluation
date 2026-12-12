@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 31 couvrent 124 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 32 couvrent 125 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -569,7 +569,7 @@ Préciser l’information d’observation, la loi d’échantillonnage et les hy
 **I09 · Niveaux d’information et équivalence observationnelle** (D + R, § 17.1, p. 65)
 
 - Définition **17.1** — Statut d’une relation reconstruite (p. 65).
-- Théorème **17.2** — Une loi jointe exacte peut ne pas identifier l’intervention (p. 65).
+- Théorème **17.2** — Une loi jointe exacte peut ne pas identifier l’intervention (p. 65). **Vérifié.** Les deux modèles gaussiens ont la même loi observée de covariance définie positive. Fixer $X=x$ donne pour moyenne de $Y$ respectivement $x$ et $0$. Une borne d’erreur pour tout estimateur observationnel vaut à toute taille d’échantillon. [Lot 32](README.md#lot-32) · [Énoncés Lean](TST/CausalIdentification.lean).
 
 **I10 · Estimation locale et données appariées** (T + R, § 17.2, p. 66)
 

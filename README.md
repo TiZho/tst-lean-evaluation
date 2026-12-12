@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 31 couvrent 124 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 32 couvrent 125 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -461,6 +461,26 @@ La preuve utilise la loi de densité $p$ du lot 27. Elle suppose $p$ mesurable e
 Pour $v=\nabla H$, Lean identifie la divergence au laplacien de mathlib et obtient $J(\nabla H)=\mathbb E_p[\|\nabla H\|^2/2-\Delta H]$. Le facteur $Z^{-1}$ de $Z^{-1}e^{-H}$ disparaît du champ tensionnel pour tout $Z>0$. Le calcul de cet objectif ne requiert donc pas la constante de normalisation du modèle.
 
 Lorsque le terme de bord est nul, $J(v)\geq -C$, avec égalité exactement si $v=\tau$ presque partout sous la loi des données. Ce résultat porte sur l’espérance sous la loi réelle. Il ne garantit ni que la famille de modèles choisie atteigne cette borne, ni qu’un échantillon fini suffise pour retrouver le champ. [Énoncés et preuves](TST/ScoreMatching.lean)
+
+## Lot 32
+
+**Théorème 17.2 — Une loi jointe exacte peut ne pas identifier l’intervention (p. 65).** Soient $U,V$ deux variables normales standard indépendantes. Les deux modèles ont la même équation $X=U$. L’intervention $\operatorname{do}(X=x)$ remplace cette équation par $X=x$ et conserve l’équation de $Y$ ainsi que la loi des bruits.
+
+| Modèle | Équation de $Y$ | Couple observé | $Y$ après intervention | Moyenne après intervention |
+|---|---|---|---|---|
+| $S_A$ | $Y=X+V$ | $(U,U+V)$ | $x+V$ | $x$ |
+| $S_B$ | $Y=U+V$ | $(U,U+V)$ | $U+V$ | $0$ |
+
+Lean vérifie l’égalité des lois jointes et calcule leur matrice de covariance $\begin{pmatrix}1&1\\1&2\end{pmatrix}$, qui est définie positive. Dans cette classe de deux modèles, la loi observationnelle exacte détermine la moyenne après intervention si et seulement si $x=0$.
+
+**Conséquence pour l’estimation.** Les échantillons de $n$ couples indépendants ont la même loi dans les deux modèles pour tout $n$. Pour toute estimation mesurable $T$ fondée sur ces observations, avec $m_S(x)=\mathbb E_S[Y\mid\operatorname{do}(X=x)]$, Lean démontre aussi
+
+$$
+\exists S\in\{S_A,S_B\},\qquad
+\Pr_S\!\left(\left|T-m_S(x)\right|\geq \frac{|x|}{2}\right)\geq \frac12.
+$$
+
+Pour $x\ne 0$, augmenter la taille de l’échantillon ne suffit donc pas à garantir une estimation précise dans les deux modèles. Des données d’intervention ou des hypothèses excluant l’un des modèles peuvent lever cette ambiguïté. [Énoncés et preuves](TST/CausalIdentification.lean)
 
 ## Reproduire la vérification
 
