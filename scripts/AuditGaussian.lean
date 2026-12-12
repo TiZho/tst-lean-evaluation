@@ -21,6 +21,9 @@ import TST.Sequential
 import TST.Adaptive
 import TST.RobustDecision
 import TST.Transport
+import TST.JKO
+import TST.FiniteJKO
+import TST.AtomicJKO
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -236,6 +239,26 @@ run_cmd do
       ``TST.Transport.wasserstein_dirac, ``TST.Transport.transformed_posDef,
       ``TST.Transport.quad_transformed, ``TST.Transport.squared_coordinates,
       ``TST.Transport.distance_coordinates,
+      ``TST.JKO.dissipation, ``TST.JKO.cumulative,
+      ``TST.JKO.transport_budget,
+      ``TST.FiniteJKO.compact_simplex, ``TST.FiniteJKO.convex_simplex,
+      ``TST.FiniteJKO.row_mem, ``TST.FiniteJKO.independent,
+      ``TST.FiniteJKO.continuous_row, ``TST.FiniteJKO.compact_plans,
+      ``TST.FiniteJKO.compact_couplings, ``TST.FiniteJKO.continuous_expense,
+      ``TST.FiniteJKO.optimal_plan, ``TST.FiniteJKO.convex_transport,
+      ``TST.FiniteJKO.continuous_kl, ``TST.FiniteJKO.strict_kl,
+      ``TST.FiniteJKO.strict_objective, ``TST.FiniteJKO.exists_step,
+      ``TST.FiniteJKO.unique_step,
+      ``TST.FiniteJKO.atom_mass, ``TST.FiniteJKO.total_mass,
+      ``TST.FiniteJKO.probability, ``TST.FiniteJKO.atoms_injective,
+      ``TST.FiniteJKO.supported, ``TST.FiniteJKO.represent,
+      ``TST.FiniteJKO.fst_atoms, ``TST.FiniteJKO.snd_atoms,
+      ``TST.FiniteJKO.col_mem, ``TST.FiniteJKO.absolute_continuity,
+      ``TST.FiniteJKO.atomic_kl, ``TST.FiniteJKO.coupling_plan,
+      ``TST.FiniteJKO.matrixCost_nonneg, ``TST.FiniteJKO.plan_cost,
+      ``TST.FiniteJKO.atomic_transport, ``TST.FiniteJKO.transport_nonneg,
+      ``TST.FiniteJKO.objective_nonneg, ``TST.FiniteJKO.atomic_objective,
+      ``TST.FiniteJKO.unique_atomic_step,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

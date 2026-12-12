@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 41 couvrent 138 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 42 couvrent 140 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -657,6 +657,23 @@ $$
 L’application de $B$ puis de son inverse aux couplages donne les deux inégalités sans supposer que l’infimum est atteint.
 
 [Énoncés et preuves du lot 41](TST/Transport.lean)
+
+## Lot 42
+
+**Proposition 22.3 — Dissipation dès que le minimum existe (p. 84).** Pour un pas constant $h>0$, le schéma de Jordan–Kinderlehrer–Otto (JKO) choisit une loi $q_{k+1}$ qui minimise la somme de la divergence KL à la référence $p$ et du coût de déplacement depuis $q_k$ divisé par $2h$. La loi courante est une candidate admissible dont le coût de déplacement est nul. En la prenant comme terme de comparaison à chaque pas, Lean démontre
+
+$$
+D_{\mathrm{KL}}(q_n\Vert p)+
+\sum_{k=0}^{n-1}\frac{W_{2,G}^2(q_{k+1},q_k)}{2h}
+\leq D_{\mathrm{KL}}(q_0\Vert p).
+$$
+
+Si la divergence initiale est finie, elle borne donc la dépense cumulée de transport. Cette inégalité ne fixe aucune vitesse de convergence. [Dissipation et somme sur les pas](TST/JKO.lean)
+
+**Théorème 22.4 — Existence et unicité sur un support fini fixé (p. 84).** On fixe des points distincts, une matrice $G$ symétrique définie positive et une loi de référence qui donne une masse strictement positive à chaque point. Toute loi courante sur ce support admet une unique loi minimisante au pas suivant, même si certaines de ses masses sont nulles.
+
+- [Problème sur le simplexe](TST/FiniteJKO.lean). La compacité des matrices de couplage et la continuité de la fonction objectif donnent l’existence. Le mélange de couplages prouve la convexité du coût optimal. La stricte convexité de la divergence KL entraîne l’unicité de la loi, sans assurer celle du couplage.
+- [Équivalence avec les mesures](TST/AtomicJKO.lean). Lean représente tout couplage des lois à support fini par une matrice et vérifie les deux marginales. Il démontre que les sommes finies donnent exactement la divergence KL et le coût pondéré du lot 41. Le théorème `unique_atomic_step` établit ainsi l’unicité pour la fonction objectif de la proposition 22.3 restreinte à ces lois.
 
 ## Reproduire la vérification
 

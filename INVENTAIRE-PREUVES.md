@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 41 couvrent 138 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 42 couvrent 140 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -702,8 +702,8 @@ Déclarer la mobilité et le coût de déplacement. Traiter séparément le supp
 
 **S21 · Pas variationnel et budget de déplacement** (T + R, § 22.2, p. 84)
 
-- Proposition **22.3** — Dissipation dès que le minimum existe (p. 84).
-- Théorème **22.4** — Existence et unicité sur un support fini fixé (p. 84).
+- Proposition **22.3** — Dissipation dès que le minimum existe (p. 84). **Vérifié.** À pas constant, la divergence KL finale et la somme des coûts de déplacement pondérés sont ensemble bornées par la divergence initiale. [Preuve Lean](TST/JKO.lean). [Lot 42](README.md#lot-42).
+- Théorème **22.4** — Existence et unicité sur un support fini fixé (p. 84). **Vérifié.** Pour une référence strictement positive et un pas positif, le minimiseur sur le simplexe existe et la loi obtenue est unique. [Simplexe](TST/FiniteJKO.lean) · [Identification avec les mesures](TST/AtomicJKO.lean). [Lot 42](README.md#lot-42).
 
 **S22 · Géométrie de continuité et dissipation relative** (R + T, § 22.3, p. 84)
 

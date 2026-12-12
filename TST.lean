@@ -100,3 +100,6 @@ public import TST.Sequential
 public import TST.Adaptive
 public import TST.RobustDecision
 public import TST.Transport
+public import TST.JKO
+public import TST.FiniteJKO
+public import TST.AtomicJKO
