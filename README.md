@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 27 couvrent 120 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 28 couvrent 121 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -398,6 +398,26 @@ $$
 $$
 
 Ici $\tau_q=-\nabla\log q$ est le champ de tension de la loi de densité $q$. La preuve part de l’équation faible du théorème 16.2. Elle suppose une densité spatialement $C^2$, une dérivée temporelle continue en espace, la dérivation sous les intégrales des tests lisses à support compact et la finitude locale en temps de la divergence KL. Une majoration intégrable permet de dériver l’entropie sous l’intégrale. L’intégrabilité des produits intervenant dans les deux intégrations par parties élimine le flux de bord. Le courant stationnaire associé à la partie antisymétrique $J$ peut être non nul et sa contribution intégrée à la dérivée de l’entropie vaut zéro. [Passage de l’équation faible aux densités](TST/LangevinDensity.lean) · [Calcul de la dissipation](TST/RelativeDissipation.lean)
+
+## Lot 28
+
+**Proposition 16.7 — Composition et borne d’événement (p. 63).** Pour deux lois jointes de divergence KL finie, lorsque $Y$ prend ses valeurs dans un espace borélien standard, Lean vérifie la décomposition
+
+$$
+D_{\mathrm{KL}}(Q_{XY}\Vert P_{XY})
+= D_{\mathrm{KL}}(Q_X\Vert P_X)
++ \mathbb E_{Q_X}\!\left[D_{\mathrm{KL}}(Q_{Y\mid X}\Vert P_{Y\mid X})\right].
+$$
+
+La divergence conditionnelle est finie presque partout et intégrable sous $Q_X$. La preuve traite aussi les lois données directement par une marginale et un noyau de Markov lorsque $X$ est dénombrable ou que la tribu de $Y$ est dénombrablement engendrée.
+
+Pour tout événement mesurable $E$, Lean démontre l’inégalité de Pinsker avec le logarithme naturel
+
+$$
+|Q(E)-P(E)|\leq \sqrt{D_{\mathrm{KL}}(Q\Vert P)/2}.
+$$
+
+La preuve applique le lemme de Hoeffding à l’indicatrice de $E$ et couvre les probabilités zéro et un. La forme $2(Q(E)-P(E))^2\leq D_{\mathrm{KL}}(Q\Vert P)$ reste valable lorsque la divergence est infinie. Pour un événement portant sur toute une trajectoire, la borne utilise les lois de trajectoires. [Énoncés et preuves](TST/RelativeComposition.lean)
 
 ## Reproduire la vérification
 

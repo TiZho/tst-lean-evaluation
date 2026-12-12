@@ -7,6 +7,7 @@ import TST.LangevinCompensation
 import TST.LangevinMoments
 import TST.GibbsStationary
 import TST.LangevinDensity
+import TST.RelativeComposition
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -123,6 +124,9 @@ run_cmd do
       ``TST.RelativeDissipation.entropy_production, ``TST.RelativeDissipation.fixed_reference_dissipation,
       ``TST.RelativeDissipation.generator_current_adjoint, ``TST.RelativeDissipation.forward_density_velocity,
       ``TST.RelativeDissipation.weak_flow_dissipation,
+      ``TST.RelativeDissipation.conditional_chain, ``TST.RelativeDissipation.joint_chain,
+      ``TST.RelativeDissipation.joint_chain_real, ``TST.RelativeDissipation.event_bound,
+      ``TST.RelativeDissipation.event_bound_extended,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
