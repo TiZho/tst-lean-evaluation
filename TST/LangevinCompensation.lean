@@ -12,7 +12,7 @@ open scoped NNReal Topology RealInnerProductSpace Matrix.Norms.L2Operator
 
 variable {d n : ℕ}
 
-private theorem expand_linear {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem expand_linear {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (l : Space d →L[ℝ] F) (v : Space d) :
     l v = ∑ i, v i • l (coord i) := by
   have e : ∑ i, v i • coord i = v := by

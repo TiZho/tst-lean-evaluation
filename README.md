@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 29 couvrent 122 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 30 couvrent 123 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -431,6 +431,20 @@ $$
 La diffusion est donnée par son problème de martingale. Pour toute fonction test $f$ de classe $C^2$ telle que $f'(a)=0$, le processus $f(X_t)$ compensé par l’intégrale du générateur $Lf=r(\varepsilon f''-V'f')$ jusqu’à $t\wedge\tau_b$ est une martingale. Cette formulation suppose une réalisation continue adaptée qui reste en $b$ après sa première visite. Lean vérifie que la double intégrale définit une fonction $u$ satisfaisant $Lu=-1$, $u'(a)=0$ et $u(b)=0$ lorsque $a<b$. L’identité aux temps tronqués donne la finitude de l’espérance par convergence monotone. La convergence dominée annule ensuite le terme résiduel. Le cas $a=b$ donne un temps nul.
 
 À potentiel, intervalle, point initial et $\varepsilon$ fixés, multiplier $r$ par $k>0$ divise le temps moyen par $k$. Pour un potentiel constant, la formule se réduit à $((b-a)^2-(x-a)^2)/(2r\varepsilon)$. [Énoncés et preuves](TST/FirstPassage.lean)
+
+## Lot 30
+
+**Proposition 16.9 — Existence d’un potentiel d’un champ (p. 64).** Soit $v$ un champ de classe $C^1$ sur un ouvert simplement connexe $U\subseteq\mathbb R^d$. Lean démontre l’équivalence
+
+$$
+\exists H,\ \nabla H=v\text{ sur }U
+\quad\Longleftrightarrow\quad
+\forall x\in U,\ \forall i,j,\quad \partial_j v_i(x)=\partial_i v_j(x).
+$$
+
+La nécessité découle de la symétrie des dérivées secondes. Pour la réciproque, le lemme de Poincaré donne l’additivité des intégrales sur les segments de chaque boule contenue dans $U$. On subdivise un chemin continu en morceaux contenus dans ces boules et on additionne les variations locales. Une subdivision de l’homotopie en rectangles montre que les contributions intérieures s’annulent. La simple connexité garantit donc que la somme entre deux points est indépendante du chemin. Depuis un point de base fixé, elle définit un potentiel sur tout $U$, même lorsque $U$ n’est pas convexe. [Preuve de l’invariance par homotopie](TST/PathIncrements.lean)
+
+Deux potentiels du même champ diffèrent d’une constante sur $U$. L’existence d’un potentiel ne suffit pas pour normaliser le poids de Gibbs. Sur $\mathbb R$, le champ $v(x)=-x$ a pour potentiel $H(x)=-x^2/2$, et $e^{-H(x)}\geq 1$ partout. Lean démontre que ce poids n’est pas intégrable. [Énoncés et preuves](TST/FieldPotential.lean)
 
 ## Reproduire la vérification
 

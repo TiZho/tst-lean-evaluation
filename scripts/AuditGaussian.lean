@@ -9,6 +9,7 @@ import TST.GibbsStationary
 import TST.LangevinDensity
 import TST.RelativeComposition
 import TST.FirstPassage
+import TST.FieldPotential
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -137,6 +138,11 @@ run_cmd do
       ``TST.FirstPassage.ReflectedDiffusion.passage_bound,
       ``TST.FirstPassage.ReflectedDiffusion.expected_passage,
       ``TST.FirstPassage.ReflectedDiffusion.mobility_scaling,
+      ``TST.Langevin.expand_linear,
+      ``TST.PathIncrements.exists_track, ``TST.PathIncrements.homotopy_invariant,
+      ``TST.PathIncrements.exists_potential, ``TST.FieldPotential.exists_primitive,
+      ``TST.FieldPotential.gradient_iff_cross_partials, ``TST.FieldPotential.unique_mod_constant,
+      ``TST.FieldPotential.negative_quadratic,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
