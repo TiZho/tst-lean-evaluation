@@ -87,3 +87,4 @@ public import TST.LangevinBackward
 public import TST.Wasserstein
 public import TST.LangevinDensity
 public import TST.RelativeComposition
+public import TST.FirstPassage

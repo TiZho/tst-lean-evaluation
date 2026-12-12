@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 28 couvrent 121 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 29 couvrent 122 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -555,7 +555,7 @@ Déclarer le domaine, les conditions au bord et la régularité des densités. L
 
 **S18 · Paysages multi-puits et premier passage** (R + T, § 16.4, p. 63)
 
-- Théorème **16.8** — Passage unidimensionnel avec frontière déclarée (p. 63).
+- Théorème **16.8** — Passage unidimensionnel avec frontière déclarée (p. 63). **Vérifié.** Pour une solution du problème de martingale avec réflexion en $a$ et absorption en $b$, le premier passage en $b$ est presque sûrement fini et intégrable. Sa moyenne est donnée par la double intégrale du manuscrit. [Lot 29](README.md#lot-29) · [Énoncé Lean](TST/FirstPassage.lean).
 
 **S19 · Champ appris, intégrabilité et score matching** (R + T, § 16.5, p. 64)
 

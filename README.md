@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 28 couvrent 121 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 29 couvrent 122 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -418,6 +418,19 @@ $$
 $$
 
 La preuve applique le lemme de Hoeffding à l’indicatrice de $E$ et couvre les probabilités zéro et un. La forme $2(Q(E)-P(E))^2\leq D_{\mathrm{KL}}(Q\Vert P)$ reste valable lorsque la divergence est infinie. Pour un événement portant sur toute une trajectoire, la borne utilise les lois de trajectoires. [Énoncés et preuves](TST/RelativeComposition.lean)
+
+## Lot 29
+
+**Théorème 16.8 — Passage unidimensionnel avec frontière déclarée (p. 63).** Sur $[a,b]$, on considère une diffusion de dérive $-rV'$ et de variance infinitésimale $2r\varepsilon$, réfléchie en $a$ et absorbée en $b$. Pour $V\in C^2([a,b])$, $r,\varepsilon>0$ et $x\in[a,b]$, Lean démontre que le premier passage en $b$ est presque sûrement fini, intégrable et de moyenne
+
+$$
+\mathbb E_x[\tau_b]=\frac{1}{r\varepsilon}\int_x^b e^{V(y)/\varepsilon}
+\left(\int_a^y e^{-V(z)/\varepsilon}\,dz\right)dy.
+$$
+
+La diffusion est donnée par son problème de martingale. Pour toute fonction test $f$ de classe $C^2$ telle que $f'(a)=0$, le processus $f(X_t)$ compensé par l’intégrale du générateur $Lf=r(\varepsilon f''-V'f')$ jusqu’à $t\wedge\tau_b$ est une martingale. Cette formulation suppose une réalisation continue adaptée qui reste en $b$ après sa première visite. Lean vérifie que la double intégrale définit une fonction $u$ satisfaisant $Lu=-1$, $u'(a)=0$ et $u(b)=0$ lorsque $a<b$. L’identité aux temps tronqués donne la finitude de l’espérance par convergence monotone. La convergence dominée annule ensuite le terme résiduel. Le cas $a=b$ donne un temps nul.
+
+À potentiel, intervalle, point initial et $\varepsilon$ fixés, multiplier $r$ par $k>0$ divise le temps moyen par $k$. Pour un potentiel constant, la formule se réduit à $((b-a)^2-(x-a)^2)/(2r\varepsilon)$. [Énoncés et preuves](TST/FirstPassage.lean)
 
 ## Reproduire la vérification
 

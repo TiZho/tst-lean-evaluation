@@ -8,6 +8,7 @@ import TST.LangevinMoments
 import TST.GibbsStationary
 import TST.LangevinDensity
 import TST.RelativeComposition
+import TST.FirstPassage
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -127,6 +128,15 @@ run_cmd do
       ``TST.RelativeDissipation.conditional_chain, ``TST.RelativeDissipation.joint_chain,
       ``TST.RelativeDissipation.joint_chain_real, ``TST.RelativeDissipation.event_bound,
       ``TST.RelativeDissipation.event_bound_extended,
+      ``TST.FirstPassage.meanTime_nonneg, ``TST.FirstPassage.meanTime_right,
+      ``TST.FirstPassage.meanTime_poisson, ``TST.FirstPassage.meanTime_flat,
+      ``TST.FirstPassage.ReflectedDiffusion.reached, ``TST.FirstPassage.ReflectedDiffusion.stopping,
+      ``TST.FirstPassage.ReflectedDiffusion.passage_measurable,
+      ``TST.FirstPassage.ReflectedDiffusion.time_martingale,
+      ``TST.FirstPassage.ReflectedDiffusion.truncated_balance,
+      ``TST.FirstPassage.ReflectedDiffusion.passage_bound,
+      ``TST.FirstPassage.ReflectedDiffusion.expected_passage,
+      ``TST.FirstPassage.ReflectedDiffusion.mobility_scaling,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
