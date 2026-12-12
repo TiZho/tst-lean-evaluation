@@ -97,3 +97,4 @@ public import TST.CausalAdjustment
 public import TST.Experiment
 public import TST.Decision
 public import TST.Sequential
+public import TST.Adaptive

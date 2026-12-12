@@ -156,6 +156,26 @@ private theorem radius_tail {n : ℕ} (hn : 0 < n) (hab : a ≤ b) (hd : 0 < δ)
   rw [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr hab), eq,
     Real.exp_neg, Real.exp_log (by positivity), inv_div]
 
+/-- The same finite-sample bound applies to conditional cell samples
+and to prefixes of pre-generated observation streams. -/
+theorem concentration_of_sum {Ω ι : Type*} [MeasurableSpace Ω] {Q : Measure Ω}
+    [IsProbabilityMeasure Q] {s : Finset ι} {X : ι → Ω → ℝ} {μ : ℝ}
+    (sg : HasSubgaussianMGF (fun z => ∑ i ∈ s, (X i z - μ))
+      ((s.card : ℝ≥0) * (‖b - a‖₊ / 2) ^ 2) Q)
+    (hs : 0 < s.card) (hab : a ≤ b) (hd : 0 < δ) (hd' : δ < 1) :
+    1 - δ ≤ Q.real {z | |(∑ i ∈ s, X i z) / s.card - μ| ≤ radius a b δ s.card} := by
+  have hn : 0 < (s.card : ℝ) := by exact_mod_cast hs
+  have hr : 0 ≤ (s.card : ℝ) * radius a b δ s.card :=
+    mul_nonneg hn.le (mul_nonneg (sub_nonneg.mpr hab) (Real.sqrt_nonneg _))
+  apply (two_sided sg hr hd (radius_tail hs hab hd hd')).trans
+  refine measureReal_mono ?_
+  intro z hz
+  change |∑ i ∈ s, (X i z - μ)| ≤ _ at hz
+  rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul] at hz
+  change |(∑ i ∈ s, X i z) / (s.card : ℝ) - μ| ≤ _
+  rw [div_sub' hn.ne', abs_div, abs_of_pos hn, div_le_iff₀ hn, mul_comm _ (s.card : ℝ)]
+  exact hz
+
 /-- First bound of 17.3 on any non-null pattern with at least one hit.
 The zero-width case a = b is included. -/
 theorem concentration (hB : MeasurableSet B) (bounds : ∀ᵐ z ∂P, z.2 ∈ Icc a b)
@@ -169,19 +189,11 @@ theorem concentration (hB : MeasurableSet B) (bounds : ∀ᵐ z ∂P, z.2 ∈ Ic
     simp only [empirical, hz]
   rw [measureReal_congr e]
   have := cond_isProbabilityMeasure positive
-  have hn : 0 < (s.card : ℝ) := by exact_mod_cast hs
   obtain ⟨_, lo, hi⟩ := bounds.exists
   have hab := lo.trans hi
-  have hr : 0 ≤ (s.card : ℝ) * radius a b δ s.card :=
-    mul_nonneg hn.le (mul_nonneg (sub_nonneg.mpr hab) (Real.sqrt_nonneg _))
-  apply (two_sided (selected_sum bounds positive) hr hd (radius_tail hs hab hd hd')).trans
-  refine measureReal_mono ?_
-  intro z hz
-  change |∑ i ∈ s, ((z i).2 - mean P B)| ≤ _ at hz
-  rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul] at hz
-  change |(∑ i ∈ s, (z i).2) / (s.card : ℝ) - mean P B| ≤ _
-  rw [div_sub' hn.ne', abs_div, abs_of_pos hn, div_le_iff₀ hn, mul_comm _ (s.card : ℝ)]
-  exact hz
+  simpa only [estimate] using concentration_of_sum (s := s) (μ := mean P B)
+    (Q := (iid P N)[|pattern B s]) (X := fun i z => (z i).2)
+    (selected_sum bounds positive) hs hab hd hd'
 
 /-- A specified version of the conditional mean of Y given X.
 The equality is only almost sure, even when the version is continuous. -/

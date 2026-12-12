@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 38 couvrent 132 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 39 couvrent 134 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -588,6 +588,23 @@ Lean prouve que cette valeur est une borne inférieure du coût de toute politiq
 **Exemple 21.6 — L’attente consomme la possibilité d’agir.** Le réservoir gagne une unité par pas, avec une limite de 3. Les deux actions disponibles sont attendre et mesurer parfaitement sans compenser l’arrivée d’eau. Si la croyance attribue une probabilité strictement positive au niveau 3, les deux actions sont exclues. Depuis le niveau 2 connu, un pas est possible, mais aucune politique ne reste sûre pendant deux pas.
 
 [Énoncés et preuves du lot 38](TST/Sequential.lean)
+
+## Lot 39
+
+**Théorème 21.7 — Une borne uniforme élémentaire (p. 81).** Pour $K$ options fixes et $0<\delta<1$, Lean construit un événement de probabilité au moins $1-\delta$ sur lequel, simultanément pour toute option $i$ et tout $n\geq 1$,
+
+$$
+\left|\overline Y_{i,n}-\mu_i\right|\leq
+(b-a)\sqrt{\frac{\log(K\pi^2 n^2/(3\delta))}{2n}}.
+$$
+
+La preuve utilise des observations indépendantes **au sein de chaque option**, bornées presque sûrement dans $[a,b]$ et de moyenne constante $\mu_i$. Elle s’applique donc aux suites i.i.d. du manuscrit. Elle autorise aussi des lois différentes de même moyenne et une dépendance entre options. Pour chaque couple $(i,n)$, la [borne de Hoeffding](TST/CellMean.lean) donne une probabilité d’échec d’au plus $6\delta/(K\pi^2 n^2)$. En sommant sur tous les préfixes et toutes les options, on obtient $\delta$.
+
+Le même événement couvre les nombres d’observations choisis au fil de l’expérience et à tout instant d’arrêt fini. Le calcul porte toujours sur les $n$ premières observations de la suite fixée pour l’option. On peut intersecter les intervalles avec $[a,b]$. Une option jamais observée conserve cet intervalle entier.
+
+**Corollaire 21.8 — Élimination sans perdre un minimum (p. 81).** À chaque tour, on peut retirer une option $i$ si sa borne inférieure $L_i$ dépasse strictement la plus petite borne supérieure parmi les options actives. Lean montre alors qu’une option active a une moyenne strictement inférieure à $\mu_i$. Sur l’événement précédent, toutes les options initialement optimales restent présentes à chaque tour, y compris en cas d’égalité des moyennes.
+
+[Énoncés et preuves du lot 39](TST/Adaptive.lean)
 
 ## Reproduire la vérification
 

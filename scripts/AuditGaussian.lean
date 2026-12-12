@@ -18,6 +18,7 @@ import TST.CausalAdjustment
 import TST.Experiment
 import TST.Decision
 import TST.Sequential
+import TST.Adaptive
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -163,6 +164,7 @@ run_cmd do
       ``TST.CausalIdentification.sample_equivalence, ``TST.CausalIdentification.estimator_lower_bound,
       ``TST.CellMean.mem_pattern, ``TST.CellMean.selection_ae,
       ``TST.CellMean.conditional_product, ``TST.CellMean.selected_sum,
+      ``TST.CellMean.concentration_of_sum,
       ``TST.CellMean.concentration, ``TST.CellMean.mean_of_regression,
       ``TST.CellMean.bias, ``TST.CellMean.joint_confidence,
       ``TST.LagIdentification.propagated_lp, ``TST.DiscreteLag.cross_eq_moment,
@@ -205,6 +207,13 @@ run_cmd do
       ``TST.Sequential.Reservoir.perfect, ``TST.Sequential.Reservoir.overflow,
       ``TST.Sequential.Reservoir.wait_or_measure, ``TST.Sequential.Reservoir.full,
       ``TST.Sequential.Reservoir.one_step_only,
+      ``TST.Adaptive.budget_sum, ``TST.Adaptive.budget_lt_one,
+      ``TST.Adaptive.radius_eq, ``TST.Adaptive.mean_bounds,
+      ``TST.Adaptive.prefix_bound, ``TST.Adaptive.failure_measurable,
+      ``TST.Adaptive.failure_le, ``TST.Adaptive.stream_failure_le,
+      ``TST.Adaptive.uniform, ``TST.Adaptive.adaptive_intervals,
+      ``TST.Adaptive.eliminate, ``TST.Adaptive.retain_minimizers,
+      ``TST.Adaptive.safe_elimination,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
