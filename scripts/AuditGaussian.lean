@@ -13,6 +13,7 @@ import TST.FieldPotential
 import TST.ScoreMatching
 import TST.CausalIdentification
 import TST.CellMean
+import TST.DiscreteLag
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -160,6 +161,10 @@ run_cmd do
       ``TST.CellMean.conditional_product, ``TST.CellMean.selected_sum,
       ``TST.CellMean.concentration, ``TST.CellMean.mean_of_regression,
       ``TST.CellMean.bias, ``TST.CellMean.joint_confidence,
+      ``TST.LagIdentification.propagated_lp, ``TST.DiscreteLag.cross_eq_moment,
+      ``TST.DiscreteLag.residual_moment, ``TST.DiscreteLag.lag_decomposition,
+      ``TST.DiscreteLag.reconstruct, ``TST.DiscreteLag.stationary_identification,
+      ``TST.DiscreteLag.risk_gap, ``TST.DiscreteLag.best_linear_predictor,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

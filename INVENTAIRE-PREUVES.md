@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 33 couvrent 126 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 34 couvrent 127 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -577,7 +577,7 @@ Préciser l’information d’observation, la loi d’échantillonnage et les hy
 
 **I11 · Prédictivité temporelle et dynamique identifiée** (D + R, § 17.3, p. 67)
 
-- Proposition **17.4** — Covariance retardée en modèle linéaire discret (p. 67).
+- Proposition **17.4** — Covariance retardée en modèle linéaire discret (p. 67). **Vérifié.** Sous orthogonalité du résidu à l’état présent et pour une covariance définie positive, $C_1=A_d\Sigma$ et $A_d=C_1\Sigma^{-1}$. Lean établit aussi l’unicité du meilleur prédicteur linéaire à un pas pour l’erreur quadratique moyenne. [Lot 34](README.md#lot-34) · [Énoncés Lean](TST/DiscreteLag.lean).
 - Définition **17.5** — Apport prédictif dirigé (p. 67).
 
 **I12 · Effets d’action, ajustement et décision** (T + C, § 17.4, p. 67)

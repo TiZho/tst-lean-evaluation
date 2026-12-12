@@ -38,7 +38,7 @@ private theorem weighted (F : M) (X Y : ι → Ω → ℝ)
     covariance_smul_left]
 
 omit [DecidableEq ι] [IsProbabilityMeasure P] in
-private theorem propagated_lp (F : M) (X : ι → Ω → ℝ)
+theorem propagated_lp (F : M) (X : ι → Ω → ℝ)
     (hx : ∀ i, MemLp (X i) 2 P) (i : ι) : MemLp (propagate F X i) 2 P :=
   memLp_finsetSum' _ fun j _ => (hx j).const_smul (F i j)
 

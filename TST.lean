@@ -92,3 +92,4 @@ public import TST.FieldPotential
 public import TST.ScoreMatching
 public import TST.CausalIdentification
 public import TST.CellMean
+public import TST.DiscreteLag

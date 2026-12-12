@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 33 couvrent 126 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 34 couvrent 127 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -496,6 +496,24 @@ $$
 La preuve représente l’échantillon par la loi produit des couples. Elle établit que le conditionnement par toutes les indicatrices conserve l’indépendance et donne à chaque couple retenu la loi conditionnée par $X\in B$. Le lemme de Hoeffding et les deux bornes de queue donnent le rayon $r_B$, y compris lorsque $a=b$.
 
 Si une version $m$ de la moyenne conditionnelle est $L_m$-lipschitzienne sur $B\cup\{x_*\}$ et si chaque point de $B$ est à distance au plus $h$ de $x_*$, alors $|m_B-m(x_*)|\leq L_m h$. Lean vérifie que **sur le même événement**, $|\hat m_B-m(x_*)|\leq r_B+L_m h$. La garantie porte sur la moyenne. Elle ne fournit pas d’intervalle de prédiction pour une nouvelle réponse et ne s’applique pas à une cellule vide. [Énoncés et preuves](TST/CellMean.lean)
+
+## Lot 34
+
+**Proposition 17.4 — Covariance retardée en modèle linéaire discret (p. 67).** Soit un processus centré de second moment fini, avec $X_{k+1}=A_d X_k+e_k$ presque sûrement. La covariance retardée $C_1$ place l’état futur en ligne et l’état présent en colonne. Lean établit d’abord l’identité à un pas
+
+$$
+\mathbb E[X_{k+1}X_k^\top]=A_d\,\mathbb E[X_kX_k^\top]+\mathbb E[e_kX_k^\top].
+$$
+
+La preuve utilise seulement la constance de $\Sigma=\mathbb E[X_kX_k^\top]$ au cours du temps pour la partie stationnaire. Si $\mathbb E[e_kX_k^\top]=0$ et $\Sigma\succ0$, Lean démontre à tout instant $C_1=A_d\Sigma$ et **$A_d=C_1\Sigma^{-1}$**. L’orthogonalité du résidu à l’état présent suffit, même si les deux variables sont dépendantes.
+
+**Portée prédictive.** Pour deux états centrés $X,Y$ de second moment fini, posons $A=\mathbb E[YX^\top]\Sigma^{-1}$ avec $\Sigma=\mathbb E[XX^\top]\succ0$. Sans supposer de dynamique structurelle, Lean établit, pour toute matrice $B$ et pour $R(B)=\mathbb E\|Y-BX\|^2$,
+
+$$
+R(B)=R(A)+\operatorname{tr}\!\left((B-A)\Sigma(B-A)^\top\right).
+$$
+
+Le terme supplémentaire est strictement positif dès que $B\ne A$. La matrice $A$ est donc l’unique prédicteur linéaire optimal pour cette erreur. Ce critère ne permet à lui seul de conclure ni au caractère markovien du processus observé, ni à un effet causal. [Énoncés et preuves](TST/DiscreteLag.lean)
 
 ## Reproduire la vérification
 
