@@ -15,6 +15,7 @@ import TST.CausalIdentification
 import TST.CellMean
 import TST.DiscreteLag
 import TST.CausalAdjustment
+import TST.Experiment
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -170,6 +171,17 @@ run_cmd do
       ``TST.CausalAdjustment.conditional_identification, ``TST.CausalAdjustment.population_law,
       ``TST.CausalAdjustment.identified_by_observations, ``TST.CausalAdjustment.conditional_mean,
       ``TST.CausalAdjustment.adjustment_formula, ``TST.CausalAdjustment.average_effect,
+      ``TST.Experiment.gibbs, ``TST.Experiment.joint_nonneg,
+      ``TST.Experiment.predictive_nonneg, ``TST.Experiment.posterior_nonneg,
+      ``TST.Experiment.predictive_sum, ``TST.Experiment.posterior_sum,
+      ``TST.Experiment.posterior_support, ``TST.Experiment.bayes,
+      ``TST.Experiment.posterior_average, ``TST.Experiment.information_support,
+      ``TST.Experiment.information_likelihood, ``TST.Experiment.information_entropy,
+      ``TST.Experiment.posterior_gibbs, ``TST.Experiment.information_nonneg,
+      ``TST.Experiment.information_zero_iff_posterior, ``TST.Experiment.information_zero_iff,
+      ``TST.Experiment.expected_entropy, ``TST.Experiment.surprise_entropy,
+      ``TST.Experiment.follow_joint, ``TST.Experiment.follow_predictive,
+      ``TST.Experiment.follow_posterior, ``TST.Experiment.information_chain,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

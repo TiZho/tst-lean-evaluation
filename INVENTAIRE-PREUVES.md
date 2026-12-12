@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 35 couvrent 128 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 36 couvrent 129 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -668,7 +668,7 @@ Déclarer la loi ou l’ensemble d’incertitude, le coût d’observation et l�
 
 **I13 · Gain d’information d’une expérience** (D + R, § 21.1, p. 78)
 
-- Proposition **21.1** — Information attendue et ambiguïté (p. 78).
+- Proposition **21.1** — Information attendue et ambiguïté (p. 78). **Vérifié.** Pour une expérience finie, la divergence KL moyenne entre loi a posteriori et loi initiale est égale à l’espérance de $\log(p(y\mid m)/p(y))$ et à la réduction moyenne d’entropie. Elle est non négative et s’annule exactement en cas d’indépendance. Lean traite aussi l’exemple binaire et deux expériences adaptatives successives. [Lot 36](README.md#lot-36) · [Énoncés Lean](TST/Experiment.lean).
 
 **I14 · Équivalence décisionnelle et valeur d’observation** (D + R, § 21.2, p. 79)
 

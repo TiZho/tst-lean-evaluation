@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 35 couvrent 128 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 36 couvrent 129 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -530,6 +530,25 @@ Si les hypothèses valent aussi pour $b$, l’effet moyen $\mathbb E[Y(a)-Y(b)]$
 **Lien avec le lot 32.** Deux modèles qui satisfont ces hypothèses pour la même action et reproduisent la même loi observée de $(Z,A,Y)$ donnent la même loi de $Y(a)$. Cette conclusion laisse ouverte la justification des hypothèses causales dans chaque application.
 
 La preuve utilise les lois conditionnelles régulières de mathlib. Elle suppose que l’espace des réalisations et celui des actions sont des espaces boréliens standards, ce qui couvre les actions discrètes usuelles. L’espace des contextes est mesurable et peut être continu. [Énoncés et preuves](TST/CausalAdjustment.lean)
+
+## Lot 36
+
+**Proposition 21.1 — Information attendue et ambiguïté (p. 78).** Une expérience finie associe à chaque modèle $m$ une loi d’observation $p(y\mid m)$. À partir de la loi initiale $\pi$, Lean construit la loi prédictive $p(y)$ et la loi a posteriori $\pi_y$ par la règle de Bayes. Pour des logarithmes naturels, le gain d’information attendu vérifie
+
+$$
+\begin{aligned}
+\mathcal I
+&=\sum_{y:p(y)>0} p(y)D_{\rm KL}(\pi_y\Vert\pi)\\
+&=\sum_{m,y}\pi(m)p(y\mid m)\log\frac{p(y\mid m)}{p(y)}\\
+&=H(\pi)-\sum_y p(y)H(\pi_y)\geq 0.
+\end{aligned}
+$$
+
+Le gain est nul exactement lorsque le modèle et l’observation sont indépendants. Cela équivaut à retrouver la loi initiale après chaque observation de probabilité positive. Les modèles de probabilité initiale nulle gardent une probabilité nulle. Pour une observation impossible, le code utilise le vecteur nul et démontre que sa contribution à la somme est nulle.
+
+**Une observation peut augmenter l’ambiguïté.** Dans l’exemple du manuscrit, les deux modèles ont pour probabilités initiales $9/10$ et $1/10$. Ils donnent respectivement à l’observation $y=1$ les probabilités $1/9$ et $1$. Lean vérifie que $p(1)=1/5$ et que cette observation rend les deux modèles équiprobables. L’entropie augmente strictement pour cette observation. En moyenne sur toutes les observations, elle diminue strictement.
+
+**Deux expériences successives.** Lorsque la seconde expérience dépend de la première observation et utilise la loi a posteriori correspondante, Lean démontre que le gain total est la somme du premier gain et de l’espérance des gains de la seconde expérience. [Énoncés et preuves](TST/Experiment.lean)
 
 ## Reproduire la vérification
 
