@@ -10,6 +10,7 @@ import TST.LangevinDensity
 import TST.RelativeComposition
 import TST.FirstPassage
 import TST.FieldPotential
+import TST.ScoreMatching
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -143,6 +144,11 @@ run_cmd do
       ``TST.PathIncrements.exists_potential, ``TST.FieldPotential.exists_primitive,
       ``TST.FieldPotential.gradient_iff_cross_partials, ``TST.FieldPotential.unique_mod_constant,
       ``TST.FieldPotential.negative_quadratic,
+      ``TST.ScoreMatching.tau_coordinate, ``TST.ScoreMatching.weighted_tension,
+      ``TST.ScoreMatching.flux_identity, ``TST.ScoreMatching.cross_term,
+      ``TST.ScoreMatching.matching_with_boundary, ``TST.ScoreMatching.score_matching,
+      ``TST.ScoreMatching.objective_bound, ``TST.ScoreMatching.gibbs_tension,
+      ``TST.ScoreMatching.div_gradient, ``TST.ScoreMatching.gradient_matching,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

@@ -89,3 +89,4 @@ public import TST.LangevinDensity
 public import TST.RelativeComposition
 public import TST.FirstPassage
 public import TST.FieldPotential
+public import TST.ScoreMatching

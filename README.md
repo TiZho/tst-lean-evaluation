@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 30 couvrent 123 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 31 couvrent 124 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -445,6 +445,22 @@ $$
 La nécessité découle de la symétrie des dérivées secondes. Pour la réciproque, le lemme de Poincaré donne l’additivité des intégrales sur les segments de chaque boule contenue dans $U$. On subdivise un chemin continu en morceaux contenus dans ces boules et on additionne les variations locales. Une subdivision de l’homotopie en rectangles montre que les contributions intérieures s’annulent. La simple connexité garantit donc que la somme entre deux points est indépendante du chemin. Depuis un point de base fixé, elle définit un potentiel sur tout $U$, même lorsque $U$ n’est pas convexe. [Preuve de l’invariance par homotopie](TST/PathIncrements.lean)
 
 Deux potentiels du même champ diffèrent d’une constante sur $U$. L’existence d’un potentiel ne suffit pas pour normaliser le poids de Gibbs. Sur $\mathbb R$, le champ $v(x)=-x$ a pour potentiel $H(x)=-x^2/2$, et $e^{-H(x)}\geq 1$ partout. Lean démontre que ce poids n’est pas intégrable. [Énoncés et preuves](TST/FieldPotential.lean)
+
+## Lot 31
+
+**Théorème 16.10 — Objectif de score matching en convention tensionnelle (p. 64).** Pour une densité de données $p$, le champ tensionnel est $\tau=-\nabla\log p$. Si $\int \nabla\cdot(pv)\,dx=0$, Lean établit
+
+$$
+\frac12\mathbb E_p\|v-\tau\|^2
+=\underbrace{\mathbb E_p\!\left[\frac12\|v\|^2-\nabla\cdot v\right]}_{J(v)}
++\underbrace{\frac12\mathbb E_p\|\tau\|^2}_{C}.
+$$
+
+La preuve utilise la loi de densité $p$ du lot 27. Elle suppose $p$ mesurable et non négative, $p$ et les composantes de $v$ différentiables presque partout au sens de Lebesgue, et les deux normes au carré et la divergence de $v$ intégrables sous la loi des données. La divergence de $pv$ doit être intégrable au sens de Lebesgue. La preuve traite aussi les zéros de $p$, où sa dérivée s’annule aux points de différentiabilité. Si le terme de bord est non nul, il faut ajouter $\int \nabla\cdot(pv)\,dx$ au membre de droite.
+
+Pour $v=\nabla H$, Lean identifie la divergence au laplacien de mathlib et obtient $J(\nabla H)=\mathbb E_p[\|\nabla H\|^2/2-\Delta H]$. Le facteur $Z^{-1}$ de $Z^{-1}e^{-H}$ disparaît du champ tensionnel pour tout $Z>0$. Le calcul de cet objectif ne requiert donc pas la constante de normalisation du modèle.
+
+Lorsque le terme de bord est nul, $J(v)\geq -C$, avec égalité exactement si $v=\tau$ presque partout sous la loi des données. Ce résultat porte sur l’espérance sous la loi réelle. Il ne garantit ni que la famille de modèles choisie atteigne cette borne, ni qu’un échantillon fini suffise pour retrouver le champ. [Énoncés et preuves](TST/ScoreMatching.lean)
 
 ## Reproduire la vérification
 

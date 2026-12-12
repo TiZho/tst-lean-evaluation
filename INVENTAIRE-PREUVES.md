@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 30 couvrent 123 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 31 couvrent 124 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -560,7 +560,7 @@ Déclarer le domaine, les conditions au bord et la régularité des densités. L
 **S19 · Champ appris, intégrabilité et score matching** (R + T, § 16.5, p. 64)
 
 - Proposition **16.9** — Existence d’un potentiel d’un champ (p. 64). **Vérifié.** Sur un ouvert simplement connexe, un champ $C^1$ est un gradient si et seulement si ses dérivées croisées sont égales partout. Unicité à une constante près et contre-exemple à l’intégrabilité de $e^{-H}$ sur $\mathbb R$. [Lot 30](README.md#lot-30) · [Énoncés Lean](TST/FieldPotential.lean) · [Invariance par homotopie](TST/PathIncrements.lean).
-- Théorème **16.10** — Objectif de score matching en convention tensionnelle (p. 64).
+- Théorème **16.10** — Objectif de score matching en convention tensionnelle (p. 64). **Vérifié.** Pour $\tau=-\nabla\log p$, l’erreur quadratique moyenne divisée par deux égale l’objectif de score matching à une constante près lorsque le terme de bord s’annule. Cas gradient avec laplacien, indépendance de la constante de normalisation et caractérisation du cas d’égalité. [Lot 31](README.md#lot-31) · [Énoncés Lean](TST/ScoreMatching.lean).
 
 ### 17. Identifier une relation, une dynamique ou un effet causal (p. 65–68)
 
