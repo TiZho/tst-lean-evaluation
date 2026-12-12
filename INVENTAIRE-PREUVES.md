@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 39 couvrent 134 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 40 couvrent 136 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -688,8 +688,8 @@ Déclarer la loi ou l’ensemble d’incertitude, le coût d’observation et l�
 
 **I17 · Identification ensembliste et valeur robuste** (D + R, § 21.5, p. 81)
 
-- Proposition **21.9** — Conservation de la vérité et décisions communes (p. 81).
-- Proposition **21.10** — Information pure et coût minimax (p. 82).
+- Proposition **21.9** — Conservation de la vérité et décisions communes (p. 81). **Vérifié.** Chaque mise à jour conserve le vrai modèle si les réponses respectent ses enveloppes déclarées. Toute action commune reste alors sûre pour lui. [Lot 40](README.md#lot-40) · [Énoncés Lean](TST/RobustDecision.lean).
+- Proposition **21.10** — Information pure et coût minimax (p. 82). **Vérifié.** Pour une expérience pure, le maximum des valeurs minimax après observation ne dépasse pas la valeur initiale. Lean caractérise aussi le gain strict pour des actions communes en nombre fini non nul. [Lot 40](README.md#lot-40) · [Énoncés Lean](TST/RobustDecision.lean).
 
 ### 22. Transport des lois et résolution distributionnelle (p. 83–86)
 

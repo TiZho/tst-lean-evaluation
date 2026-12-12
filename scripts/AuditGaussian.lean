@@ -19,6 +19,7 @@ import TST.Experiment
 import TST.Decision
 import TST.Sequential
 import TST.Adaptive
+import TST.RobustDecision
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -214,6 +215,18 @@ run_cmd do
       ``TST.Adaptive.uniform, ``TST.Adaptive.adaptive_intervals,
       ``TST.Adaptive.eliminate, ``TST.Adaptive.retain_minimizers,
       ``TST.Adaptive.safe_elimination,
+      ``TST.RobustDecision.mem_update, ``TST.RobustDecision.update_subset,
+      ``TST.RobustDecision.mem_remaining, ``TST.RobustDecision.decreasing,
+      ``TST.RobustDecision.inconsistent_iff, ``TST.RobustDecision.truth_and_safety,
+      ``TST.RobustDecision.common_grows, ``TST.RobustDecision.mem_branches,
+      ``TST.RobustDecision.branches_nonempty, ``TST.RobustDecision.finite_minimum,
+      ``TST.RobustDecision.minimax_attained, ``TST.RobustDecision.worst_mono,
+      ``TST.RobustDecision.minimax_mono, ``TST.RobustDecision.after_is_max,
+      ``TST.RobustDecision.pure_information_of_minima, ``TST.RobustDecision.pure_information,
+      ``TST.RobustDecision.history_minimax, ``TST.RobustDecision.minimax_lt_iff,
+      ``TST.RobustDecision.strict_gain_iff, ``TST.RobustDecision.no_gain_of_common_response,
+      ``TST.RobustDecision.minimax_congr, ``TST.RobustDecision.posterior_support,
+      ``TST.RobustDecision.informative_without_gain,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

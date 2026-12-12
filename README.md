@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 39 couvrent 134 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 40 couvrent 136 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -605,6 +605,28 @@ Le même événement couvre les nombres d’observations choisis au fil de l’e
 **Corollaire 21.8 — Élimination sans perdre un minimum (p. 81).** À chaque tour, on peut retirer une option $i$ si sa borne inférieure $L_i$ dépasse strictement la plus petite borne supérieure parmi les options actives. Lean montre alors qu’une option active a une moyenne strictement inférieure à $\mu_i$. Sur l’événement précédent, toutes les options initialement optimales restent présentes à chaque tour, y compris en cas d’égalité des moyennes.
 
 [Énoncés et preuves du lot 39](TST/Adaptive.lean)
+
+## Lot 40
+
+**Proposition 21.9 — Conservation de la vérité et décisions communes (p. 81).** Après chaque observation, on garde les modèles dont les réponses possibles, erreurs déclarées comprises, incluent la réponse observée. Lean vérifie que les ensembles successifs décroissent et qu’un modèle initial reste présent exactement tant qu’il est compatible avec toutes les observations reçues. Si le vrai modèle satisfait ces conditions, l’ensemble reste non vide et toute action sûre pour tous les modèles restants est sûre pour lui. L’existence d’une telle action reste à vérifier pour la tâche considérée.
+
+Une mise à jour vide signifie que chaque modèle initial a été contredit au moins une fois. À l’inverse, un ensemble non vide ne garantit pas à lui seul que le vrai modèle figure encore parmi les candidats.
+
+**Proposition 21.10 — Information pure et coût minimax (p. 82).** Pour les mêmes actions et les mêmes coûts avant et après observation, Lean démontre
+
+$$
+\max_{y:\mathcal M^+(e,y)\ne\varnothing} V_{\max}(\mathcal M^+(e,y))
+\leq V_{\max}(\mathcal M),\qquad
+V_{\max}(\mathcal M)=\min_a\max_{m\in\mathcal M} L(m,a).
+$$
+
+Le maximum est atteint même si les réponses possibles sont en nombre infini, car elles ne produisent qu’un nombre fini de sous-ensembles de modèles. Pour un ensemble fini non vide d’actions, Lean établit l’existence des minima. La preuve générale s’applique aussi à un ensemble quelconque d’actions lorsque ces minima existent.
+
+**Quand le gain est-il strict ?** Pour des actions communes en nombre fini non nul, chaque réponse possible doit permettre de choisir une action dont le coût est strictement inférieur à la valeur minimax initiale dans tous les modèles encore compatibles. Cette condition est nécessaire et suffisante. Une seule réponse compatible avec tous les modèles suffit donc à annuler le gain dans le pire cas.
+
+Dans l’exemple binaire du lot 36, la réponse $0$ identifie le modèle mais la réponse $1$ laisse les deux modèles possibles. Pour la tâche de classification du lot 37, Lean vérifie conjointement que l’information attendue est strictement positive et que les gains bayésien et minimax sont tous deux nuls.
+
+[Énoncés et preuves du lot 40](TST/RobustDecision.lean)
 
 ## Reproduire la vérification
 
