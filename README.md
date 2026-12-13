@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 45 couvrent 143 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 46 couvrent 144 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -733,6 +733,29 @@ $$
 $$
 
 Le lemme `euler_error` utilise la décroissance des champs de vitesse en fonction de leur argument et le théorème des accroissements finis. L’écart-type exact et son interpolation restent entre $s_0$ et $\sigma$. L’erreur sur la variance $|s_h(t)^2-s(t)^2|$ est donc majorée par $2\max(s_0,\sigma)$ fois la borne sur l’écart-type. Le théorème `uniform_limit` établit ces trois convergences uniformes sur $[0,+\infty[$ et `fixed_horizon` en déduit le corollaire du manuscrit.
+
+## Lot 46
+
+**Théorème 23.1 — Identités et métrique locale (p. 87).** On considère un alphabet fini et des probabilités $p_\theta(i)$ strictement positives, de somme un et de classe $C^3$ sur un ouvert de $\mathbb R^d$. Le score $s_\theta(i)=\nabla_\theta\log p_\theta(i)$ décrit ici la variation par rapport aux paramètres de la loi.
+
+Dans la [preuve Lean](TST/ParametricFisher.lean), deux dérivations de la normalisation donnent
+
+$$
+\mathbb E_\theta[s_\theta]=0,\qquad
+G(\theta)=\mathbb E_\theta[s_\theta s_\theta^\top]
+=-\mathbb E_\theta[\nabla^2_\theta\log p_\theta]\succeq 0.
+$$
+
+La matrice de Fisher peut être singulière. Le théorème `kernel` caractérise exactement les directions $v$ de son noyau. Elles vérifient $D_\theta p_\theta(i)v=0$ pour chaque issue $i$. Une telle variation est donc invisible au premier ordre.
+
+Le théorème `kl_expansion` relie cette matrice à la divergence KL sur l’alphabet fini. Pour $v\to 0$,
+
+$$
+D_{\mathrm{KL}}(p_\theta\Vert p_{\theta+v})
+=\tfrac12 v^\top G(\theta)v + O(\|v\|^3).
+$$
+
+Le lemme `cubic_remainder` déduit la borne du reste de la régularité $C^3$ en appliquant le [lemme de Taylor sur un segment](TST/Generator.lean). À paramètre fixé, la même constante convient à toutes les directions pour des déplacements suffisamment petits.
 
 ## Reproduire la vérification
 

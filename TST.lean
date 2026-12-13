@@ -106,3 +106,4 @@ public import TST.AtomicJKO
 public import TST.CurrentVariation
 public import TST.GaussianJKO
 public import TST.GaussianJKOLimit
+public import TST.ParametricFisher

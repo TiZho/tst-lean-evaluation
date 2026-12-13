@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 45 couvrent 143 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 46 couvrent 144 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -720,7 +720,7 @@ Fixer le modèle paramétrique et le canal d’observation. Les résultats diff�
 
 **S24 · Fisher paramétrique et expansion locale de KL** (T + R, § 23.1, p. 87)
 
-- Théorème **23.1** — Identités et métrique locale (p. 87).
+- Théorème **23.1** — Identités et métrique locale (p. 87). **Vérifié.** Sur un alphabet fini, pour une famille strictement positive de classe $C^3$, le score est centré et la matrice de Fisher est l’opposé de la Hessienne moyenne du logarithme des probabilités. Lean vérifie que la matrice est positive au sens large, caractérise son noyau et démontre le développement local de KL avec reste cubique. [Preuve Lean](TST/ParametricFisher.lean) · [Lot 46](README.md#lot-46).
 
 **S25 · Gradient naturel, invariance et discrétisation** (R + T, § 23.2, p. 88)
 

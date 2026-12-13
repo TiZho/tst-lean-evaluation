@@ -27,6 +27,7 @@ import TST.AtomicJKO
 import TST.CurrentVariation
 import TST.GaussianJKO
 import TST.GaussianJKOLimit
+import TST.ParametricFisher
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -289,6 +290,13 @@ run_cmd do
       ``TST.GaussianJKO.scales_bounds, ``TST.GaussianJKO.scaleApprox_bounds,
       ``TST.GaussianJKO.variance_error, ``TST.GaussianJKO.uniform_limit,
       ``TST.GaussianJKO.fixed_horizon,
+      ``TST.ParametricFisher.log_smooth, ``TST.ParametricFisher.score_eq,
+      ``TST.ParametricFisher.centered, ``TST.ParametricFisher.negative_hessian,
+      ``TST.ParametricFisher.metric_symm, ``TST.ParametricFisher.matrix_form,
+      ``TST.ParametricFisher.posSemidef, ``TST.ParametricFisher.kernel,
+      ``TST.ParametricFisher.cubic_remainder, ``TST.ParametricFisher.centered_gradient,
+      ``TST.ParametricFisher.fisher_entry, ``TST.ParametricFisher.hessian_entry,
+      ``TST.ParametricFisher.kl_expansion,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
