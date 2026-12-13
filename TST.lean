@@ -129,3 +129,4 @@ public import TST.CutCapacity
 public import TST.CutPeak
 public import TST.CutProfiles
 public import TST.CutRecovery
+public import TST.LayerGain

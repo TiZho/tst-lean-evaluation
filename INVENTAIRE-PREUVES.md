@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 58 couvrent 163 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 59 couvrent 165 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -860,11 +860,11 @@ Fixer les métriques et les normes des opérateurs. Les résultats de factorisat
 
 **Z19 · Métriques déclarées et redistribution des gains** (D + R, § 29.1, p. 105)
 
-- Proposition **29.1** — Une reparamétrisation ne crée pas un gain physique (p. 105).
+- Proposition **29.1** — Une reparamétrisation ne crée pas un gain physique (p. 105). **Vérifié.** Le transport simultané des métriques et de la couche préserve le gain induit. Le cas scalaire montre que les gains apparents peuvent varier arbitrairement si les métriques sont ignorées. [Preuve Lean](TST/LayerGain.lean) · [Lot 59](README.md#lot-59).
 
 **Z20 · Bornes de coupe dimensionnelle et de gain** (R + T, § 29.2, p. 105)
 
-- Théorème **29.2** — Transformation linéaire à travers des couches (p. 105).
+- Théorème **29.2** — Transformation linéaire à travers des couches (p. 105). **Vérifié.** Le rang est borné par chaque largeur, le gain par le produit des gains locaux. Lean en déduit une profondeur minimale et vérifie les bornes sur le Jacobien le long des activations. [Preuve Lean](TST/LayerGain.lean) · [Lot 59](README.md#lot-59).
 
 **Z21 · Réalisation linéaire équilibrée sous capacités locales** (T, § 29.3, p. 106)
 

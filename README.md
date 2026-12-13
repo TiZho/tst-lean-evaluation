@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 58 couvrent 163 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 59 couvrent 165 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -959,6 +959,24 @@ Lean intègre les contraintes de coupe pour tout service admissible localement i
 **Lien avec le bilan.** À arrivées et stocks initiaux identiques, la signature des débits détermine le temps minimal et les comptes de vidage. Lean relie le volume résolu à l’intégrale du service et vérifie $\alpha_j=T\lambda_j/(q_j+T\lambda_j)$ quand le dénominateur est positif. Si ce volume est nul, le canal est inactif.
 
 **Contre-exemple vérifié.** Pour un stock initial de 2 et une ressource unique, les couples de débits $(\lambda,\mu)=(2,4)$ et $(1,2)$ donnent respectivement $T_*=1$ et $T_*=2$. Les deux fenêtres de vidage comptent 2 unités entrantes et 4 résolues. Le même $\alpha=1/2$ est donc compatible avec deux durées différentes.
+
+## Lot 59
+
+**[Proposition 29.1 — Gain et changement de coordonnées](TST/LayerGain.lean).** Lean représente la métrique positive par une normalisation inversible $A$ donnant $P=A^\top A$. Le gain de $W$ pour les normalisations d’entrée $A$ et de sortie $B$ vaut $\lVert BWA^{-1}\rVert$. Deux normalisations qui induisent la même métrique donnent le même gain. Lors d’un changement de coordonnées $x'=Tx$, la normalisation devient $AT^{-1}$ et la métrique devient $T^{-\top}PT^{-1}$. Transformer ainsi les deux métriques préserve le gain. Si l’on garde la norme usuelle, l’identité scalaire peut se décomposer en deux facteurs de gains $a$ et $1/a$ pour tout $a>0$.
+
+**[Théorème 29.2 — Contraintes de largeur et de gain](TST/LayerGain.lean).** La chaîne accepte une dimension différente à chaque couche. Pour $M=W_L\cdots W_1$ et $L\geq2$, Lean vérifie
+
+$$
+\operatorname{rang}(M)\leq\min_{1\leq k<L}d_k,
+\qquad
+\lVert M\rVert\leq\prod_{i=1}^{L}\lVert W_i\rVert.
+$$
+
+Si chaque gain local est majoré par $g>1$ et que $\lVert M\rVert>1$, il faut au moins $\lceil\log(\lVert M\rVert)/\log(g)\rceil$ couches. Dans un graphe avec des branches, la borne de rang suppose que la transformation entière passe par la coupe considérée.
+
+**Extension différentiable.** La règle de chaîne applique ces bornes au Jacobien, avec chaque dérivée évaluée sur l’activation correspondante. Sur un ensemble convexe d’entrées, une majoration uniforme du produit des normes des Jacobiennes donne une borne lipschitzienne pour la sortie.
+
+**Exemple vérifié à 50 couches.** Dans une chaîne linéaire scalaire à unités fixes, les 25 premières couches divisent chacune par deux, puis les 25 suivantes multiplient chacune par deux. La sortie est exactement l’entrée. Sa dérivée par rapport à l’entrée vaut 1, tandis que sa dérivée par rapport à l’activation après la couche 25 vaut $2^{25}=33\,554\,432$. Le gain global seul ne permet donc pas de borner les sensibilités intermédiaires. Cet exemple porte sur les activations, sans modéliser l’apprentissage des poids.
 
 ## Reproduire la vérification
 

@@ -50,6 +50,7 @@ import TST.CutCapacity
 import TST.CutPeak
 import TST.CutProfiles
 import TST.CutRecovery
+import TST.LayerGain
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -484,6 +485,18 @@ run_cmd do
       ``TST.Capacity.Recovery.account_inactive, ``TST.Capacity.Recovery.time_preserved,
       ``TST.Capacity.Recovery.account_preserved, ``TST.Capacity.Recovery.Example.single_time,
       ``TST.Capacity.Recovery.Example.alpha_not_time,
+      ``TST.Architecture.metric_positive, ``TST.Architecture.metric_transport,
+      ``TST.Architecture.gain_le_iff, ``TST.Architecture.gain_congr,
+      ``TST.Architecture.gain_transport, ``TST.Architecture.scalar_redistribution,
+      ``TST.Architecture.rank_comp, ``TST.Architecture.rank_through,
+      ``TST.Architecture.norm_le_budget, ``TST.Architecture.norm_chain,
+      ``TST.Architecture.uniform_gain, ``TST.Architecture.depth_lower,
+      ``TST.Architecture.rank_prefix, ``TST.Architecture.width_bound,
+      ``TST.Architecture.chain_bounds, ``TST.Architecture.forward_deriv,
+      ``TST.Architecture.jacobian_gain, ``TST.Architecture.jacobian_width,
+      ``TST.Architecture.forward_lipschitz, ``TST.Architecture.Example.block_apply,
+      ``TST.Architecture.Example.block_deriv, ``TST.Architecture.Example.balanced_blocks,
+      ``TST.Architecture.Example.fifty_layers,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
