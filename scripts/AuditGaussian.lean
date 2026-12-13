@@ -29,6 +29,7 @@ import TST.GaussianJKO
 import TST.GaussianJKOLimit
 import TST.ParametricFisher
 import TST.NaturalGradient
+import TST.GaussianMetrics
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -307,6 +308,16 @@ run_cmd do
       ``TST.NaturalGradient.step_bound, ``TST.NaturalGradient.pos_of_lower,
       ``TST.NaturalGradient.direction_eq, ``TST.NaturalGradient.direction_bound,
       ``TST.NaturalGradient.strict_descent,
+      ``TST.GaussianMetrics.sample_law, ``TST.GaussianMetrics.second_moment,
+      ``TST.GaussianMetrics.third_moment, ``TST.GaussianMetrics.fourth_moment,
+      ``TST.GaussianMetrics.logDensity_eq, ``TST.GaussianMetrics.mean_derivative,
+      ``TST.GaussianMetrics.logScale_derivative, ``TST.GaussianMetrics.fisher_eq,
+      ``TST.GaussianMetrics.redundant_fisher, ``TST.GaussianMetrics.redundant_kernel,
+      ``TST.GaussianMetrics.same_regime, ``TST.GaussianMetrics.shift_invariant,
+      ``TST.GaussianMetrics.factor_iff, ``TST.GaussianMetrics.first_not_identifiable,
+      ``TST.GaussianMetrics.quadratic_identifiable, ``TST.GaussianMetrics.wasserstein_sq,
+      ``TST.GaussianMetrics.wasserstein_speed, ``TST.GaussianMetrics.fisher_form,
+      ``TST.GaussianMetrics.not_proportional,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

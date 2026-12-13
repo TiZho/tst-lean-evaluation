@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 47 couvrent 146 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 48 couvrent 147 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -729,8 +729,8 @@ Fixer le modèle paramétrique et le canal d’observation. Les résultats diff�
 
 **S26 · Géométries distinctes et paramètres redondants** (R, § 23.3, p. 88)
 
-- Proposition **23.4** — Deux métriques sur les mêmes régimes (p. 88).
-- Exemple **23.5** — Redondance et objectif qui ne descend pas au quotient (p. 89).
+- Proposition **23.4** — Deux métriques sur les mêmes régimes (p. 88). **Vérifié.** Pour la famille gaussienne de la droite, Lean calcule les métriques de Fisher et de Wasserstein en coordonnées de moyenne et de logarithme de l’écart-type, et démontre qu’elles ne sont proportionnelles en aucun point. [Preuve Lean](TST/GaussianMetrics.lean) · [Lot 48](README.md#lot-48).
+- Exemple **23.5** — Redondance et objectif qui ne descend pas au quotient (p. 89). **Formalisé.** La loi $\mathcal N(a+b,1)$ détermine $(a+b)^2/2$ mais ne détermine pas $a$. Lean caractérise le noyau de Fisher et les objectifs qui se factorisent par la loi. [Preuve Lean](TST/GaussianMetrics.lean) · [Lot 48](README.md#lot-48).
 
 **S27 · Information perdue par observation ou agrégation** (T + R, § 23.4, p. 89)
 

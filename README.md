@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 47 couvrent 146 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 48 couvrent 147 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -774,6 +774,22 @@ L(\theta-hd)-L(\theta)\le -h\,g^\top G^{-1}g+\frac{\beta h^2}{2}\|d\|^2.
 $$
 
 Si $G\succeq m\mathrm{Id}$ avec $m>0$, $g\ne 0$ et $\beta>0$, tout pas $0<h<2m/\beta$ garantit une baisse stricte. Cette condition suffit à garantir la descente dans les coordonnées choisies. L’invariance du champ continu ne garantit pas que deux pas d’Euler coïncident après un changement non linéaire de paramètres. [Preuves Lean du lot 47](TST/NaturalGradient.lean)
+
+## Lot 48
+
+**Proposition 23.4 — Deux métriques sur les mêmes régimes (p. 88).** Pour la famille $\mathcal N(\mu,\sigma^2)$ avec $\sigma=e^\rho$, considérons une variation de vitesse $u$ pour la moyenne et $v$ pour le logarithme de l’écart-type. Les carrés des vitesses dans les deux métriques valent
+
+$$
+g_{\mathrm{Fisher}}(u,v)=\frac{u^2}{\sigma^2}+2v^2,
+\qquad
+g_{W_2}(u,v)=u^2+\sigma^2v^2.
+$$
+
+La [preuve Lean](TST/GaussianMetrics.lean) calcule la matrice de Fisher à partir des dérivées de la log-densité et des moments de la normale standard jusqu’à l’ordre quatre. Pour Wasserstein, `wasserstein_sq` établit le coût exact entre deux gaussiennes de la droite. Tout couplage coûte au moins $(\mu_1-\mu_2)^2+(\sigma_1-\sigma_2)^2$ et l’emploi d’une même normale standard atteint cette borne. Le théorème `wasserstein_speed` en déduit la vitesse métrique le long de toute courbe différentiable de paramètres.
+
+Pour une variation de la moyenne seule, le rapport des deux carrés de vitesse $g_{W_2}/g_{\mathrm{Fisher}}$ vaut $\sigma^2$. Pour une variation du logarithme de l’écart-type seul, ce rapport vaut $\sigma^2/2$. Le théorème `not_proportional` exclut donc un facteur commun à toutes les directions, même en un point fixé.
+
+**Exemple 23.5 — Redondance et objectif qui ne descend pas au quotient (p. 89).** Pour $\mathcal N(a+b,1)$, les quatre coefficients de Fisher valent un. Son noyau est la droite engendrée par $(1,-1)$. Le déplacement $(a,b)\mapsto(a+t,b-t)$ conserve exactement la loi. Le théorème `factor_iff` établit qu’un objectif dépend seulement de la loi si et seulement s’il s’écrit comme une fonction de $a+b$. C’est le cas de $(a+b)^2/2$. En revanche, la valeur de $a$ change le long de cette droite. Cet exemple est formalisé hors du décompte des 195 résultats.
 
 ## Reproduire la vérification
 

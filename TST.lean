@@ -108,3 +108,4 @@ public import TST.GaussianJKO
 public import TST.GaussianJKOLimit
 public import TST.ParametricFisher
 public import TST.NaturalGradient
+public import TST.GaussianMetrics
