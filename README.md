@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 49 couvrent 148 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 50 couvrent 148 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -812,6 +812,20 @@ G_Y=G_X=\frac{2}{\theta(1-\theta)}.
 $$
 
 Les issues $(0,1)$ et $(1,0)$ ont toutes deux une probabilité positive. Elles donnent la même somme, mais seule la première satisfait la garde $X_1=0$. Les preuves `sum_preserves` et `guard_lost` montrent ainsi qu’une agrégation peut conserver toute l’information de Fisher sur le paramètre et perdre l’information nécessaire à une décision. Cet exemple est hors du décompte des 195 résultats.
+
+## Lot 50
+
+Les cinq exemples des §§ 24.1 à 24.5 complètent le [§ 24.6](#lot-49). Les paramètres sont synthétiques. Lean vérifie les égalités sur les réels et encadre les valeurs arrondies par des rationnels. Ces exemples restent hors du décompte des 195 résultats numérotés.
+
+**[Mémoire et tolérance](TST/MemoryExample.lean) (§ 24.1).** La borne uniforme $4e^{-2h}$ respecte la tolérance $0{,}05$ exactement quand $h\geq(\log 80)/2$. À $h=1$ et $t=3$, la borne de queue vaut environ $0{,}53143$ et la borne uniforme $0{,}54134$. Le calcul d’erreur d’état part d’une hypothèse distincte de résidu $0{,}02$. Avec une contraction de taux 2 et une erreur initiale de $0{,}1$, l’erreur à $t=1$ est majorée par $0{,}01+0{,}09e^{-2}\simeq 0{,}02218$. Le modèle scalaire atteint cette borne. Une marge de $0{,}03$ garantit la garde 1-lipschitzienne. Une marge de $0{,}01$ laisse la question ouverte.
+
+**[Sûreté et récupération](TST/FiniteExamples.lean) (§ 24.2).** Dès le deuxième pas, le noyau sûr se stabilise à $\{0,1,2,5\}$ et l’ensemble de récupération vers 0 à $\{0,1,2\}$. Aucun plan d’horizon fini ne garantit le retour de 5 à 0. Un second exemple montre que deux états cachés peuvent chacun admettre une commande sûre sans en avoir une en commun.
+
+**[Information et décision](TST/FiniteExamples.lean) (§ 24.3).** Révéler l’un des deux bits indépendants et uniformes apporte $\log 2$ nats. Pour prédire $Z$, révéler $N$ laisse le coût optimal à $1/2$, tandis que révéler $Z$ le ramène à zéro. Le gain net vaut $0{,}4$ après paiement de la mesure. L’équivalence par $Z$ cesse de convenir si la tâche devient la prédiction de $N$.
+
+**[Élimination séquentielle](TST/AdaptiveExample.lean) (§ 24.4).** Sous les hypothèses de la borne uniforme, il existe un événement de probabilité au moins $0{,}95$ sur lequel deux coûts moyens observés de $0{,}2$ et $0{,}5$ à 1 000 observations chacun impliquent le même ordre des moyennes vraies. Le rayon vaut alors environ $0{,}0967$. À 10 observations, le rayon de $0{,}6887$ laisse même les moyennes inversées compatibles avec les intervalles.
+
+**[Transport gaussien](TST/TransportExample.lean) (§ 24.5).** Pour $\sigma=1$, une moyenne et un écart-type initiaux de 2 et un pas $h=1/2$, l’unique minimiseur JKO a pour moyenne $4/3$ et pour écart-type $(2+\sqrt 7)/3\simeq 1{,}54858$. La diminution stricte de KL couvre le coût quadratique de transport. L’interpolation par une même normale standard réalise la distance de Wasserstein à vitesse constante. La moyenne discrète $4/3$ dépasse la moyenne continue $2e^{-1/2}$.
 
 ## Reproduire la vérification
 

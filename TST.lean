@@ -110,3 +110,7 @@ public import TST.ParametricFisher
 public import TST.NaturalGradient
 public import TST.GaussianMetrics
 public import TST.FisherChannel
+public import TST.MemoryExample
+public import TST.FiniteExamples
+public import TST.AdaptiveExample
+public import TST.TransportExample

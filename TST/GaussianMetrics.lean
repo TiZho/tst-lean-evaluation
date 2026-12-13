@@ -201,9 +201,9 @@ end Redundancy
 
 section Transport
 
-private def sample (m s z : ℝ) := line (m + s*z)
+def sample (m s z : ℝ) := line (m + s*z)
 
-private theorem sample_normal (m s : ℝ) : MeasurePreserving (sample m s) γ (normal m s) := by
+theorem sample_normal (m s : ℝ) : MeasurePreserving (sample m s) γ (normal m s) := by
   have mp : MeasurePreserving line (law m s) (normal m s) := ⟨line.measurable, rfl⟩
   exact mp.comp (sample_law m s)
 
@@ -269,6 +269,28 @@ private theorem joint (hs : 0 < s) (hb : 0 < b)
     (my.map_eq.symm ▸ iy.aestronglyMeasurable), mx.map_eq, my.map_eq, ex, ey]
   ring
 
+/-- The expected cost of using a single standard normal for both laws. -/
+theorem common_sample_cost (m a : ℝ) (hs : 0 < s) (hb : 0 < b) :
+    (∫⁻ z, ENNReal.ofReal (GaussianFlow.quad 1 (sample m s z - sample a b z)) ∂γ) =
+      ENNReal.ofReal ((m-a)^2 + (s-b)^2) := by
+  have mx := sample_normal m s
+  have my := sample_normal a b
+  obtain ⟨hi, he⟩ := joint hs hb mx my
+  have eq (z : ℝ) : GaussianFlow.quad 1 (sample m s z - sample a b z) =
+      potential m s a b (sample m s z) + potential a b m s (sample a b z) := by
+    rw [gap m a hs hb]
+    have id (u v : ℝ) (hv : 0 < v) : (sample u v z 0 - u)/v = z := by
+      change (u + v*z - u)/v = z
+      field_simp
+      ring
+    rw [id m s hs, id a b hb, sub_self]
+    ring
+  simp_rw [eq]
+  rw [← ofReal_integral_eq_lintegral_ofReal hi, he]
+  exact ae_of_all _ fun z => by
+    simp only [Pi.zero_apply, ← eq, quad_line]
+    exact sq_nonneg _
+
 /-- Exact squared transport cost. The residual for any coupling is
 nonnegative, and vanishes on the common standard normal sample. -/
 theorem wasserstein_sq (m a : ℝ) (hs : 0 < s) (hb : 0 < b) :
@@ -279,22 +301,7 @@ theorem wasserstein_sq (m a : ℝ) (hs : 0 < s) (hb : 0 < b) :
     have my := sample_normal a b
     have upper := Transport.squared_le_joint 1 γ mx.measurable my.measurable
     rw [mx.map_eq, my.map_eq] at upper
-    obtain ⟨hi, he⟩ := joint hs hb mx my
-    have eq (z : ℝ) : GaussianFlow.quad 1 (sample m s z - sample a b z) =
-        potential m s a b (sample m s z) + potential a b m s (sample a b z) := by
-      rw [gap m a hs hb]
-      have id (u v : ℝ) (hv : 0 < v) : (sample u v z 0 - u)/v = z := by
-        change (u + v*z - u)/v = z
-        field_simp
-        ring
-      rw [id m s hs, id a b hb, sub_self]
-      ring
-    refine upper.trans_eq ?_
-    simp_rw [eq]
-    rw [← ofReal_integral_eq_lintegral_ofReal hi, he]
-    exact ae_of_all _ fun z => by
-      simp only [Pi.zero_apply, ← eq, quad_line]
-      exact sq_nonneg _
+    exact upper.trans_eq (common_sample_cost m a hs hb)
   · unfold Transport.squared
     apply le_iInf
     intro π

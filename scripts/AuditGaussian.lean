@@ -31,6 +31,10 @@ import TST.ParametricFisher
 import TST.NaturalGradient
 import TST.GaussianMetrics
 import TST.FisherChannel
+import TST.MemoryExample
+import TST.FiniteExamples
+import TST.AdaptiveExample
+import TST.TransportExample
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -330,6 +334,27 @@ run_cmd do
       ``TST.FisherChannel.first_lost, ``TST.FisherChannel.pair_score,
       ``TST.FisherChannel.pair_fisher, ``TST.FisherChannel.count_fisher,
       ``TST.FisherChannel.guard_lost,
+      ``TST.GaussianMetrics.sample_normal, ``TST.GaussianMetrics.common_sample_cost,
+      ``TST.Chapter24.memory_tail, ``TST.Chapter24.memory_threshold,
+      ``TST.Chapter24.threshold_bounds, ``TST.Chapter24.tail_bounds,
+      ``TST.Chapter24.contraction_bound, ``TST.Chapter24.sharp_dynamics,
+      ``TST.Chapter24.state_bounds, ``TST.Chapter24.margins,
+      ``TST.Chapter24.guard_covered, ``TST.Chapter24.first_kernel,
+      ``TST.Chapter24.stable_kernel, ``TST.Chapter24.infinite_kernel,
+      ``TST.Chapter24.first_recovery, ``TST.Chapter24.stable_recovery,
+      ``TST.Chapter24.safe_without_recovery, ``TST.Chapter24.no_recovery_plan,
+      ``TST.Chapter24.hidden_commands, ``TST.Chapter24.equal_information,
+      ``TST.Chapter24.prior_cost, ``TST.Chapter24.posterior_costs,
+      ``TST.Chapter24.decision_gains, ``TST.Chapter24.quotient_by_first,
+      ``TST.Chapter24.quotient_depends_on_task, ``TST.Chapter24.width_ten,
+      ``TST.Chapter24.width_thousand, ``TST.Chapter24.separation,
+      ``TST.Chapter24.eliminate_second, ``TST.Chapter24.reverse_possible,
+      ``TST.Chapter24.covered_comparison, ``TST.Chapter24.newScale_bounds,
+      ``TST.Chapter24.step_parameters, ``TST.Chapter24.unique_step,
+      ``TST.Chapter24.transport_budget, ``TST.Chapter24.strict_drop,
+      ``TST.Chapter24.path_endpoints, ``TST.Chapter24.shared_noise,
+      ``TST.Chapter24.optimal_interpolation, ``TST.Chapter24.constant_speed,
+      ``TST.Chapter24.continuous_flow, ``TST.Chapter24.step_differs_from_flow,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 49 couvrent 148 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 50 couvrent 148 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -742,23 +742,23 @@ Utiliser les données exactes des exemples pour comparer les récurrences, les b
 
 **§ 24.1 · Mémoire choisie selon une tolérance**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- **Formalisé.** Le seuil de la borne uniforme est $(\log 80)/2$. Le calcul de contraction justifie la marge de 0,03 et montre pourquoi 0,01 ne suffit pas à garantir la garde. [Preuve Lean](TST/MemoryExample.lean) · [Lot 50](README.md#lot-50).
 
 **§ 24.2 · Noyau sûr et récupération ne coïncident pas**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- **Formalisé.** Le noyau sûr et les ensembles de récupération se stabilisent dès le deuxième pas. L’état 5 reste sûr sans plan de récupération vers 0. [Preuve Lean](TST/FiniteExamples.lean) · [Lot 50](README.md#lot-50).
 
 **§ 24.3 · Information abondante, utilité nulle**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- **Formalisé.** Les deux observations apportent chacune $\log 2$ nats. Seule la révélation de $Z$ abaisse le coût de prédiction de $Z$. [Preuve Lean](TST/FiniteExamples.lean) · [Lot 50](README.md#lot-50).
 
 **§ 24.4 · L’arrêt ne révèle pas un résultat non observé**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- **Formalisé.** Les rayons sont encadrés à 10 et 1 000 observations. Sur l’événement de couverture, les intervalles à 1 000 observations permettent d’éliminer la deuxième option. [Preuve Lean](TST/AdaptiveExample.lean) · [Lot 50](README.md#lot-50).
 
 **§ 24.5 · Un pas de transport entièrement calculable**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- **Formalisé.** Lean vérifie le minimiseur JKO, la baisse stricte de KL, le couplage optimal le long de l’interpolation et la différence avec le flot continu. [Preuve Lean](TST/TransportExample.lean) · [Lot 50](README.md#lot-50).
 
 **§ 24.6 · L’information peut survivre à une agrégation**
 
