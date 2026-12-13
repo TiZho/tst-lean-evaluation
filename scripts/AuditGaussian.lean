@@ -46,6 +46,8 @@ import TST.DampedResponse
 import TST.ParentSubstitution
 import TST.WinningTransfer
 import TST.InterfaceExamples
+import TST.CutCapacity
+import TST.CutPeak
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -437,6 +439,22 @@ run_cmd do
       ``TST.InterfaceExamples.opposite_guards, ``TST.InterfaceExamples.same_local_rates,
       ``TST.InterfaceExamples.joint_capacity, ``TST.InterfaceExamples.same_averages,
       ``TST.InterfaceExamples.burst_overflow,
+      ``TST.Capacity.cut_empty, ``TST.Capacity.cut_mono,
+      ``TST.Capacity.cut_nonneg, ``TST.Capacity.submodular,
+      ``TST.Capacity.tight_union, ``TST.Capacity.routing_of_cuts,
+      ``TST.Capacity.cuts_of_routing, ``TST.Capacity.feasible_nonneg,
+      ``TST.Capacity.feasible_iff, ``TST.Capacity.cut_attained,
+      ``TST.Capacity.maximal_demand, ``TST.Capacity.signature_complete,
+      ``TST.Capacity.cut_scale, ``TST.Capacity.ratio_le,
+      ``TST.Capacity.peak_le_iff, ``TST.Capacity.nominal_iff,
+      ``TST.Capacity.worst_cut, ``TST.Capacity.infinite_iff,
+      ``TST.Capacity.congestion_le, ``TST.Capacity.congestion_finite,
+      ``TST.Capacity.peak_lower, ``TST.Capacity.optimal_routing,
+      ``TST.Capacity.no_routing_iff, ``TST.Capacity.peak_preserved,
+      ``TST.Capacity.finite_iff_served, ``TST.Capacity.min_max,
+      ``TST.Capacity.adding_edges, ``TST.Capacity.full_access,
+      ``TST.Capacity.congestion_max, ``TST.Capacity.Example.collective_obstruction,
+      ``TST.Capacity.Example.collective_peak,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

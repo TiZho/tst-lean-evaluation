@@ -125,3 +125,5 @@ public import TST.DampedResponse
 public import TST.ParentSubstitution
 public import TST.WinningTransfer
 public import TST.InterfaceExamples
+public import TST.CutCapacity
+public import TST.CutPeak

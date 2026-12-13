@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 55 couvrent 158 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 56 couvrent 160 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -835,15 +835,15 @@ Les formules de coupe supposent des volumes divisibles, des ressources déclaré
 
 **Z14 · ST à résolution fractionnable et signature de coupe** (D + R, § 28.1, p. 101)
 
-- Complément — Prouver que la capacité de coupe vaut zéro sur l’ensemble vide, croît par inclusion et est sous-modulaire.
+- Complément — **Formalisé.** La capacité de coupe est nulle sur l’ensemble vide, croissante par inclusion et sous-modulaire. [Preuve Lean](TST/CutCapacity.lean) · [Lot 56](README.md#lot-56).
 
 **Z15 · Loi exacte de surcharge minimale par les coupes** (T, § 28.2, p. 102)
 
-- Théorème **28.1** — Faisabilité et pic de charge réalisable (p. 102).
+- Théorème **28.1** — Faisabilité et pic de charge réalisable (p. 102). **Vérifié.** Les inégalités de coupe caractérisent la faisabilité. Le maximum des ratios donne le pic minimal atteint quand il est fini. Une coupe de capacité nulle à demande positive donne un pic infini. [Faisabilité](TST/CutCapacity.lean) · [Pic optimal](TST/CutPeak.lean) · [Lot 56](README.md#lot-56).
 
 **Z16 · Équivalence exacte des possibilités de résolution** (T, § 28.3, p. 102)
 
-- Théorème **28.2** — Signature complète relativement aux demandes (p. 102).
+- Théorème **28.2** — Signature complète relativement aux demandes (p. 102). **Vérifié.** Chaque capacité de coupe est le maximum de la demande réalisable sur cette coupe. L’égalité des ensembles réalisables équivaut à celle des signatures et préserve le pic optimal. [Signature](TST/CutCapacity.lean) · [Conservation du pic](TST/CutPeak.lean) · [Lot 56](README.md#lot-56).
 
 **Z17 · Réalisation canonique des profils de canaux et composition** (T, § 28.4, p. 103)
 

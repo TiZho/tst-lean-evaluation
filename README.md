@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 55 couvrent 158 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 56 couvrent 160 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -910,6 +910,25 @@ Les écarts sont les supremums des distances de sortie sur l’horizon considér
 - Deux bits équitables ont les mêmes marginales, que le second copie le premier ou le nie. La probabilité que les deux sorties coïncident vaut respectivement 1 et 0.
 - Avec une capacité partagée de 1, chaque débit peut atteindre 1 séparément. La paire $(1,1)$ exige deux capacités indépendantes dans cet exemple.
 - Sur trois créneaux de même durée, le profil régulier a pour couples (entrée, résolution) $(1,1)$ à chaque pas. Le profil en rafale donne $(2,1)$, $(1/4,1/2)$ et $(3/4,3/2)$. Les deux profils ont un volume entrant et un volume résolu de 3 chacun, un ratio global de 1 et une moyenne des trois ratios de 1. Depuis un stock nul, le premier reste à zéro. Le second dépasse la capacité de $1/2$ dès le premier pas avant de revenir à zéro.
+
+## Lot 56
+
+**[§ 28.1 — Capacité de coupe](TST/CutCapacity.lean).** Sur une fenêtre fixée, chaque ressource accepte un ensemble de types de travail. Pour un groupe $A$ de types, $\kappa(A)$ additionne une seule fois la capacité de chaque ressource acceptant au moins un type de $A$. Lean vérifie que $\kappa(\varnothing)=0$, que $\kappa$ croît par inclusion et qu’elle est sous-modulaire. Les volumes sont divisibles, exprimés dans une unité commune et répartissables librement sur les arêtes autorisées, sans capacité partagée cachée.
+
+**[Théorème 28.1 — Faisabilité](TST/CutCapacity.lean).** Une demande non négative $d$ est réalisable exactement lorsque $d(A)\leq\kappa(A)$ pour chaque coupe. La preuve Lean procède directement par récurrence sur le nombre de ressources. Lorsqu’on retire une ressource, on réserve d’abord sur les autres la demande des types qu’elle ne peut pas traiter. On augmente ensuite les volumes affectés jusqu’à satisfaire la demande ou saturer une coupe. L’union des coupes saturées reste saturée. La contrainte initiale sur cette union garantit que la ressource retirée peut absorber le reliquat.
+
+**[Théorème 28.1 — Pic optimal](TST/CutPeak.lean).** Pour des capacités strictement positives et des types tous desservis, Lean établit l’égalité suivante et l’atteinte des deux extrema.
+
+$$
+\min_f\max_i\frac{\sum_j f_{ji}}{c_i}
+=\max_{\varnothing\ne A\subseteq J}\frac{d(A)}{\kappa(A)}.
+$$
+
+Le routage doit satisfaire les demandes et respecter les affinités. Le minimum peut dépasser 1. La faisabilité nominale équivaut à un pic au plus égal à 1. Une coupe de capacité nulle avec demande positive donne un pic infini. La convention $0/0=0$ dans les réels étendus laisse le maximum inchangé. Lean établit aussi qu’ajouter des arêtes ne peut augmenter le pic et que l’accès universel ramène le calcul au rapport des volumes totaux.
+
+**[Théorème 28.2 — Signature complète](TST/CutCapacity.lean).** Pour chaque coupe $A$, affecter chaque ressource voisine à un seul type de $A$ construit une demande réalisable atteignant $\kappa(A)$. Deux architectures sur les mêmes types ont donc exactement les mêmes demandes réalisables si et seulement si leurs capacités de coupe coïncident. Le [pic optimal](TST/CutPeak.lean) est alors identique pour toute demande, même si les architectures ont des nombres différents de ressources.
+
+**Exemple vérifié.** Deux types demandent chacun $3/4$ à la même ressource de capacité 1. Un troisième demande $1/2$ à une autre ressource de capacité 3. Chaque type pris seul respecte sa borne et la charge globale vaut $2/4=50\,\%$. La coupe des deux premiers types impose pourtant un pic optimal de $3/2=150\,\%$. La capacité inutilisée de l’autre ressource leur est inaccessible.
 
 ## Reproduire la vérification
 
