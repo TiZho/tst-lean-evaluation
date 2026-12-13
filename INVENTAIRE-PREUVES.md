@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 46 couvrent 144 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 47 couvrent 146 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -724,8 +724,8 @@ Fixer le modèle paramétrique et le canal d’observation. Les résultats diff�
 
 **S25 · Gradient naturel, invariance et discrétisation** (R + T, § 23.2, p. 88)
 
-- Théorème **23.2** — Descente et changement de paramètres (p. 88).
-- Proposition **23.3** — Condition de descente pour un pas explicite (p. 88).
+- Théorème **23.2** — Descente et changement de paramètres (p. 88). **Vérifié.** Pour une Fisher définie positive, le flot de gradient naturel fait décroître l’objectif au sens large. Lean vérifie la transformation du score, de la métrique et du champ sous un changement de paramètres de jacobienne inversible. [Preuve Lean](TST/NaturalGradient.lean) · [Lot 47](README.md#lot-47).
+- Proposition **23.3** — Condition de descente pour un pas explicite (p. 88). **Vérifié.** Si le gradient est $\beta$-lipschitzien sur le segment, Lean borne la variation d’objectif. Pour $G\succeq m\mathrm{Id}$, $m,\beta>0$ et un gradient non nul, $0<h<2m/\beta$ garantit une baisse stricte. [Preuve Lean](TST/NaturalGradient.lean) · [Lot 47](README.md#lot-47).
 
 **S26 · Géométries distinctes et paramètres redondants** (R, § 23.3, p. 88)
 

@@ -28,6 +28,7 @@ import TST.CurrentVariation
 import TST.GaussianJKO
 import TST.GaussianJKOLimit
 import TST.ParametricFisher
+import TST.NaturalGradient
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -297,6 +298,15 @@ run_cmd do
       ``TST.ParametricFisher.cubic_remainder, ``TST.ParametricFisher.centered_gradient,
       ``TST.ParametricFisher.fisher_entry, ``TST.ParametricFisher.hessian_entry,
       ``TST.ParametricFisher.kl_expansion,
+      ``TST.NaturalGradient.descent, ``TST.NaturalGradient.stationary_iff,
+      ``TST.NaturalGradient.objective_antitone, ``TST.NaturalGradient.gradient_comp,
+      ``TST.NaturalGradient.score_comp, ``TST.NaturalGradient.metric_comp,
+      ``TST.NaturalGradient.fisher_comp, ``TST.NaturalGradient.fisher_comp_pos,
+      ``TST.NaturalGradient.inverse_comp, ``TST.NaturalGradient.field_comp,
+      ``TST.NaturalGradient.flow_comp, ``TST.NaturalGradient.segment_bound,
+      ``TST.NaturalGradient.step_bound, ``TST.NaturalGradient.pos_of_lower,
+      ``TST.NaturalGradient.direction_eq, ``TST.NaturalGradient.direction_bound,
+      ``TST.NaturalGradient.strict_descent,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

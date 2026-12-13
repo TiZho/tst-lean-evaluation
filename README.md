@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 46 couvrent 144 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 47 couvrent 146 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -756,6 +756,24 @@ D_{\mathrm{KL}}(p_\theta\Vert p_{\theta+v})
 $$
 
 Le lemme `cubic_remainder` déduit la borne du reste de la régularité $C^3$ en appliquant le [lemme de Taylor sur un segment](TST/Generator.lean). À paramètre fixé, la même constante convient à toutes les directions pour des déplacements suffisamment petits.
+
+## Lot 47
+
+**Théorème 23.2 — Descente et changement de paramètres (p. 88).** Pour la famille de lois du lot 46, on note $G$ sa matrice de Fisher et $g=\nabla L$ le gradient de l’objectif. Sur tout intervalle où $G$ est définie positive et où une trajectoire vérifie $\dot\theta=-G^{-1}g$, l’objectif est décroissant au sens large. Sa dérivée vérifie
+
+$$
+\frac{d}{dt}L(\theta(t))=-g^\top G^{-1}g\le 0.
+$$
+
+La dérivée s’annule exactement lorsque $g=0$. Pour un changement local de paramètres $\theta=\phi(\eta)$ de jacobienne inversible $B$, Lean vérifie $s_\eta=B^\top s_\theta$ et $G_\eta=B^\top G_\theta B$. Le théorème `flow_comp` montre qu’une trajectoire exprimée en $\eta$ satisfait après composition avec $\phi$ la même équation de descente en $\theta$. La preuve suppose une trajectoire donnée et laisse ouvertes son existence globale et sa convergence vers un minimum.
+
+**Proposition 23.3 — Condition de descente pour un pas explicite (p. 88).** On fixe $d=G^{-1}g$ au départ du pas. Si le segment de $\theta$ à $\theta-hd$ est dans le domaine et si le gradient y est $\beta$-lipschitzien, alors
+
+$$
+L(\theta-hd)-L(\theta)\le -h\,g^\top G^{-1}g+\frac{\beta h^2}{2}\|d\|^2.
+$$
+
+Si $G\succeq m\mathrm{Id}$ avec $m>0$, $g\ne 0$ et $\beta>0$, tout pas $0<h<2m/\beta$ garantit une baisse stricte. Cette condition suffit à garantir la descente dans les coordonnées choisies. L’invariance du champ continu ne garantit pas que deux pas d’Euler coïncident après un changement non linéaire de paramètres. [Preuves Lean du lot 47](TST/NaturalGradient.lean)
 
 ## Reproduire la vérification
 
