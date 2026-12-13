@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 51 couvrent 151 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 52 couvrent 153 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -840,6 +840,18 @@ Deux réalisations admissibles peuvent donner des réponses différentes. Même 
 Les couples de volumes $(2,1)$ et $(101,100)$ donnent la même variation de stock et des ratios différents. Les couples $(2,1)$ et $(20,10)$ donnent tous deux $\alpha=2$, avec des variations de 1 et 10.
 
 **[Complément du § 25.4 — Choix d’architecture](TST/ContractSignature.lean).** Une signature interne suffisante permet de certifier des couples de paramètres équivalents entre deux familles. Une signature complète retrouve exactement l’ensemble de ces couples. Sur un ensemble admissible compact et non vide, tout coût réel continu atteint son minimum. Si le coût est strictement croissant pour l’ordre composante par composante des critères, ce minimum donne aussi un choix de Pareto. Ce complément est hors décompte.
+
+## Lot 52
+
+**[Théorème 26.1 — Deux architectures, une évolution projetée](TST/CommonProjection.lean).** Les espaces d’état peuvent différer. Pour chaque excitation admissible, la règle de chaîne envoie les deux trajectoires sur des solutions de la même équation réduite. Si cette équation admet une solution unique à projection initiale fixée, les projections coïncident. Toute observation qui se factorise par cette projection et l’entrée commune donne alors la même signature. Lean utilise la différentiabilité aux états considérés. L’existence des trajectoires et l’unicité de la dynamique réduite sont des hypothèses.
+
+Pour les exécutions hybrides à nombre fini de sauts, le modèle déclenche le premier événement actif et fixe la priorité entre gardes simultanées. Il traite aussi un événement à la borne finale avant de terminer. Les deux architectures doivent sélectionner le même événement à projection égale et leurs réinitialisations doivent commuter avec les projections. La preuve déduit l’égalité des dates de déclenchement en comparant les solutions sur l’intervalle commun. La trace conserve les sorties entre les sauts, leurs dates et les événements. Le modèle ne définit pas de prolongement après une accumulation infinie de sauts.
+
+**[Théorème 26.2 — Quotient minimal relatif aux observations](TST/MinimalMachine.lean).** Une machine déterministe totale produit une observation à chaque état et une étiquette à chaque transition. Le raffinement part de la partition $P_0$ par observation d’état. Après $n$ étapes, deux états ont le même bloc exactement lorsque leurs traces coïncident pour tous les mots de longueur au plus $n$. Chaque raffinement strict ajoute au moins un bloc. La partition se stabilise donc après au plus $|X|-|P_0|$ raffinements stricts.
+
+Le quotient préserve toutes les traces. Pour une machine accessible, toute autre réalisation déterministe accessible du même comportement se projette sur ce quotient. À nombre égal d’états, cette projection est un isomorphisme préservant l’état initial, les observations, les transitions et leurs étiquettes. Deux machines accessibles sont équivalentes exactement lorsque leurs quotients minimaux initialisés sont isomorphes.
+
+Pour un alphabet fini et des sorties à égalité décidable, Lean fournit un test de l’équivalence de deux états. Sur la chaîne $0\to1\to2\to3\to3$, l’observation est constante et l’étiquette indique si l’état de départ de la transition vaut au moins 2. Une commande ne distingue pas 0 de 1, deux commandes les distinguent. Les états 2 et 3 restent indiscernables pour tout mot. Lean vérifie que les quatre états sont accessibles et que le quotient en a exactement trois.
 
 ## Reproduire la vérification
 

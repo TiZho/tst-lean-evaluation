@@ -116,3 +116,5 @@ public import TST.AdaptiveExample
 public import TST.TransportExample
 public import TST.ContractSignature
 public import TST.ContractAccounts
+public import TST.CommonProjection
+public import TST.MinimalMachine

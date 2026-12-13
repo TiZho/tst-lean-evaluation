@@ -37,6 +37,8 @@ import TST.AdaptiveExample
 import TST.TransportExample
 import TST.ContractSignature
 import TST.ContractAccounts
+import TST.CommonProjection
+import TST.MinimalMachine
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -371,6 +373,23 @@ run_cmd do
       ``TST.Contract.Ledger.finite_alpha, ``TST.Contract.Ledger.capacity_indicators,
       ``TST.Contract.Ledger.guard_eq, ``TST.Contract.stock_alone_fails,
       ``TST.Contract.alpha_alone_fails,
+      ``TST.CommonProjection.Segment.project, ``TST.CommonProjection.Segment.restrict,
+      ``TST.CommonProjection.common_evolution, ``TST.CommonProjection.same_signature,
+      ``TST.CommonProjection.Leg.project, ``TST.CommonProjection.arc_project,
+      ``TST.CommonProjection.stop_le, ``TST.CommonProjection.Execution.project,
+      ``TST.CommonProjection.execution_unique, ``TST.CommonProjection.hybrid_signature,
+      ``TST.Machine.level_iff, ``TST.Machine.finer,
+      ``TST.Machine.stable_future, ``TST.Machine.blocks_le,
+      ``TST.Machine.strict_growth, ``TST.Machine.stabilizes,
+      ``TST.Machine.bounded_test, ``TST.Machine.same_parts,
+      ``TST.Machine.quotient_trace, ``TST.Machine.quotient_accessible,
+      ``TST.Machine.quotient_separated, ``TST.Machine.complete_signature,
+      ``TST.Machine.quotient_test, ``TST.Machine.quotient_equivalent,
+      ``TST.Machine.after_word, ``TST.Machine.iso_equivalent,
+      ``TST.Machine.onto_separated, ``TST.Machine.separated_iso,
+      ``TST.Machine.minimal_unique, ``TST.Machine.equivalent_iff_minimal_iso,
+      ``TST.Machine.chain_test, ``TST.Machine.chain_accessible,
+      ``TST.Machine.chain_minimum,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

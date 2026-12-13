@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 51 couvrent 151 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 52 couvrent 153 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -791,11 +791,11 @@ Distinguer quotient déterministe fini, réalisation linéaire à état initial 
 
 **Z05 · Réalisation effective commune et projections exactes** (T, § 26.1, p. 96)
 
-- Théorème **26.1** — Deux architectures, une évolution projetée (p. 96).
+- Théorème **26.1** — Deux architectures, une évolution projetée (p. 96). **Vérifié.** L’unicité de la dynamique réduite et la factorisation des sorties donnent des signatures identiques. Pour les exécutions à nombre fini de sauts, Lean vérifie aussi l’égalité des dates et des événements sous les conditions de projection des gardes et des réinitialisations. [Preuve Lean](TST/CommonProjection.lean) · [Lot 52](README.md#lot-52).
 
 **Z06 · Signature minimale d’un ST déterministe fini** (T, § 26.2, p. 96)
 
-- Théorème **26.2** — Quotient minimal relatif aux observations (p. 97).
+- Théorème **26.2** — Quotient minimal relatif aux observations (p. 97). **Vérifié.** Le raffinement se stabilise en au plus $|X|-|P_0|$ étapes strictes. Le quotient accessible est minimal et unique à isomorphisme près. Lean caractérise l’équivalence de deux machines par l’isomorphisme de leurs quotients initialisés. [Preuve Lean](TST/MinimalMachine.lean) · [Lot 52](README.md#lot-52).
 
 **Z07 · Critère fini d’équivalence linéaire dynamique** (T, § 26.3, p. 97)
 
