@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 63 couvrent 169 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 64 couvrent 173 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -915,20 +915,21 @@ Fixer la dilatation des états, des entrées et du temps. Vérifier la covarianc
 
 **Q01 · Expérience d’échelle et observables normalisées** (D, § 31.1, p. 111)
 
-- Complément — Introduire la famille de modèles, les transformations et les conventions de normalisation.
+- Complément — **Formalisé.** Les poids diagonaux et l’horloge se composent pour les échelles positives. États, entrées et observations ont leurs propres transformations. [Preuve Lean](TST/ScaleCovariance.lean) · [Lot 64](README.md#lot-64).
 
 **Q02 · Covariance exacte avec dilatation du temps** (T, § 31.2, p. 111)
 
-- Théorème **31.1** — Critère constitutif de covariance (p. 111).
+- Théorème **31.1** — Critère constitutif de covariance (p. 111). **Vérifié.** Le champ transporte les segments sous changement d’horloge. L’unicité identifie la solution. La réciproque utilise l’existence locale pour chaque couple admissible à entrée constante. [Preuve Lean](TST/ScaleCovariance.lean) · [Lot 64](README.md#lot-64).
 
 **Q03 · Transport des stocks, d’alpha, de l’exposition et de la raideur** (R, § 31.3, p. 112)
 
-- Proposition **31.2** — Comptes homologues (p. 112).
-- Proposition **31.3** — Effort et raideur sous dilatation linéaire (p. 112).
+- Proposition **31.2** — Comptes homologues (p. 112). **Vérifié.** Lean transporte les deux intégrales et les sauts appariés, conserve les trois statuts du ratio et calcule la variation des indicateurs si la capacité suit une autre échelle. [Preuve Lean](TST/ScaleCovariance.lean) · [Lot 64](README.md#lot-64).
+- Proposition **31.3** — Effort et raideur sous dilatation linéaire (p. 112). **Vérifié.** Une double application de la règle de chaîne donne le gradient et sa dérivée sous une équivalence linéaire continue. [Preuve Lean](TST/ScaleCovariance.lean) · [Lot 64](README.md#lot-64).
 
 **Q04 · Temps d’événement, spectre et résonance homologues** (R, § 31.4, p. 112)
 
-- Proposition **31.4** — Transport des gardes et des temps (p. 112).
+- Proposition **31.4** — Transport des gardes et des temps (p. 112). **Vérifié.** Lean vérifie l’admissibilité, le premier temps d’atteinte éventuellement infini et la trace des exécutions hybrides finies sous les hypothèses de transport. [Preuve Lean](TST/ScaleCovariance.lean) · [Lot 64](README.md#lot-64).
+- Complément — **Vérifié.** Le spectre et les fréquences maximisant le gain changent d’échelle avec l’horloge. Le transfert normalisé conserve son amplitude aux fréquences homologues. [Preuve Lean](TST/ScaleResponse.lean) · [Lot 64](README.md#lot-64).
 
 ### 32. Marges critiques et récupération à grande charge (p. 114–116)
 

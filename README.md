@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 63 couvrent 169 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 64 couvrent 173 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -1062,6 +1062,33 @@ Le second exemple conserve même les capacités individuelles $(2,2,2)$ et la ca
 | 1 | 8 | 4 |
 
 **§ 30.5 — Portée des résultats.** Les [contrats d’observation](#lot-51) déterminent ce que préservent les [signatures déterministes](#lot-52), [linéaires](#lot-53) ou [statiques](#lot-54). La [substitution](#lot-55) requiert des interfaces et hypothèses compatibles. Les [coupes](#lot-56), [profils](#lot-57) et [temps de récupération](#lot-58) supposent un service divisible sans capacité partagée cachée. Les [gains](#lot-59), [factorisations](#lot-60) et [erreurs optimales](#lot-61) concernent les chaînes linéaires libres. Les [bornes de tension](#lot-62) exigent des hypothèses sur les dérivées. Ces exemples ne mesurent ni les performances matérielles ni l’apprentissage.
+
+## Lot 64
+
+Le chapitre 31 compare des réalisations à des échelles différentes. Les quatre résultats numérotés portent le total à **173 sur 195**.
+
+**[31.1 — Covariance des trajectoires](TST/ScaleCovariance.lean).** À dimension fixée, les dilatations diagonales et l’horloge suivent la loi de composition des échelles positives. Les états, les entrées et les observations peuvent avoir des poids distincts. Pour $a>0$, l’identité
+
+$$
+F_\rho(Dx,Eu)=aD F(x,u)
+$$
+
+transporte chaque solution sur $[l/a,r/a]$ si les couples admissibles sont préservés. Par unicité, la solution transformée vaut $D x(at)$. Réciproquement, il suffit de transporter les solutions à entrée constante, à condition qu’une solution locale de durée positive existe pour chaque couple admissible. Lean compare les dérivées à droite en zéro. En boucle fermée, on vérifie aussi $\pi_\rho(Dx)=E\pi(x)$.
+
+**[31.2 — Comptes homologues](TST/ScaleCovariance.lean).** Si les deux débits bruts sont multipliés par $ab$ au temps correspondant, le changement de variable conserve leur intégrabilité et multiplie leurs volumes par $b$. Les sauts appariés suivent le même facteur $b>0$. Le bilan et les trois statuts du ratio sont préservés après normalisation. Un même débit net ne suffit pas, comme le montrent les couples $(2,1)$ et $(101,100)$. Si le stock et la capacité sont multipliés respectivement par $b$ et $c>0$, la charge $\chi$ et l’exposition $\nu$ sont multipliées par $b/c$.
+
+**[31.3 — Effort et raideur](TST/ScaleCovariance.lean).** Dans les espaces de Hilbert réels, si $H_\rho(Dx)=hH(x)+k$, la règle de chaîne donne
+
+$$
+\tau_\rho(Dx)=h(D^{-1})^*\tau(x),\qquad
+K_\rho(Dx)=h(D^{-1})^*K(x)D^{-1}.
+$$
+
+La preuve suppose le potentiel différentiable et son gradient différentiable au point étudié. Pour une dilatation scalaire $D=dI$, les facteurs respectifs sont donc $h/d$ et $h/d^2$. La conservation d’alpha ne fixe pas ces facteurs.
+
+**[31.4 — Gardes et temps d’atteinte](TST/ScaleCovariance.lean).** Pour une garde transportée par $D$, le premier temps d’atteinte devient $T/a$. La preuve prend un infimum dans les réels étendus positifs. Elle couvre un infimum non atteint et une cible jamais atteinte. Pour les exécutions hybrides finies du chapitre 26, le transport des domaines, de l’événement sélectionné après priorité et des réinitialisations préserve l’ordre des événements. Les observations sont transformées sur chaque segment. Les exécutions avec accumulation infinie de sauts restent hors du cadre.
+
+**[Complément du § 31.4 — Spectre et résonance](TST/ScaleResponse.lean).** À partir des quatre opérateurs de la linéarisation transformée, Lean vérifie $\operatorname{spec}(A_\rho)=a\operatorname{spec}(A)$ et $N^{-1}G_\rho(as)E=G(s)$. Pour une même mesure du gain, un maximum hors du spectre à la fréquence $\omega$ correspond à un maximum à $a\omega$ de même amplitude normalisée, et réciproquement. La preuve ne suppose aucune résonance et ce complément reste hors du total numéroté.
 
 ## Reproduire la vérification
 

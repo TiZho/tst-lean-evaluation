@@ -135,3 +135,5 @@ public import TST.LayerApproximation
 public import TST.LayerTension
 public import TST.CapacityExamples
 public import TST.DiagonalExample
+public import TST.ScaleCovariance
+public import TST.ScaleResponse

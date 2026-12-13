@@ -56,6 +56,8 @@ import TST.LayerApproximation
 import TST.LayerTension
 import TST.CapacityExamples
 import TST.DiagonalExample
+import TST.ScaleCovariance
+import TST.ScaleResponse
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -579,6 +581,34 @@ run_cmd do
       ``TST.Architecture.Diagonal.width_two_depth_eight,
       ``TST.Architecture.Diagonal.width_two_depth_seven,
       ``TST.Architecture.Diagonal.width_one_depth_eight,
+      ``TST.Scaling.diagonal_mul,
+      ``TST.Scaling.clock_mul,
+      ``TST.Scaling.mem_interval,
+      ``TST.Scaling.transform_time,
+      ``TST.Scaling.transform_deriv,
+      ``TST.Scaling.transform_segment,
+      ``TST.Scaling.solution_eq,
+      ``TST.Scaling.covariance_iff,
+      ``TST.Scaling.closed_loop,
+      ``TST.Scaling.volume_scale,
+      ``TST.Scaling.gross_scale,
+      ``TST.Scaling.accounts,
+      ``TST.Scaling.capacity_mismatch,
+      ``TST.Scaling.net_insufficient,
+      ``TST.Scaling.effort,
+      ``TST.Scaling.effort_stiffness,
+      ``TST.Scaling.guard_iff,
+      ``TST.Scaling.admissible_iff,
+      ``TST.Scaling.never_hit,
+      ``TST.Scaling.firstHit_scale,
+      ``TST.Scaling.scale_leg,
+      ``TST.Scaling.scale_arc,
+      ``TST.Scaling.scale_execution,
+      ``TST.Scaling.hybrid_trace,
+      ``TST.Scaling.spectrum_scale,
+      ``TST.Scaling.resolvent_scale,
+      ``TST.Scaling.transfer_scale,
+      ``TST.Scaling.resonance_scale,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
