@@ -58,6 +58,9 @@ import TST.CapacityExamples
 import TST.DiagonalExample
 import TST.ScaleCovariance
 import TST.ScaleResponse
+import TST.CriticalMargin
+import TST.CriticalRecovery
+import TST.RecoverySensitivity
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -609,6 +612,44 @@ run_cmd do
       ``TST.Scaling.resolvent_scale,
       ``TST.Scaling.transfer_scale,
       ``TST.Scaling.resonance_scale,
+      ``TST.Capacity.Critical.scaled_nonneg,
+      ``TST.Capacity.Critical.demand_scale,
+      ``TST.Capacity.Critical.demand_nn,
+      ``TST.Capacity.Critical.scale_bounds,
+      ``TST.Capacity.Critical.covered,
+      ``TST.Capacity.Critical.stable_below,
+      ``TST.Capacity.Critical.ratio_scale,
+      ``TST.Capacity.Critical.minimum_exists,
+      ``TST.Capacity.Critical.threshold_exists,
+      ``TST.Capacity.Critical.peak_scale,
+      ``TST.Capacity.Critical.active_iff,
+      ``TST.Capacity.Critical.saturated_iff,
+      ``TST.Capacity.Critical.capacity_limit,
+      ``TST.Capacity.Critical.zero_demand,
+      ``TST.Capacity.Critical.clears_of_bounds,
+      ``TST.Capacity.Critical.deadline,
+      ``TST.Capacity.Critical.deadline_interval,
+      ``TST.Capacity.Critical.deadline_zero,
+      ``TST.Capacity.Critical.critical_delay,
+      ``TST.Capacity.Critical.slack,
+      ``TST.Capacity.Critical.coefficient_zero,
+      ``TST.Capacity.Critical.no_hit,
+      ``TST.Capacity.Critical.coefficient_exists,
+      ``TST.Capacity.Critical.subcritical_minimum,
+      ``TST.Capacity.Critical.squeeze,
+      ``TST.Capacity.Critical.exact_pole,
+      ``TST.Capacity.Critical.continuous_duration,
+      ``TST.Capacity.Critical.endpoint_formula,
+      ``TST.Capacity.Critical.bounded_limit,
+      ``TST.Capacity.Critical.empty_stock,
+      ``TST.Capacity.Critical.regularity,
+      ``TST.Capacity.Critical.one_sided,
+      ``TST.Capacity.Critical.locally_active,
+      ``TST.Capacity.Critical.elasticity,
+      ``TST.Capacity.Critical.margin_order,
+      ``TST.Capacity.Critical.robust_bound,
+      ``TST.Capacity.Critical.worst_corner,
+      ``TST.Capacity.Critical.margin_loss,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

@@ -137,3 +137,6 @@ public import TST.CapacityExamples
 public import TST.DiagonalExample
 public import TST.ScaleCovariance
 public import TST.ScaleResponse
+public import TST.CriticalMargin
+public import TST.CriticalRecovery
+public import TST.RecoverySensitivity

@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 64 couvrent 173 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 65 couvrent 178 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -937,20 +937,20 @@ Utiliser le modèle fractionnable à capacité fixée. Pour la divergence, déte
 
 **Q05 · Marge critique et coupes qui saturent les premières** (R, § 32.1, p. 114)
 
-- Théorème **32.1** — Excitation uniforme à ressources fixes (p. 114).
+- Théorème **32.1** — Excitation uniforme à ressources fixes (p. 114). **Vérifié.** Lean caractérise le maximum admissible par le minimum des rapports capacité/demande et l’inverse du pic. Les coupes actives sont inchangées à échelle positive. [Preuve Lean](TST/CriticalMargin.lean) · [Lot 65](README.md#lot-65).
 
 **Q06 · Marge compatible avec une échéance de récupération** (R, § 32.2, p. 114)
 
-- Théorème **32.2** — Échéance T̄ > 0 (p. 114).
+- Théorème **32.2** — Échéance T̄ > 0 (p. 114). **Vérifié.** Le bilan intégré et un service à deux régimes donnent le critère exact, y compris à marge nulle. Lean détermine les échelles admissibles et traite les arrivées nulles. [Preuve Lean](TST/CriticalMargin.lean) · [Lot 65](README.md#lot-65).
 
 **Q07 · Divergence critique : condition et coefficient exacts** (R, § 32.3, p. 115)
 
-- Théorème **32.3** — Pôle critique et cas sans divergence (p. 115).
+- Théorème **32.3** — Pôle critique et cas sans divergence (p. 115). **Vérifié.** Une coupe critique chargée impose un pôle exact à gauche et interdit toute récupération finie au seuil. Sinon, le temps limite est fini, optimal et atteint. [Preuve Lean](TST/CriticalRecovery.lean) · [Lot 65](README.md#lot-65).
 
 **Q08 · Ralentissement, sensibilité et marge robuste** (R, § 32.4, p. 116)
 
-- Proposition **32.4** — Régularité avant le seuil (p. 116).
-- Proposition **32.5** — Certificat conservateur sous bornes (p. 116).
+- Proposition **32.4** — Régularité avant le seuil (p. 116). **Vérifié.** Lean vérifie la continuité, la monotonie, la convexité, les dérivées unilatérales et la dérivée en coordonnées logarithmiques sur une branche active. [Preuve Lean](TST/RecoverySensitivity.lean) · [Lot 65](README.md#lot-65).
+- Proposition **32.5** — Certificat conservateur sous bornes (p. 116). **Vérifié.** La combinaison des capacités minimales et des arrivées maximales donne la borne optimale lorsqu’elle est admissible et que ses marges sont strictement positives. [Preuve Lean](TST/RecoverySensitivity.lean) · [Lot 65](README.md#lot-65).
 
 ### 33. Réplication et préservation des possibilités de résolution (p. 117–118)
 

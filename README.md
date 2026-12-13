@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 64 couvrent 173 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 65 couvrent 178 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -1089,6 +1089,31 @@ La preuve suppose le potentiel différentiable et son gradient différentiable a
 **[31.4 — Gardes et temps d’atteinte](TST/ScaleCovariance.lean).** Pour une garde transportée par $D$, le premier temps d’atteinte devient $T/a$. La preuve prend un infimum dans les réels étendus positifs. Elle couvre un infimum non atteint et une cible jamais atteinte. Pour les exécutions hybrides finies du chapitre 26, le transport des domaines, de l’événement sélectionné après priorité et des réinitialisations préserve l’ordre des événements. Les observations sont transformées sur chaque segment. Les exécutions avec accumulation infinie de sauts restent hors du cadre.
 
 **[Complément du § 31.4 — Spectre et résonance](TST/ScaleResponse.lean).** À partir des quatre opérateurs de la linéarisation transformée, Lean vérifie $\operatorname{spec}(A_\rho)=a\operatorname{spec}(A)$ et $N^{-1}G_\rho(as)E=G(s)$. Pour une même mesure du gain, un maximum hors du spectre à la fréquence $\omega$ correspond à un maximum à $a\omega$ de même amplitude normalisée, et réciproquement. La preuve ne suppose aucune résonance et ce complément reste hors du total numéroté.
+
+## Lot 65
+
+Les cinq résultats du chapitre 32 portent le total à **178 sur 195**. Les preuves reprennent le modèle du [chapitre 28](#lot-58) avec des ressources indépendantes, un travail divisible et un partage libre sans délai. Chaque type a accès à une ressource de capacité positive. Une coupe $A$ regroupe des types qui sollicitent un ensemble de ressources de capacité totale $k(A)$.
+
+**[32.1 — Excitation uniforme](TST/CriticalMargin.lean).** Pour une demande non nulle, le pic optimal de charge varie proportionnellement au multiplicateur $\rho$. Les mêmes coupes maximisent la charge pour tout $\rho>0$. Le plus grand multiplicateur admissible vaut
+
+$$
+\rho_c=\min_{A:\lambda(A)>0}\frac{k(A)}{\lambda(A)}=\frac{1}{\chi_*(\lambda)}.
+$$
+
+Le minimum est atteint. Au seuil, les coupes qui le réalisent sont exactement les coupes non vides saturées. Pour une demande nulle, tout multiplicateur positif est admissible.
+
+**[32.2 — Échéance de récupération](TST/CriticalMargin.lean).** Avec un stock initial $q$ et une échéance $T>0$, chaque coupe doit vérifier $q(A)/T+\rho\lambda(A)\le k(A)$. Le bilan intégré donne la nécessité pour tout service admissible. La réciproque construit un service qui vide les stocks sans dépasser leur valeur initiale, puis les maintient à zéro. La preuve accepte des marges nulles. Elle caractérise l’intervalle des multiplicateurs admissibles, y compris les cas où il est vide ou non borné.
+
+**[32.3 — Divergence au seuil](TST/CriticalRecovery.lean).** Sur les coupes critiques, le plus grand rapport $q(A)/\lambda(A)$ détermine le coefficient $B$. Deux situations sont possibles.
+
+- Si $B>0$, le temps optimal vaut **exactement** $B/(\rho_c-\rho)$ sur un voisinage à gauche du seuil. Il tend vers l’infini et aucun service admissible ne vide le stock en temps fini au seuil.
+- Si $B=0$, le temps reste borné. Sa limite est le maximum des délais des coupes non critiques, avec zéro pour un maximum vide. Lean construit un service qui atteint ce minimum au seuil. Pour un stock initial nul, le temps vaut zéro.
+
+Le calcul utilise la division réelle de Lean, qui renvoie zéro en cas de dénominateur nul. Au seuil, la formule numérique seule ne certifie donc aucune récupération. Les preuves de faisabilité et d’impossibilité reposent sur le bilan intégré.
+
+**[32.4 — Sensibilité](TST/RecoverySensitivity.lean).** Avant le seuil, le temps optimal est continu, croissant au sens large et convexe. Une coupe strictement dominante reste active localement. Pour un stock non nul et $\rho>0$, l’élasticité sur une branche active vaut $\rho\lambda(A)/(k(A)-\rho\lambda(A))$. Aux égalités entre coupes à l’intérieur de l’intervalle, les dérivées unilatérales existent et celle de gauche est inférieure ou égale à celle de droite.
+
+**[32.5 — Marge robuste](TST/RecoverySensitivity.lean).** Les capacités minimales et les arrivées maximales donnent une borne supérieure sur le temps de récupération si toutes les marges correspondantes sont positives. Lorsque cette combinaison est autorisée, elle atteint le pire temps. Une perte $\varepsilon$ sur une marge $m>\varepsilon>0$ multiplie le délai de la coupe par $m/(m-\varepsilon)$.
 
 ## Reproduire la vérification
 
