@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 52 couvrent 153 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 53 couvrent 155 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -852,6 +852,22 @@ Pour les exécutions hybrides à nombre fini de sauts, le modèle déclenche le 
 Le quotient préserve toutes les traces. Pour une machine accessible, toute autre réalisation déterministe accessible du même comportement se projette sur ce quotient. À nombre égal d’états, cette projection est un isomorphisme préservant l’état initial, les observations, les transitions et leurs étiquettes. Deux machines accessibles sont équivalentes exactement lorsque leurs quotients minimaux initialisés sont isomorphes.
 
 Pour un alphabet fini et des sorties à égalité décidable, Lean fournit un test de l’équivalence de deux états. Sur la chaîne $0\to1\to2\to3\to3$, l’observation est constante et l’étiquette indique si l’état de départ de la transition vaut au moins 2. Une commande ne distingue pas 0 de 1, deux commandes les distinguent. Les états 2 et 3 restent indiscernables pour tout mot. Lean vérifie que les quatre états sont accessibles et que le quotient en a exactement trois.
+
+## Lot 53
+
+**[Théorème 26.3 — Signature de Markov finie](TST/MarkovSignature.lean).** On considère les systèmes linéaires discrets réels $x_{t+1}=Ax_t+Bu_t$, $y_t=Cx_t+Du_t$, initialisés à zéro. Pour deux réalisations d’ordres $n_A$ et $n_B$ avec les mêmes espaces d’entrée et de sortie, Lean démontre que les sorties coïncident à tout instant pour toute suite d’entrées si et seulement si
+
+$$
+D_A=D_B,\qquad C_A A_A^k B_A=C_B A_B^k B_B \quad (0\leq k<n_A+n_B).
+$$
+
+Une impulsion donne le terme direct à l’instant zéro et les paramètres de Markov aux instants suivants. Pour la réciproque, Lean applique Cayley–Hamilton à la dynamique sur l’espace produit. L’égalité de toutes les réponses impulsionnelles s’étend par récurrence aux entrées arbitraires. Le critère porte sur des égalités exactes.
+
+**[Théorème 26.4 — Ordre minimal dans la classe linéaire](TST/HankelRealization.lean).** Lean représente la matrice de Hankel par l’application linéaire qui envoie les entrées passées, rangées de la plus récente à la plus ancienne, sur les sorties futures à entrée nulle. La preuve vérifie la formule de chaque bloc $CA^{i+j}B$. Pour un système d’ordre $n$, toute troncature carrée d’au moins $n$ lignes et $n$ colonnes de blocs donne le même rang.
+
+La réalisation construite prend pour état la suite des sorties futures d’un état atteignable en l’absence de nouvelles entrées. L’évolution libre décale cette suite et la sortie lit sa première composante. Le rang de Hankel est la dimension de cet espace. Toute réalisation linéaire équivalente a au moins cette dimension. Deux réalisations qui atteignent ce minimum sont reliées par un changement de coordonnées linéaire inversible qui entrelace $A$, $B$ et $C$ et préserve $D$.
+
+**Exemple vérifié.** Pour $x_{t+1}=(u_t,x_{2,t}+u_t)$ et $y_t=x_{1,t}$, la seconde coordonnée accumule les entrées. Lean prouve que le système produit les mêmes sorties qu’un retard d’un pas et que le rang de $\mathsf H_2$ vaut 1. Une garde portant sur la seconde coordonnée modifierait le contrat d’observation.
 
 ## Reproduire la vérification
 

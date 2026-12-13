@@ -39,6 +39,8 @@ import TST.ContractSignature
 import TST.ContractAccounts
 import TST.CommonProjection
 import TST.MinimalMachine
+import TST.MarkovSignature
+import TST.HankelRealization
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -390,6 +392,19 @@ run_cmd do
       ``TST.Machine.minimal_unique, ``TST.Machine.equivalent_iff_minimal_iso,
       ``TST.Machine.chain_test, ``TST.Machine.chain_accessible,
       ``TST.Machine.chain_minimum,
+      ``TST.LinearSystem.orbit_mem, ``TST.LinearSystem.markov_apply,
+      ``TST.LinearSystem.impulse_state, ``TST.LinearSystem.impulse_response,
+      ``TST.LinearSystem.equivalent_iff_markov, ``TST.LinearSystem.finite_markov,
+      ``TST.LinearSystem.observe_apply, ``TST.LinearSystem.hankel_blocks,
+      ``TST.LinearSystem.rank_bound, ``TST.LinearSystem.column_mem,
+      ``TST.LinearSystem.core_le, ``TST.LinearSystem.core_eq,
+      ``TST.LinearSystem.reach_single, ``TST.LinearSystem.core_range,
+      ``TST.LinearSystem.truncate_injective, ``TST.LinearSystem.hankel_rank,
+      ``TST.LinearSystem.shift_observe, ``TST.LinearSystem.shift_closed,
+      ``TST.LinearSystem.minimal_power, ``TST.LinearSystem.minimize_equivalent,
+      ``TST.LinearSystem.core_bound, ``TST.LinearSystem.minimal_order,
+      ``TST.LinearSystem.minimal_observe, ``TST.LinearSystem.minimal_similarity,
+      ``TST.LinearSystem.hidden_equivalent, ``TST.LinearSystem.hidden_rank_one,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

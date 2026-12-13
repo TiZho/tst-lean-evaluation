@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 52 couvrent 153 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 53 couvrent 155 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -799,11 +799,11 @@ Distinguer quotient déterministe fini, réalisation linéaire à état initial 
 
 **Z07 · Critère fini d’équivalence linéaire dynamique** (T, § 26.3, p. 97)
 
-- Théorème **26.3** — Signature de Markov finie (p. 97).
+- Théorème **26.3** — Signature de Markov finie (p. 97). **Vérifié.** À état initial nul, l’égalité du terme direct et des $n_A+n_B$ premiers paramètres de Markov équivaut à l’égalité des sorties pour toute suite d’entrées. [Preuve Lean](TST/MarkovSignature.lean) · [Lot 53](README.md#lot-53).
 
 **Z08 · Dimension minimale et mémoire observable** (T, § 26.4, p. 97)
 
-- Théorème **26.4** — Ordre minimal dans la classe linéaire (p. 98).
+- Théorème **26.4** — Ordre minimal dans la classe linéaire (p. 98). **Vérifié.** Le rang de la matrice de Hankel en blocs donne la dimension minimale. Lean construit une réalisation de cet ordre et prouve l’unicité à changement de coordonnées inversible près. [Preuve Lean](TST/HankelRealization.lean) · [Lot 53](README.md#lot-53).
 
 **Z09 · Raideur effective : équivalence statique seulement** (R + T, § 26.5, p. 98)
 
