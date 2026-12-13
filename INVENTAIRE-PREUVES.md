@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 65 couvrent 178 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 66 couvrent 181 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -958,15 +958,15 @@ Déclarer l’indépendance des ressources et le partage du travail pour la rép
 
 **Q09 · Scalabilité homologue par réplication indépendante** (R, § 33.1, p. 117)
 
-- Théorème **33.1** — Réplication entière et partage libre (p. 117).
+- Théorème **33.1** — Réplication entière et partage libre (p. 117). **Vérifié.** Les copies multiplient les capacités de coupe et les demandes réalisables par $n$. Avec les arrivées répliquées, le temps minimal est inchangé à stock répliqué et divisé par $n$ à stock total fixe. Lean vérifie aussi le pic, les indicateurs de vidage et un cas de surcharge par mauvais routage. [Preuve Lean](TST/ResourceReplication.lean) · [Lot 66](README.md#lot-66).
 
 **Q10 · Superposition de sources : fluctuations non homologues** (R, § 33.2, p. 118)
 
-- Proposition **33.2** — Variance de l’agrégation (p. 118).
+- Proposition **33.2** — Variance de l’agrégation (p. 118). **Vérifié.** La décomposition exacte fait intervenir toutes les covariances par paires. Lean traite les sources indépendantes ou synchronisées et la borne de Bienaymé–Tchebychev sur une fenêtre. [Preuve Lean](TST/SourceAggregation.lean) · [Lot 66](README.md#lot-66).
 
 **Q11 · Équivalence et commutation avec la réplication** (R, § 33.3, p. 118)
 
-- Corollaire **33.3** — Une équivalence complète ne se perd pas par homothétie (p. 118).
+- Corollaire **33.3** — Une équivalence complète ne se perd pas par homothétie (p. 118). **Vérifié.** La réplication préserve les signatures égales et commute avec le regroupement des profils. Lean vérifie aussi le transport des réponses et un exemple où un essai commun ne distingue pas deux capacités différentes. [Preuve Lean](TST/ResourceReplication.lean) · [Lot 66](README.md#lot-66).
 
 ### 34. Exposants hétérogènes et transitions de goulot (p. 119–121)
 

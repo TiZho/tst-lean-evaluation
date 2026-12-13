@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 65 couvrent 178 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 66 couvrent 181 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -1114,6 +1114,33 @@ Le calcul utilise la division réelle de Lean, qui renvoie zéro en cas de déno
 **[32.4 — Sensibilité](TST/RecoverySensitivity.lean).** Avant le seuil, le temps optimal est continu, croissant au sens large et convexe. Une coupe strictement dominante reste active localement. Pour un stock non nul et $\rho>0$, l’élasticité sur une branche active vaut $\rho\lambda(A)/(k(A)-\rho\lambda(A))$. Aux égalités entre coupes à l’intérieur de l’intervalle, les dérivées unilatérales existent et celle de gauche est inférieure ou égale à celle de droite.
 
 **[32.5 — Marge robuste](TST/RecoverySensitivity.lean).** Les capacités minimales et les arrivées maximales donnent une borne supérieure sur le temps de récupération si toutes les marges correspondantes sont positives. Lorsque cette combinaison est autorisée, elle atteint le pire temps. Une perte $\varepsilon$ sur une marge $m>\varepsilon>0$ multiplie le délai de la coupe par $m/(m-\varepsilon)$.
+
+## Lot 66
+
+Les trois résultats du chapitre 33 portent le total à **181 sur 195**. L’indépendance des ressources signifie que chaque copie dispose de sa propre capacité. L’indépendance probabiliste des sources intervient séparément dans le calcul des fluctuations.
+
+**[33.1 — Réplication et partage libre](TST/ResourceReplication.lean).** Lean indexe les ressources par les couples formés du numéro de copie et de la ressource initiale. Chaque copie conserve les mêmes accès. Pour $n\geq 1$, chaque capacité de coupe est multipliée par $n$, l’ensemble des demandes réalisables devient $n\mathcal P$ et le pic optimal de charge pour $nd$ reste celui de $d$. La preuve construit un routage en recopiant les flux initiaux sur chaque copie.
+
+Sous les marges strictes du [modèle de récupération](#lot-58), on minimise le délai de vidage en imposant que le stock reste ensuite à zéro. Les deux scénarios donnent les valeurs suivantes.
+
+| Ressources | Arrivées | Stock initial total | Temps minimal |
+|---|---|---|---|
+| Initiales | $\lambda$ | $q$ | $T$ |
+| $n$ copies | $n\lambda$ | $nq$ | $T$ |
+| $n$ copies | $n\lambda$ | $q$ | $T/n$ |
+
+Sur les trajectoires de vidage homologues, la réplication des capacités de stock conserve la charge normalisée, l’exposition et le ratio alpha sur les fenêtres correspondantes. Le choix du routage reste décisif. Lean vérifie que deux copies de capacité 1 peuvent servir une demande de 2 et qu’envoyer les deux unités à la première copie la surcharge.
+
+**[33.2 — Agrégation de sources](TST/SourceAggregation.lean).** Pour $n$ volumes de fenêtre de même variance finie $\sigma^2$, la variance de la moyenne est
+
+$$
+\operatorname{Var}(\bar X)=\frac{\sigma^2}{n}
++\frac{2}{n^2}\sum_{i<j}\operatorname{Cov}(X_i,X_j).
+$$
+
+L’indépendance deux à deux suffit pour obtenir $\sigma^2/n$. La synchronisation presque sûre conserve $\sigma^2$. Si les moyennes sont égales, $n>1$ et $\sigma^2>0$, Lean prouve que la moyenne des sources indépendantes et une copie synchronisée ont la même espérance et des lois différentes. Dans le cas indépendant, la probabilité d’un écart d’au moins $\delta>0$ à la moyenne commune est majorée par $\sigma^2/(n\delta^2)$. Cette borne de Bienaymé–Tchebychev porte sur une fenêtre fixée et ne contrôle pas le maximum temporel d’un stock.
+
+**[33.3 — Équivalence et regroupement](TST/ResourceReplication.lean).** Deux architectures de même signature conservent après réplication les mêmes demandes réalisables, pics et temps de récupération. Le poids de chaque profil devient $n w(B)$, quel que soit l’ordre de la réplication et du regroupement. La preuve transporte aussi l’égalité des réponses sur une même enveloppe d’entrées sous les transformations du [chapitre 31](#lot-64). Un essai commun ne suffit pas à établir l’équivalence. Deux capacités de 1 et 2 acceptent toutes deux la demande 0,5, mais seule la seconde accepte 1,5.
 
 ## Reproduire la vérification
 

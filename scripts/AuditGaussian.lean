@@ -61,6 +61,8 @@ import TST.ScaleResponse
 import TST.CriticalMargin
 import TST.CriticalRecovery
 import TST.RecoverySensitivity
+import TST.ResourceReplication
+import TST.SourceAggregation
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -650,6 +652,36 @@ run_cmd do
       ``TST.Capacity.Critical.robust_bound,
       ``TST.Capacity.Critical.worst_corner,
       ``TST.Capacity.Critical.margin_loss,
+      ``TST.Replication.copies_nonneg,
+      ``TST.Replication.cut_copies,
+      ``TST.Replication.weight_copies,
+      ``TST.Replication.peak_copies,
+      ``TST.Replication.stable_copies,
+      ``TST.Replication.copy_routing,
+      ``TST.Replication.feasible_copies,
+      ``TST.Replication.profiles_copies,
+      ``TST.Replication.time_copies,
+      ``TST.Replication.fixed_stock_time,
+      ``TST.Replication.optimal_times,
+      ``TST.Replication.service_copies,
+      ``TST.Replication.stock_copies,
+      ``TST.Replication.records_copies,
+      ``TST.Replication.indicators,
+      ``TST.Replication.signature_copies,
+      ``TST.Replication.equivalent_copies,
+      ``TST.Replication.group_commutes,
+      ``TST.Replication.response_transport,
+      ``TST.Replication.single_feasible,
+      ``TST.Replication.one_trial,
+      ``TST.Replication.concentrated_policy,
+      ``TST.Replication.average_memLp,
+      ``TST.Replication.average_mean,
+      ``TST.Replication.sum_variance,
+      ``TST.Replication.average_variance,
+      ``TST.Replication.independent_variance,
+      ``TST.Replication.synchronized,
+      ``TST.Replication.different_laws,
+      ``TST.Replication.window_chebyshev,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

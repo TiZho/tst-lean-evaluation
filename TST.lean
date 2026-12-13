@@ -140,3 +140,5 @@ public import TST.ScaleResponse
 public import TST.CriticalMargin
 public import TST.CriticalRecovery
 public import TST.RecoverySensitivity
+public import TST.ResourceReplication
+public import TST.SourceAggregation
