@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 54 couvrent 155 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 55 couvrent 158 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -890,6 +890,26 @@ E_{\rm diss}(T)=\int_0^T b\dot x(t)^2\,dt=\frac{1-e^{-2kT/b}}{2k}.
 $$
 
 Pour $k=1$, passer de $b=1$ à $b=10$ conserve la loi statique et porte le temps de réponse de 1 à 10. À déplacement égal, la puissance dissipée est divisée par dix. Dans les deux cas, l’énergie dissipée tend vers $1/2$. L’identité $\tau P_{\rm diss}(0)=1/k$ dépend du modèle et de la force unitaire. Le § 26.5 est un complément hors du décompte des 195 résultats.
+
+## Lot 55
+
+**[Théorème 27.1 — Remplacement dans une boucle bien posée](TST/ParentSubstitution.lean).** Le parent utilise la réponse du composant à travers une interface commune. Pour chaque excitation externe, si l’entrée réalisée reste dans l’enveloppe où les opérateurs coïncident, la première trajectoire satisfait aussi les équations de la seconde boucle. L’unicité dans cette boucle donne l’égalité des trajectoires et des observations. Lean traite également le cas discret où l’entrée à chaque pas ne dépend que des sorties antérieures. Dans une boucle à solutions multiples, les ensembles de solutions admissibles coïncident, mais deux sélections peuvent différer.
+
+**[Théorème 27.2 — Budget composé par résolvante positive](TST/ParentSubstitution.lean).** Lean compare d’abord les deux composants à entrée identique, puis applique le gain du composant de comparaison au changement d’entrée. Pour les gains non négatifs $M_{ij}=g_i l_{ij}$ et un rayon spectral $\rho(M)<1$, la [résolvante positive du chapitre 5](TST/Cascade.lean) donne, composante par composante,
+
+$$
+e\leq\varepsilon+Me\quad\Longrightarrow\quad e\leq(I-M)^{-1}\varepsilon.
+$$
+
+Les écarts sont les supremums des distances de sortie sur l’horizon considéré. Si la variation d’une garde est majorée par la somme pondérée de ces distances, une marge nominale strictement supérieure à $a^\top(I-M)^{-1}\varepsilon$ garantit une garde réelle strictement positive à chaque instant. Les trajectoires sont supposées exister. Pour un graphe sans cycle, la somme des contributions est finie. Pour tout facteur $r>1$, la boucle scalaire de gain $1-1/r$ admet exactement l’écart $r\varepsilon$ pour un apport constant $\varepsilon>0$.
+
+**[Théorème 27.3 — Transfert des horizons gagnants](TST/WinningTransfer.lean).** Dans les jeux à états observés, le transfert choisit la commande avant la perturbation. Chaque successeur possible doit ensuite correspondre à un successeur du jeu de départ. Sous cette condition dans les deux sens et avec les mêmes étiquettes de sûreté et de cible, les états reliés ont les mêmes horizons gagnants, le même rang de récupération, même infini, et la même appartenance au noyau viable. La preuve distingue l’atteinte au plus tard à l’horizon de la présence dans la cible à l’échéance. Elle accepte des jeux de tailles différentes.
+
+**[Complément du § 27.4 — Informations perdues par l’interface](TST/InterfaceExamples.lean).** Lean vérifie trois contre-exemples hors décompte.
+
+- Deux bits équitables ont les mêmes marginales, que le second copie le premier ou le nie. La probabilité que les deux sorties coïncident vaut respectivement 1 et 0.
+- Avec une capacité partagée de 1, chaque débit peut atteindre 1 séparément. La paire $(1,1)$ exige deux capacités indépendantes dans cet exemple.
+- Sur trois créneaux de même durée, le profil régulier a pour couples (entrée, résolution) $(1,1)$ à chaque pas. Le profil en rafale donne $(2,1)$, $(1/4,1/2)$ et $(3/4,3/2)$. Les deux profils ont un volume entrant et un volume résolu de 3 chacun, un ratio global de 1 et une moyenne des trois ratios de 1. Depuis un stock nul, le premier reste à zéro. Le second dépasse la capacité de $1/2$ dès le premier pas avant de revenir à zéro.
 
 ## Reproduire la vérification
 

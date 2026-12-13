@@ -122,3 +122,6 @@ public import TST.MarkovSignature
 public import TST.HankelRealization
 public import TST.EffectiveStiffness
 public import TST.DampedResponse
+public import TST.ParentSubstitution
+public import TST.WinningTransfer
+public import TST.InterfaceExamples

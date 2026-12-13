@@ -43,6 +43,9 @@ import TST.MarkovSignature
 import TST.HankelRealization
 import TST.EffectiveStiffness
 import TST.DampedResponse
+import TST.ParentSubstitution
+import TST.WinningTransfer
+import TST.InterfaceExamples
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -420,6 +423,20 @@ run_cmd do
       ``TST.Stiffness.Spring.dissipated_exact, ``TST.Stiffness.Spring.time_loss,
       ``TST.Stiffness.Spring.same_static_different_times, ``TST.Stiffness.Spring.different_trajectories,
       ``TST.Stiffness.Spring.rescaled_response, ``TST.Stiffness.Spring.same_total_different_rates,
+      ``TST.Parent.admissible_solutions, ``TST.Parent.replacement,
+      ``TST.Parent.multiple_solutions, ``TST.Parent.discrete_replacement,
+      ``TST.Parent.interaction_nonnegative, ``TST.Parent.error_inequality,
+      ``TST.Parent.resolvent_budget, ``TST.Parent.network_budget,
+      ``TST.Parent.parent_guard, ``TST.Parent.pointwise_error,
+      ``TST.Parent.network_guard, ``TST.Parent.acyclic_budget,
+      ``TST.Parent.scalar_amplification, ``TST.WinningTransfer.paired_plan,
+      ``TST.WinningTransfer.paired_wins, ``TST.WinningTransfer.layer_transfer,
+      ``TST.WinningTransfer.hit_transfer, ``TST.WinningTransfer.kernel_all,
+      ``TST.WinningTransfer.kernel_transfer, ``TST.WinningTransfer.same_rank,
+      ``TST.WinningTransfer.winning_horizons, ``TST.InterfaceExamples.fair_marginals,
+      ``TST.InterfaceExamples.opposite_guards, ``TST.InterfaceExamples.same_local_rates,
+      ``TST.InterfaceExamples.joint_capacity, ``TST.InterfaceExamples.same_averages,
+      ``TST.InterfaceExamples.burst_overflow,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

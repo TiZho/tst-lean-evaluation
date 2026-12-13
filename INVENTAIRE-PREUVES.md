@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 54 couvrent 155 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 55 couvrent 158 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -815,19 +815,19 @@ Déclarer les ports, la boucle et les contraintes partagées. Le transfert des h
 
 **Z10 · Substitution exacte sous interface complète** (T, § 27.1, p. 99)
 
-- Théorème **27.1** — Remplacement dans une boucle bien posée (p. 99).
+- Théorème **27.1** — Remplacement dans une boucle bien posée (p. 99). **Vérifié.** L’égalité des réponses sur l’enveloppe et l’unicité de la solution préservent les observations du parent. [Preuve Lean](TST/ParentSubstitution.lean) · [Lot 55](README.md#lot-55).
 
 **Z11 · Amplification des erreurs par les interactions** (T, § 27.2, p. 99)
 
-- Théorème **27.2** — Budget composé par résolvante positive (p. 99).
+- Théorème **27.2** — Budget composé par résolvante positive (p. 99). **Vérifié.** Sous $\rho(M)<1$ avec gains non négatifs, Lean déduit des estimations locales la borne sur les écarts et la marge suffisante pour la garde parentale. [Preuve Lean](TST/ParentSubstitution.lean) · [Lot 55](README.md#lot-55).
 
 **Z12 · Préserver les possibilités de résolution robuste** (T, § 27.3, p. 100)
 
-- Théorème **27.3** — Transfert des horizons gagnants (p. 100).
+- Théorème **27.3** — Transfert des horizons gagnants (p. 100). **Vérifié.** Les relations alternées dans les deux sens préservent les horizons, les rangs de récupération et l’appartenance au noyau viable. [Preuve Lean](TST/WinningTransfer.lean) · [Lot 55](README.md#lot-55).
 
 **Z13 · Obstructions à une composition trop pauvre** (R, § 27.4, p. 100)
 
-- Complément — Construire des marginales identiques de couplages opposés, deux composants limités par une ressource commune et des flux de même alpha moyen aux rafales différentes.
+- Complément — **Formalisé.** Couplages opposés à marginales identiques, capacité partagée et dépassement transitoire malgré des ratios moyens et globaux identiques. [Preuve Lean](TST/InterfaceExamples.lean) · [Lot 55](README.md#lot-55).
 
 ### 28. Coupes, canaux et réalisations capacitaires (p. 101–104)
 
