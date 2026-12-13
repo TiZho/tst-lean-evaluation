@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 50 couvrent 148 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 51 couvrent 151 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -770,20 +770,20 @@ Fixer le contrat et les primitives observées avant toute comparaison. La compos
 
 **Z01 · Observation contractuelle et quatre relations distinctes** (D + R, § 25.1, p. 93)
 
-- Définition **25.1** — Signature comportementale (p. 93).
-- Proposition **25.2** — Équivalence et raffinement (p. 93).
+- Définition **25.1** — Signature comportementale (p. 93). **Formalisée** pour les trajectoires déterministes par excitation et par canal. [Définition Lean](TST/ContractSignature.lean).
+- Proposition **25.2** — Équivalence et raffinement (p. 93). **Vérifié.** Toute projection fixe des signatures préserve leur égalité. [Preuve Lean](TST/ContractSignature.lean) · [Lot 51](README.md#lot-51).
 
 **Z02 · Proximité, budgets et absence de transitivité à seuil fixe** (D + R, § 25.2, p. 94)
 
-- Proposition **25.3** — Composition des erreurs (p. 94).
+- Proposition **25.3** — Composition des erreurs (p. 94). **Vérifié.** Les budgets s’additionnent canal par canal. Trois réponses constantes montrent l’échec de la transitivité à seuil fixe strictement positif. [Preuve Lean](TST/ContractSignature.lean) · [Lot 51](README.md#lot-51).
 
 **Z03 · Ce que l’interface doit conserver des primitives** (R + T, § 25.3, p. 94)
 
-- Proposition **25.4** — Transport des comptes et des indicateurs (p. 94).
+- Proposition **25.4** — Transport des comptes et des indicateurs (p. 94). **Vérifié.** Le stock initial et les volumes cumulés déterminent les stocks et les trois statuts du ratio. À capacités communes, les charges, expositions et gardes déclarées sont préservées. [Preuve Lean](TST/ContractAccounts.lean) · [Lot 51](README.md#lot-51).
 
 **Z04 · Familles d’architectures et choix de conception** (D + R, § 25.4, p. 95)
 
-- Complément — Définir signature suffisante et signature complète. Sous compacité, non-vacuité et continuité du coût, justifier l’atteinte du minimum.
+- Complément — **Formalisé.** Signatures suffisantes et complètes, atteinte du minimum sur un compact non vide pour un coût continu, et optimalité de Pareto sous stricte monotonie du coût par rapport aux critères. [Preuve Lean](TST/ContractSignature.lean) · [Lot 51](README.md#lot-51).
 
 ### 26. Signatures suffisantes et réalisations minimales (p. 96–98)
 

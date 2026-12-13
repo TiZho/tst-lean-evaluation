@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 50 couvrent 148 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 51 couvrent 151 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -826,6 +826,20 @@ Les cinq exemples des §§ 24.1 à 24.5 complètent le [§ 24.6](#lot-49). Les p
 **[Élimination séquentielle](TST/AdaptiveExample.lean) (§ 24.4).** Sous les hypothèses de la borne uniforme, il existe un événement de probabilité au moins $0{,}95$ sur lequel deux coûts moyens observés de $0{,}2$ et $0{,}5$ à 1 000 observations chacun impliquent le même ordre des moyennes vraies. Le rayon vaut alors environ $0{,}0967$. À 10 observations, le rayon de $0{,}6887$ laisse même les moyennes inversées compatibles avec les intervalles.
 
 **[Transport gaussien](TST/TransportExample.lean) (§ 24.5).** Pour $\sigma=1$, une moyenne et un écart-type initiaux de 2 et un pas $h=1/2$, l’unique minimiseur JKO a pour moyenne $4/3$ et pour écart-type $(2+\sqrt 7)/3\simeq 1{,}54858$. La diminution stricte de KL couvre le coût quadratique de transport. L’interpolation par une même normale standard réalise la distance de Wasserstein à vitesse constante. La moyenne discrète $4/3$ dépasse la moyenne continue $2e^{-1/2}$.
+
+## Lot 51
+
+**[Proposition 25.2 — Équivalence et raffinement](TST/ContractSignature.lean).** La signature déterministe associe à chaque excitation admissible les trajectoires des canaux observés. Les réalisations peuvent avoir des espaces d’état différents. À initialisation et horizon fixés, l’égalité de ces signatures définit une équivalence. Appliquer la même projection aux deux signatures conserve leur égalité. Cela couvre la restriction des entrées, des temps et des canaux.
+
+Deux réalisations admissibles peuvent donner des réponses différentes. Même si elles coïncident sur un canal, un parent qui lit un autre canal peut les distinguer. Lean donne un exemple à deux bits et démontre une condition suffisante de substitution lorsque la réponse de chaque parent se déduit de la signature choisie.
+
+**[Proposition 25.3 — Composition des erreurs](TST/ContractSignature.lean).** Le supremum des distances entre trajectoires est pris sur les excitations, séparément pour chaque canal. L’inégalité triangulaire donne un budget composé $\varepsilon_j+\eta_j$, même pour des distances éventuellement infinies. Avec une distance symétrique, deux réalisations à distance au plus $\varepsilon_j$ d’une même référence sont à distance au plus $2\varepsilon_j$ l’une de l’autre. Les réponses constantes $0,\varepsilon,2\varepsilon$ atteignent cette borne et réfutent la transitivité pour tout seuil réel $\varepsilon>0$. À seuil nul, on retrouve l’égalité exacte si chaque distance sépare les trajectoires.
+
+**[Proposition 25.4 — Transport des comptes et des indicateurs](TST/ContractAccounts.lean).** Pour chaque canal, Lean représente les volumes cumulés par deux fonctions croissantes à valeurs réelles. Les volumes sur $(a,b]$ sont les différences des relevés aux deux bornes. À frontière, unités et conventions communes, le bilan complet détermine toute la trajectoire du stock à partir du stock initial et des deux cumuls. Il préserve ainsi les valeurs finies d’$\alpha$ et ses statuts inactif et infini. La conservation des capacités positives constantes de chaque stock entraîne celle de $\chi$ et de $\nu$. Une garde commune calculée à partir des comptes et de ces capacités a donc la même valeur.
+
+Les couples de volumes $(2,1)$ et $(101,100)$ donnent la même variation de stock et des ratios différents. Les couples $(2,1)$ et $(20,10)$ donnent tous deux $\alpha=2$, avec des variations de 1 et 10.
+
+**[Complément du § 25.4 — Choix d’architecture](TST/ContractSignature.lean).** Une signature interne suffisante permet de certifier des couples de paramètres équivalents entre deux familles. Une signature complète retrouve exactement l’ensemble de ces couples. Sur un ensemble admissible compact et non vide, tout coût réel continu atteint son minimum. Si le coût est strictement croissant pour l’ordre composante par composante des critères, ce minimum donne aussi un choix de Pareto. Ce complément est hors décompte.
 
 ## Reproduire la vérification
 

@@ -35,6 +35,8 @@ import TST.MemoryExample
 import TST.FiniteExamples
 import TST.AdaptiveExample
 import TST.TransportExample
+import TST.ContractSignature
+import TST.ContractAccounts
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -355,6 +357,20 @@ run_cmd do
       ``TST.Chapter24.path_endpoints, ``TST.Chapter24.shared_noise,
       ``TST.Chapter24.optimal_interpolation, ``TST.Chapter24.constant_speed,
       ``TST.Chapter24.continuous_flow, ``TST.Chapter24.step_differs_from_flow,
+      ``TST.Contract.signature_iff, ``TST.Contract.exact_equivalence,
+      ``TST.Contract.refinement, ``TST.Contract.restriction,
+      ``TST.Contract.substitution_of_factorization, ``TST.Contract.hidden_coordinate,
+      ``TST.Contract.gap_triangle, ``TST.Contract.compose_budgets,
+      ``TST.Contract.reference_diameter, ``TST.Contract.zero_budget_iff,
+      ``TST.Contract.constant_gap, ``TST.Contract.fixed_threshold_fails,
+      ``TST.Contract.Complete.sufficient, ``TST.Contract.matching_of_sufficient,
+      ``TST.Contract.matching_of_complete, ``TST.Contract.criterion_fixed,
+      ``TST.Contract.minimum_attained, ``TST.Contract.pareto_choice,
+      ``TST.Contract.Ledger.stock_eq, ``TST.Contract.Ledger.readings_complete,
+      ``TST.Contract.Ledger.window_eq, ``TST.Contract.Ledger.alpha_eq,
+      ``TST.Contract.Ledger.finite_alpha, ``TST.Contract.Ledger.capacity_indicators,
+      ``TST.Contract.Ledger.guard_eq, ``TST.Contract.stock_alone_fails,
+      ``TST.Contract.alpha_alone_fails,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
