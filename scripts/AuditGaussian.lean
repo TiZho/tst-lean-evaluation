@@ -54,6 +54,8 @@ import TST.LayerGain
 import TST.LayerFactorization
 import TST.LayerApproximation
 import TST.LayerTension
+import TST.CapacityExamples
+import TST.DiagonalExample
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -548,6 +550,35 @@ run_cmd do
       ``TST.Architecture.Tension.Example.arbitrary_accuracy,
       ``TST.Architecture.Tension.Example.sharp_linear,
       ``TST.Architecture.Tension.Example.hidden_difference,
+      ``TST.Capacity.Cases.Split.weights,
+      ``TST.Capacity.Cases.Split.signature,
+      ``TST.Capacity.Cases.Split.split_cut,
+      ``TST.Capacity.Cases.Split.split_equivalence,
+      ``TST.Capacity.Cases.Split.allocation,
+      ``TST.Capacity.Cases.Split.split_allocation,
+      ``TST.Capacity.Cases.Split.unit_peak,
+      ``TST.Capacity.Cases.Coalition.margins,
+      ``TST.Capacity.Cases.Coalition.overload,
+      ``TST.Capacity.Cases.Coalition.flexible_peak,
+      ``TST.Capacity.Cases.Coalition.matching_summaries,
+      ``TST.Capacity.Cases.Coalition.separated,
+      ``TST.Capacity.Cases.Drain.initial_nn,
+      ``TST.Capacity.Cases.Drain.no_arrivals,
+      ``TST.Capacity.Cases.Drain.with_arrivals,
+      ``TST.Capacity.Cases.Drain.zero_alpha,
+      ``TST.Architecture.Diagonal.target_apply,
+      ``TST.Architecture.Diagonal.on_axis,
+      ``TST.Architecture.Diagonal.gram_eigenvalue,
+      ``TST.Architecture.Diagonal.singular_entry,
+      ``TST.Architecture.Diagonal.spectrum,
+      ``TST.Architecture.Diagonal.target_rank,
+      ``TST.Architecture.Diagonal.target_norm,
+      ``TST.Architecture.Diagonal.thresholds,
+      ``TST.Architecture.Diagonal.narrowest,
+      ``TST.Architecture.Diagonal.exact_at_threshold,
+      ``TST.Architecture.Diagonal.width_two_depth_eight,
+      ``TST.Architecture.Diagonal.width_two_depth_seven,
+      ``TST.Architecture.Diagonal.width_one_depth_eight,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

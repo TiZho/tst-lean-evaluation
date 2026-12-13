@@ -133,3 +133,5 @@ public import TST.LayerGain
 public import TST.LayerFactorization
 public import TST.LayerApproximation
 public import TST.LayerTension
+public import TST.CapacityExamples
+public import TST.DiagonalExample

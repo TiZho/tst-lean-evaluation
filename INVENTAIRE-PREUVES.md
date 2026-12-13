@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 62 couvrent 169 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 63 couvrent 169 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -881,27 +881,27 @@ Fixer les métriques et les normes des opérateurs. Les résultats de factorisat
 
 ### 30. Exemples architecturaux et recherche structurelle (p. 108–110)
 
-Construire les architectures finies et linéaires proposées. Comparer les signatures, les coupes intermédiaires et les temps de récupération.
+Les quatre exemples synthétiques du manuscrit sont vérifiés dans Lean. Ils complètent le décompte des résultats numérotés sans le modifier.
 
 **§ 30.1 · Deux topologies, la même signature de résolution**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- Exemple **vérifié.** Les architectures à trois et six ressources ont la signature (5, 6, 9). Les deux routages de (4, 5) atteignent le pic minimal de 1. [Preuve Lean](TST/CapacityExamples.lean) · [Lot 63](README.md#lot-63).
 
 **§ 30.2 · Une surtension collective invisible dans les marges isolées**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- Exemple **vérifié.** Une charge agrégée de 60 % peut imposer un pic de 120 %. Même à capacités individuelles et totale identiques, une coupe intermédiaire peut distinguer les demandes réalisables. [Preuve Lean](TST/CapacityExamples.lean) · [Lot 63](README.md#lot-63).
 
 **§ 30.3 · Même alpha de vidage, récupération différente**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- Exemple **vérifié.** Sans arrivée, les deux architectures ont α nul et des temps minimaux de 3 et 6. Avec 0,2 unité entrante par type et par unité de temps, ces minima valent 3,75 et 10. [Preuve Lean](TST/CapacityExamples.lean) · [Lot 63](README.md#lot-63).
 
 **§ 30.4 · Largeur, profondeur et approximation d’une même transformation**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- Exemple **vérifié.** Pour la cible $\operatorname{diag}(256,4,1/10)$ et un gain local maximal de 2, la largeur 3 et la profondeur 8 atteignent simultanément les seuils exacts. Les trois autres erreurs optimales valent 1/10, 128 et 4. [Preuve Lean](TST/DiagonalExample.lean) · [Lot 63](README.md#lot-63).
 
 **Z24 · Ce qui est établi, ce qui pourrait devenir fondamental** (R + C, § 30.5, p. 109)
 
-- Complément — Rattacher la synthèse aux résultats des chapitres 25 à 29. Les trois extensions sont suivies comme programmes.
+- Complément — La [synthèse du lot 63](README.md#lot-63) relie les chapitres 25 à 29 à leurs hypothèses. Les trois extensions restent des programmes ouverts.
 
 **§ 30.6 · Programmes ciblés à partir des primitives**
 

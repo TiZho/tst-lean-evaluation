@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 62 couvrent 169 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 63 couvrent 169 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -1034,6 +1034,34 @@ Le premier terme mesure l’effet du changement d’opérateur sur le gradient t
 **Deux limites vérifiées.** Pour $f_n(x)=\sin(nx)/n$ avec $n>0$, l’écart uniforme à la fonction nulle est au plus $1/n$ et l’écart maximal des dérivées vaut 1. Avec le même potentiel quadratique, les deux sorties valent zéro en $x=0$, mais leurs tensions d’entrée valent 1 et 0. Pour les fonctions non linéaires, Lean donne une borne qui fait intervenir séparément l’écart des Jacobiennes et celui des sorties.
 
 Dans la chaîne scalaire à 50 couches du lot 59, les deux blocs se composent exactement en l’identité. À unités fixes et en $x=1$, le potentiel $H(y)=y+y^2/2$ donne une tension de 2 à l’entrée et de $2\times 2^{25}=67\,108\,864$ à la couche 25. Ce calcul concerne la dérivée par rapport à l’activation intermédiaire.
+
+## Lot 63
+
+Le chapitre 30 présente quatre exemples synthétiques. Ces vérifications complètent les 169 résultats numérotés déjà couverts. Les trois programmes de recherche du § 30.6 restent ouverts.
+
+**[§ 30.1 — Deux topologies, une signature](TST/CapacityExamples.lean).** Les trois ressources de capacités 3, 4 et 2 sont scindées en six ressources, de capacités respectives $(1,2)$, $(1{,}5,2{,}5)$ et $(1,1)$. Les deux architectures ont les mêmes poids par profil, les mêmes capacités de coupe $(5,6,9)$ et les mêmes demandes réalisables. Lean vérifie les deux routages de la demande $(4,5)$ et leur pic optimal de 1.
+
+**[§ 30.2 — Surcharge collective](TST/CapacityExamples.lean).** Pour la demande $(3,3,0)$, chaque type utilise au plus 60 % de sa capacité accessible et la charge totale atteint 60 %. Les deux premiers types se partagent pourtant une seule ressource de capacité 5. Leur demande de 6 impose un pic optimal de 120 %. Avec deux ressources entièrement flexibles de même capacité, ce pic tombe à 60 %.
+
+Le second exemple conserve même les capacités individuelles $(2,2,2)$ et la capacité totale 3. La coupe des deux premiers types vaut 3 dans le réseau de ressources par paires et 2,5 dans le réseau de ressources spécialisées avec une ressource flexible. Lean construit un routage de $(1{,}4,1{,}4,0)$ dans le premier réseau et prouve son impossibilité dans le second.
+
+**[§ 30.3 — Même alpha, récupération différente](TST/CapacityExamples.lean).** Pour deux stocks initiaux de 3, Lean vérifie les temps minimaux et leur atteinte dans les quatre cas. Sans arrivée, les deux fenêtres de vidage donnent un rapport fini $\alpha=0$ pour chaque type.
+
+| Arrivées par type | Deux ressources spécialisées de débit 1 chacune | Une ressource flexible de débit 1 |
+|---|---:|---:|
+| 0 | 3 | 6 |
+| 0,2 | 3,75 | 10 |
+
+**[§ 30.4 — Largeur, profondeur et erreur](TST/DiagonalExample.lean).** Lean déduit les valeurs singulières de la cible $M=\operatorname{diag}(256,4,1/10)$ à partir des vecteurs propres de $M^\top M$. Avec un gain limité à 2 par couche, une réalisation exacte exige une largeur interne d’au moins 3 et une profondeur d’au moins 8. Le lot 60 donne une réalisation aux deux seuils. Le lot 61 donne les trois autres minima atteints.
+
+| Largeur interne | Profondeur | Erreur minimale en norme opérateur |
+|---:|---:|---:|
+| 3 | 8 | 0 |
+| 2 | 8 | 0,1 |
+| 2 | 7 | 128 |
+| 1 | 8 | 4 |
+
+**§ 30.5 — Portée des résultats.** Les [contrats d’observation](#lot-51) déterminent ce que préservent les [signatures déterministes](#lot-52), [linéaires](#lot-53) ou [statiques](#lot-54). La [substitution](#lot-55) requiert des interfaces et hypothèses compatibles. Les [coupes](#lot-56), [profils](#lot-57) et [temps de récupération](#lot-58) supposent un service divisible sans capacité partagée cachée. Les [gains](#lot-59), [factorisations](#lot-60) et [erreurs optimales](#lot-61) concernent les chaînes linéaires libres. Les [bornes de tension](#lot-62) exigent des hypothèses sur les dérivées. Ces exemples ne mesurent ni les performances matérielles ni l’apprentissage.
 
 ## Reproduire la vérification
 
