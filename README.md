@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 48 couvrent 147 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 49 couvrent 148 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -790,6 +790,28 @@ La [preuve Lean](TST/GaussianMetrics.lean) calcule la matrice de Fisher à parti
 Pour une variation de la moyenne seule, le rapport des deux carrés de vitesse $g_{W_2}/g_{\mathrm{Fisher}}$ vaut $\sigma^2$. Pour une variation du logarithme de l’écart-type seul, ce rapport vaut $\sigma^2/2$. Le théorème `not_proportional` exclut donc un facteur commun à toutes les directions, même en un point fixé.
 
 **Exemple 23.5 — Redondance et objectif qui ne descend pas au quotient (p. 89).** Pour $\mathcal N(a+b,1)$, les quatre coefficients de Fisher valent un. Son noyau est la droite engendrée par $(1,-1)$. Le déplacement $(a,b)\mapsto(a+t,b-t)$ conserve exactement la loi. Le théorème `factor_iff` établit qu’un objectif dépend seulement de la loi si et seulement s’il s’écrit comme une fonction de $a+b$. C’est le cas de $(a+b)^2/2$. En revanche, la valeur de $a$ change le long de cette droite. Cet exemple est formalisé hors du décompte des 195 résultats.
+
+## Lot 49
+
+**Théorème 23.6 — Contraction de Fisher par un canal fixe (p. 89).** On reprend la famille de lois sur alphabet fini du lot 46. Le canal $T(y\mid i)$ est indépendant du paramètre. Pour chaque sortie possible, le score observé est la moyenne des scores complets pondérée par les probabilités a posteriori de l’[expérience finie](TST/Experiment.lean). La [preuve Lean](TST/FisherChannel.lean) en déduit
+
+$$
+s^Y_\theta(y)=\mathbb E_\theta[s^X_\theta(X)\mid Y=y],
+\qquad
+G_X-G_Y=\mathbb E_\theta[\operatorname{Cov}_\theta(s^X_\theta(X)\mid Y)]\succeq 0.
+$$
+
+Le théorème `equality_iff` caractérise la conservation de toute la matrice de Fisher à paramètre fixé. Elle a lieu exactement quand une fonction de la sortie redonne le score complet sur chaque couple entrée-sortie de probabilité strictement positive. Les sorties impossibles ont un poids nul. Si la sortie est indépendante de l’entrée, sa matrice de Fisher est nulle.
+
+**Exemple du § 24.6 — L’information peut survivre à une agrégation.** Pour deux essais de Bernoulli indépendants de paramètre commun $0<\theta<1$, le score du couple dépend seulement du nombre de succès $Y=X_1+X_2$,
+
+$$
+s_\theta(X_1,X_2)=\frac{Y-2\theta}{\theta(1-\theta)},
+\qquad
+G_Y=G_X=\frac{2}{\theta(1-\theta)}.
+$$
+
+Les issues $(0,1)$ et $(1,0)$ ont toutes deux une probabilité positive. Elles donnent la même somme, mais seule la première satisfait la garde $X_1=0$. Les preuves `sum_preserves` et `guard_lost` montrent ainsi qu’une agrégation peut conserver toute l’information de Fisher sur le paramètre et perdre l’information nécessaire à une décision. Cet exemple est hors du décompte des 195 résultats.
 
 ## Reproduire la vérification
 

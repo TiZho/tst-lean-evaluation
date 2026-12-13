@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 48 couvrent 147 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 49 couvrent 148 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -734,7 +734,7 @@ Fixer le modèle paramétrique et le canal d’observation. Les résultats diff�
 
 **S27 · Information perdue par observation ou agrégation** (T + R, § 23.4, p. 89)
 
-- Théorème **23.6** — Contraction de Fisher par un canal fixe (p. 89).
+- Théorème **23.6** — Contraction de Fisher par un canal fixe (p. 89). **Vérifié.** La perte de Fisher est la covariance conditionnelle moyenne du score complet. Elle est nulle exactement lorsque la sortie détermine ce score presque sûrement. [Preuve Lean](TST/FisherChannel.lean) · [Lot 49](README.md#lot-49).
 
 ### 24. Exemples de réduction, récupération et apprentissage (p. 90–92)
 
@@ -762,7 +762,7 @@ Utiliser les données exactes des exemples pour comparer les récurrences, les b
 
 **§ 24.6 · L’information peut survivre à une agrégation**
 
-- Cas du manuscrit à instancier avec ses paramètres et ses conclusions.
+- **Formalisé.** La somme de deux essais de Bernoulli indépendants conserve la Fisher $2/[\theta(1-\theta)]$ du paramètre commun. La somme seule ne permet pas de vérifier la garde $X_1=0$. [Preuve Lean](TST/FisherChannel.lean) · [Lot 49](README.md#lot-49).
 
 ### 25. Équivalence relative aux primitives observées (p. 93–95)
 

@@ -30,6 +30,7 @@ import TST.GaussianJKOLimit
 import TST.ParametricFisher
 import TST.NaturalGradient
 import TST.GaussianMetrics
+import TST.FisherChannel
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -318,6 +319,17 @@ run_cmd do
       ``TST.GaussianMetrics.quadratic_identifiable, ``TST.GaussianMetrics.wasserstein_sq,
       ``TST.GaussianMetrics.wasserstein_speed, ``TST.GaussianMetrics.fisher_form,
       ``TST.GaussianMetrics.not_proportional,
+      ``TST.FisherChannel.observed_sum, ``TST.FisherChannel.impossible,
+      ``TST.FisherChannel.observed_regular, ``TST.FisherChannel.weighted_score,
+      ``TST.FisherChannel.observed_score, ``TST.FisherChannel.metric_loss,
+      ``TST.FisherChannel.covariance_identity, ``TST.FisherChannel.directional_loss,
+      ``TST.FisherChannel.contraction, ``TST.FisherChannel.equality_iff_scores,
+      ``TST.FisherChannel.equality_iff, ``TST.FisherChannel.independent_zero,
+      ``TST.FisherChannel.observed_gradient, ``TST.FisherChannel.constant_zero,
+      ``TST.FisherChannel.pair_regular, ``TST.FisherChannel.sum_preserves,
+      ``TST.FisherChannel.first_lost, ``TST.FisherChannel.pair_score,
+      ``TST.FisherChannel.pair_fisher, ``TST.FisherChannel.count_fisher,
+      ``TST.FisherChannel.guard_lost,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
