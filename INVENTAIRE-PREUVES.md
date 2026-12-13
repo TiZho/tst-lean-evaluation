@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 60 couvrent 167 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 61 couvrent 168 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -873,7 +873,7 @@ Fixer les métriques et les normes des opérateurs. Les résultats de factorisat
 
 **Z22 · Compromis exact entre largeur, gain et erreur externe** (T, § 29.4, p. 107)
 
-- Théorème **29.5** — Distance optimale à une architecture linéaire contrainte (p. 107).
+- Théorème **29.5** — Distance optimale à une architecture linéaire contrainte (p. 107). **Vérifié.** La troncature des directions singulières et le plafonnement des gains atteignent le maximum des deux bornes d’erreur. Lean vérifie le critère de tolérance et l’erreur uniforme optimale sur une boule fermée. [Preuve Lean](TST/LayerApproximation.lean) · [Lot 61](README.md#lot-61).
 
 **Z23 · Quand les gains contrôlent une tension potentielle** (R + T, § 29.5, p. 107)
 

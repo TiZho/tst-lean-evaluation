@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 60 couvrent 167 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 61 couvrent 168 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -999,6 +999,21 @@ $$
 $$
 
 Toute factorisation optimale atteint la même fraction de capacité sur chaque couche. Si un facteur utilisait une fraction plus petite, le produit des normes serait insuffisant pour réaliser $M$. Les matrices peuvent cependant différer. Pour $M=0$, prendre toutes les couches nulles donne un pic nul. Pour une transformation non nulle, le pic minimal en norme tend vers 1 quand la profondeur augmente. Il décroît strictement si $\lVert M\rVert>1$ et croît strictement si $0<\lVert M\rVert<1$.
+
+## Lot 61
+
+**[Théorème 29.5 — Distance optimale à une architecture linéaire contrainte](TST/LayerApproximation.lean).** On conserve les hypothèses du lot 60. La largeur minimale $r$ inclut les dimensions d’entrée et de sortie. Le produit $G=\prod_i g_i$ des gains autorisés borne le gain global. Pour une transformation cible $M$, Lean établit le minimum atteint en norme opérateur
+
+$$
+\min_{\lVert W_i\rVert\le g_i}\lVert M-W_L\cdots W_1\rVert
+=\max\{\sigma_{r+1},\max(\sigma_1-G,0)\}.
+$$
+
+Les valeurs singulières sont rangées par ordre décroissant et complétées par des zéros. Mathlib commence à l’indice 0. Dans la preuve, `σ M 0` désigne donc $\sigma_1$ et `σ M r` désigne $\sigma_{r+1}$.
+
+Si $\sigma_{r+1}>0$, une erreur strictement inférieure obligerait la chaîne à être injective sur les $r+1$ premières directions singulières droites. Sa largeur l’interdit. L’inégalité triangulaire donne la seconde borne. Pour atteindre les deux simultanément, on garde au plus $r$ directions, on plafonne chaque valeur conservée à $G$, puis on applique le théorème 29.3 pour réaliser cette approximation avec les couches prescrites. Les directions de valeur singulière nulle restent nulles.
+
+Une erreur au plus égale à $\varepsilon$ est réalisable exactement lorsque $\sigma_{r+1}\le\varepsilon$ et $\sigma_1\le G+\varepsilon$. Sur la boule fermée de rayon $R\ge0$, la meilleure erreur maximale de sortie vaut $R$ fois la distance ci-dessus. Lean vérifie à la fois l’existence d’une chaîne optimale et celle d’une entrée qui atteint le maximum.
 
 ## Reproduire la vérification
 
