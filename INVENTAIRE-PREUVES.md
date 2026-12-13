@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 59 couvrent 165 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 60 couvrent 167 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -868,8 +868,8 @@ Fixer les métriques et les normes des opérateurs. Les résultats de factorisat
 
 **Z21 · Réalisation linéaire équilibrée sous capacités locales** (T, § 29.3, p. 106)
 
-- Théorème **29.3** — Conditions nécessaires et suffisantes dans la chaîne libre (p. 106).
-- Corollaire **29.4** — Pic minimal à profondeur fixée (p. 106).
+- Théorème **29.3** — Conditions nécessaires et suffisantes dans la chaîne libre (p. 106). **Vérifié.** Les bornes de rang et de gain suffisent à construire la chaîne par injections isométriques successives. La réalisation équilibrée atteint les normes locales annoncées. [Preuve Lean](TST/LayerFactorization.lean) · [Lot 60](README.md#lot-60).
+- Corollaire **29.4** — Pic minimal à profondeur fixée (p. 106). **Vérifié.** Le minimum est atteint et vaut la racine d’ordre $L$ du gain externe. Lean traite aussi les capacités inégales, l’équilibre nécessaire des gains optimaux et la limite en profondeur pour un gain externe positif. [Preuve Lean](TST/LayerFactorization.lean) · [Lot 60](README.md#lot-60).
 
 **Z22 · Compromis exact entre largeur, gain et erreur externe** (T, § 29.4, p. 107)
 

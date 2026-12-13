@@ -51,6 +51,7 @@ import TST.CutPeak
 import TST.CutProfiles
 import TST.CutRecovery
 import TST.LayerGain
+import TST.LayerFactorization
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -497,6 +498,14 @@ run_cmd do
       ``TST.Architecture.forward_lipschitz, ``TST.Architecture.Example.block_apply,
       ``TST.Architecture.Example.block_deriv, ``TST.Architecture.Example.balanced_blocks,
       ``TST.Architecture.Example.fifty_layers,
+      ``TST.Architecture.isometry_of_width, ``TST.Architecture.split_last,
+      ``TST.Architecture.chain_congr, ``TST.Architecture.realize_of_bounds,
+      ``TST.Architecture.realization_iff, ``TST.Architecture.tight_gains,
+      ``TST.Architecture.fraction_pow, ``TST.Architecture.fraction_le_one,
+      ``TST.Architecture.balanced_realization, ``TST.Architecture.layer_le_peak,
+      ``TST.Architecture.fraction_lower, ``TST.Architecture.optimal_iff_balanced,
+      ``TST.Architecture.minimum_relative_peak, ``TST.Architecture.minimum_peak,
+      ``TST.Architecture.depth_regimes, ``TST.Architecture.peak_limit,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

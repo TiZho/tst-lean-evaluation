@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 59 couvrent 165 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 60 couvrent 167 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -977,6 +977,28 @@ Si chaque gain local est majoré par $g>1$ et que $\lVert M\rVert>1$, il faut au
 **Extension différentiable.** La règle de chaîne applique ces bornes au Jacobien, avec chaque dérivée évaluée sur l’activation correspondante. Sur un ensemble convexe d’entrées, une majoration uniforme du produit des normes des Jacobiennes donne une borne lipschitzienne pour la sortie.
 
 **Exemple vérifié à 50 couches.** Dans une chaîne linéaire scalaire à unités fixes, les 25 premières couches divisent chacune par deux, puis les 25 suivantes multiplient chacune par deux. La sortie est exactement l’entrée. Sa dérivée par rapport à l’entrée vaut 1, tandis que sa dérivée par rapport à l’activation après la couche 25 vaut $2^{25}=33\,554\,432$. Le gain global seul ne permet donc pas de borner les sensibilités intermédiaires. Cet exemple porte sur les activations, sans modéliser l’apprentissage des poids.
+
+## Lot 60
+
+**[Théorème 29.3 — Réalisation sous contraintes de largeur et de gain](TST/LayerFactorization.lean).** On travaille dans des espaces euclidiens réels de dimension finie, avec des métriques fixes. Les couches sont linéaires et leurs coefficients sont libres. Si $g_i>0$ est le gain maximal de la couche $i$ et $G=\prod_i g_i$, Lean vérifie l’équivalence
+
+$$
+\exists (W_i),\quad W_L\cdots W_1=M,\quad \forall i,\ \lVert W_i\rVert\le g_i
+\quad\Longleftrightarrow\quad
+\operatorname{rang}(M)\le\min_{0\le i\le L}d_i
+\quad\text{et}\quad \lVert M\rVert\le G.
+$$
+
+La nécessité découle du lot 59. Pour la réciproque, Lean procède par récurrence sur la profondeur. On plonge l’image de $M$ par une isométrie $J$ dans l’avant-dernière couche. La dernière couche utilise l’adjoint de $J$ multiplié par $g_L$. La transformation restante divise le gain par $g_L$ et ne dépasse pas le rang initial. L’identité $J^\top J=I$ garantit que la composition restitue $M$. Cette construction évite la décomposition en valeurs singulières du manuscrit. Elle suppose que les facteurs ne sont soumis à aucune contrainte supplémentaire de structure ou de partage des poids.
+
+**[Corollaire 29.4 — Pic minimal à profondeur fixée](TST/LayerFactorization.lean).** Lorsque chaque largeur intermédiaire atteint au moins le rang de $M$, le minimum de $\max_i\lVert W_i\rVert$ vaut $\lVert M\rVert^{1/L}$. Lean établit aussi le cas de capacités différentes.
+
+$$
+\min_{W_L\cdots W_1=M}\max_i\frac{\lVert W_i\rVert}{g_i}
+=\left(\frac{\lVert M\rVert}{G}\right)^{1/L}.
+$$
+
+Toute factorisation optimale atteint la même fraction de capacité sur chaque couche. Si un facteur utilisait une fraction plus petite, le produit des normes serait insuffisant pour réaliser $M$. Les matrices peuvent cependant différer. Pour $M=0$, prendre toutes les couches nulles donne un pic nul. Pour une transformation non nulle, le pic minimal en norme tend vers 1 quand la profondeur augmente. Il décroît strictement si $\lVert M\rVert>1$ et croît strictement si $0<\lVert M\rVert<1$.
 
 ## Reproduire la vérification
 
