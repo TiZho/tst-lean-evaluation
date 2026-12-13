@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 66 couvrent 181 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 67 couvrent 185 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -1141,6 +1141,30 @@ $$
 L’indépendance deux à deux suffit pour obtenir $\sigma^2/n$. La synchronisation presque sûre conserve $\sigma^2$. Si les moyennes sont égales, $n>1$ et $\sigma^2>0$, Lean prouve que la moyenne des sources indépendantes et une copie synchronisée ont la même espérance et des lois différentes. Dans le cas indépendant, la probabilité d’un écart d’au moins $\delta>0$ à la moyenne commune est majorée par $\sigma^2/(n\delta^2)$. Cette borne de Bienaymé–Tchebychev porte sur une fenêtre fixée et ne contrôle pas le maximum temporel d’un stock.
 
 **[33.3 — Équivalence et regroupement](TST/ResourceReplication.lean).** Deux architectures de même signature conservent après réplication les mêmes demandes réalisables, pics et temps de récupération. Le poids de chaque profil devient $n w(B)$, quel que soit l’ordre de la réplication et du regroupement. La preuve transporte aussi l’égalité des réponses sur une même enveloppe d’entrées sous les transformations du [chapitre 31](#lot-64). Un essai commun ne suffit pas à établir l’équivalence. Deux capacités de 1 et 2 acceptent toutes deux la demande 0,5, mais seule la seconde accepte 1,5.
+
+## Lot 67
+
+Les quatre résultats du chapitre 34 portent le total à **185 sur 195**. Le modèle garde un graphe fini fixe. Les demandes et les capacités suivent des lois de puissance exactes à coefficients strictement positifs, avec des exposants réels propres à chaque type et à chaque ressource. Chaque type a au moins un voisin.
+
+**[Q12 — Élasticités](TST/PowerBottlenecks.lean).** Lean relie le maximum des rapports de coupe au pic optimal du [chapitre 28](#lot-56). La dérivée du logarithme du rapport par rapport au logarithme de l’échelle est la moyenne des exposants de demande pondérée par les demandes, diminuée de la moyenne des exposants de capacité pondérée par les capacités accessibles. Une coupe est active quand elle atteint le maximum. Le pic reste continu. En cas d’égalité, les [élasticités à gauche et à droite](TST/PowerBoundary.lean) sont respectivement le minimum et le maximum des élasticités actives.
+
+**[34.1 — Loi dominante](TST/DominantScale.lean).** Sur chaque coupe, on soustrait le plus grand exposant des capacités accessibles du plus grand exposant des demandes. Le maximum de ces différences donne $p_*$. Pour les coupes qui atteignent cet exposant, on additionne de chaque côté les coefficients des termes dominants. Le plus grand rapport de ces sommes donne $\ell_*>0$. Lean vérifie que
+
+$$
+\lim_{\rho\to\infty}\frac{\chi(\rho)}{\ell_*\rho^{p_*}}=1.
+$$
+
+| Condition | Faisabilité à toute échelle suffisamment grande |
+|---|---|
+| $p_*<0$ ou $p_*=0$ et $\ell_*<1$ | Oui |
+| $p_*>0$ ou $p_*=0$ et $\ell_*>1$ | Non |
+| $p_*=0$ et $\ell_*=1$ | Les termes suivants peuvent décider du résultat |
+
+Les [deux exemples à la frontière](TST/PowerBoundary.lean) ont des pics qui tendent vers 1. Pour toute échelle positive, $(\rho+1)/\rho$ correspond à une demande irréalisable et $\rho/(\rho+1)$ à une demande réalisable.
+
+**[34.2 — Zéros](TST/PowerZeros.lean) et [34.3 — Régimes de coupe](TST/PowerRegimes.lean).** Après regroupement des exposants identiques et suppression des coefficients nuls, une somme de $L\geq1$ puissances possède au plus $L-1$ zéros positifs distincts. La preuve divise directement par une puissance positive et applique le théorème de Rolle. Pour comparer deux coupes, Lean développe la différence des produits croisés. Les deux rapports sont identiques partout ou se rencontrent en un nombre fini de points. Hors de ces points candidats, l’ensemble des coupes actives reste constant sur chaque intervalle. Un croisement entre coupes inactives peut laisser le maximum inchangé.
+
+**[34.4 — Sensibilité aux capacités](TST/PeakSensitivity.lean).** À demande fixée, la dérivée à droite du pic dans la direction $v$ est le maximum des valeurs $-d(A)v(A)/k_A^2$ sur les coupes actives. Pour une demande non négative et non nulle, elle est strictement négative exactement quand chaque coupe active reçoit un gain de capacité total strictement positif. Une seule ressource commune à plusieurs coupes peut donc suffire si elle les atteint toutes.
 
 ## Reproduire la vérification
 

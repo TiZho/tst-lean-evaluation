@@ -142,3 +142,9 @@ public import TST.CriticalRecovery
 public import TST.RecoverySensitivity
 public import TST.ResourceReplication
 public import TST.SourceAggregation
+public import TST.PowerZeros
+public import TST.PeakSensitivity
+public import TST.PowerBottlenecks
+public import TST.DominantScale
+public import TST.PowerRegimes
+public import TST.PowerBoundary

@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 66 couvrent 181 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 67 couvrent 185 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -974,20 +974,20 @@ Fixer un graphe fini et des lois de puissance exactes à coefficients positifs. 
 
 **Q12 · Charge minimale et élasticités par coupe** (R, § 34.1, p. 119)
 
-- Complément — Dériver le logarithme du ratio sur chaque coupe. Identifier la différence des moyennes pondérées d’exposants, puis traiter le cas d’une coupe active unique.
+- Complément — **Vérifié.** Lean calcule la différence des moyennes pondérées d’exposants et l’élasticité du pic à coupe active unique. Aux égalités, les élasticités à gauche et à droite sont les deux extrêmes parmi les coupes actives. [Preuve Lean](TST/PowerBottlenecks.lean) · [Dérivées unilatérales](TST/PowerBoundary.lean) · [Lot 67](README.md#lot-67).
 
 **Q13 · Exposant collectif dominant et frontière asymptotique** (R, § 34.2, p. 119)
 
-- Théorème **34.1** — Loi d’échelle dominante (p. 119).
+- Théorème **34.1** — Loi d’échelle dominante (p. 119). **Vérifié.** Lean calcule l’exposant collectif et le coefficient dominant, vérifie l’équivalent du pic et les régimes de faisabilité. Les [deux exemples à la frontière](TST/PowerBoundary.lean) ont la même limite et des faisabilités opposées. [Preuve Lean](TST/DominantScale.lean) · [Lot 67](README.md#lot-67).
 
 **Q14 · Nombre fini de changements de goulot** (R, § 34.3, p. 120)
 
-- Lemme **34.2** — Zéros d’une somme de puissances (p. 120).
-- Théorème **34.3** — Régimes de coupe en nombre fini (p. 120).
+- Lemme **34.2** — Zéros d’une somme de puissances (p. 120). **Vérifié.** Le théorème de Rolle et une récurrence donnent au plus $L-1$ zéros positifs pour $L$ termes à coefficients non nuls et exposants distincts. [Preuve Lean](TST/PowerZeros.lean) · [Lot 67](README.md#lot-67).
+- Théorème **34.3** — Régimes de coupe en nombre fini (p. 120). **Vérifié.** En dehors d’un ensemble fini de croisements, toutes les comparaisons entre coupes restent constantes sur chaque intervalle. Les égalités permanentes sont conservées. [Preuve Lean](TST/PowerRegimes.lean) · [Lot 67](README.md#lot-67).
 
 **Q15 · Sensibilité aux ressources et amélioration de tous les goulots** (R, § 34.4, p. 120)
 
-- Proposition **34.4** — Dérivée directionnelle du pic optimal (p. 121).
+- Proposition **34.4** — Dérivée directionnelle du pic optimal (p. 121). **Vérifié.** La dérivée à droite est le maximum des dérivées des coupes actives. Pour une demande non négative et non nulle, la diminution au premier ordre équivaut à un gain de capacité strict sur chacune de ces coupes. [Preuve Lean](TST/PeakSensitivity.lean) · [Lot 67](README.md#lot-67).
 
 ### 35. Interactions et défaut de composition d’échelle (p. 122–125)
 
