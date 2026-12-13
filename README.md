@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 53 couvrent 155 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 54 couvrent 155 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -868,6 +868,28 @@ Une impulsion donne le terme direct à l’instant zéro et les paramètres de M
 La réalisation construite prend pour état la suite des sorties futures d’un état atteignable en l’absence de nouvelles entrées. L’évolution libre décale cette suite et la sortie lit sa première composante. Le rang de Hankel est la dimension de cet espace. Toute réalisation linéaire équivalente a au moins cette dimension. Deux réalisations qui atteignent ce minimum sont reliées par un changement de coordonnées linéaire inversible qui entrelace $A$, $B$ et $C$ et préserve $D$.
 
 **Exemple vérifié.** Pour $x_{t+1}=(u_t,x_{2,t}+u_t)$ et $y_t=x_{1,t}$, la seconde coordonnée accumule les entrées. Lean prouve que le système produit les mêmes sorties qu’un retard d’un pas et que le rang de $\mathsf H_2$ vaut 1. Une garde portant sur la seconde coordonnée modifierait le contrat d’observation.
+
+## Lot 54
+
+**[§ 26.5 — Raideur effective](TST/EffectiveStiffness.lean).** Pour une matrice de raideur réelle symétrique définie positive, la relaxation sans contrainte additionnelle détermine un unique état interne à déplacement de frontière fixé. Lean applique le [théorème 6.8](TST/Relaxation.lean) puis vérifie que l’effort interne est nul et que l’effort à la frontière vaut $K_{\rm eff}x_b$. Deux architectures ont les mêmes réponses pour tout $x_b$ exactement lorsque leurs compléments de Schur sont égaux. Leurs espaces internes peuvent avoir des dimensions différentes.
+
+L’élimination successive de deux blocs internes donne la même matrice de frontière que leur élimination jointe, dans les deux ordres. En rétablissant l’ordre des coordonnées, on retrouve aussi le même état interne minimisant l’énergie.
+
+**[Exemple dynamique et bilan d’énergie](TST/DampedResponse.lean).** Pour préciser le contre-exemple du manuscrit, on place un ressort de raideur $k>0$ en parallèle avec un amortisseur visqueux de coefficient $b>0$. On néglige l’inertie. Sous un échelon de force unitaire à partir du repos, Lean établit la solution unique et le temps du premier franchissement de la fraction $1-e^{-1}$ du déplacement final.
+
+$$
+b\dot x+kx=1,\quad x(0)=0,\qquad
+x(t)=\frac{1-e^{-kt/b}}{k},\qquad \tau=\frac{b}{k}.
+$$
+
+Le travail de la force unitaire vaut $x(T)$. Lean vérifie le bilan sur chaque intervalle et la limite de l’énergie dissipée.
+
+$$
+x(T)=\frac{kx(T)^2}{2}+E_{\rm diss}(T),\qquad
+E_{\rm diss}(T)=\int_0^T b\dot x(t)^2\,dt=\frac{1-e^{-2kT/b}}{2k}.
+$$
+
+Pour $k=1$, passer de $b=1$ à $b=10$ conserve la loi statique et porte le temps de réponse de 1 à 10. À déplacement égal, la puissance dissipée est divisée par dix. Dans les deux cas, l’énergie dissipée tend vers $1/2$. L’identité $\tau P_{\rm diss}(0)=1/k$ dépend du modèle et de la force unitaire. Le § 26.5 est un complément hors du décompte des 195 résultats.
 
 ## Reproduire la vérification
 

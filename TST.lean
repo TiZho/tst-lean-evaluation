@@ -120,3 +120,5 @@ public import TST.CommonProjection
 public import TST.MinimalMachine
 public import TST.MarkovSignature
 public import TST.HankelRealization
+public import TST.EffectiveStiffness
+public import TST.DampedResponse

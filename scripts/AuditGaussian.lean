@@ -41,6 +41,8 @@ import TST.CommonProjection
 import TST.MinimalMachine
 import TST.MarkovSignature
 import TST.HankelRealization
+import TST.EffectiveStiffness
+import TST.DampedResponse
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -405,6 +407,19 @@ run_cmd do
       ``TST.LinearSystem.core_bound, ``TST.LinearSystem.minimal_order,
       ``TST.LinearSystem.minimal_observe, ``TST.LinearSystem.minimal_similarity,
       ``TST.LinearSystem.hidden_equivalent, ``TST.LinearSystem.hidden_rank_one,
+      ``TST.Stiffness.relaxed_minimum, ``TST.Stiffness.equilibrium_iff,
+      ``TST.Stiffness.relaxed_force, ``TST.Stiffness.response_eq,
+      ``TST.Stiffness.same_response_iff, ``TST.Stiffness.staged_force,
+      ``TST.Stiffness.staged_eq_joint, ``TST.Stiffness.elimination_order,
+      ``TST.Stiffness.Spring.static_eq, ``TST.Stiffness.Spring.step_initial,
+      ``TST.Stiffness.Spring.step_derivative, ``TST.Stiffness.Spring.step_force,
+      ``TST.Stiffness.Spring.step_unique, ``TST.Stiffness.Spring.step_limit,
+      ``TST.Stiffness.Spring.step_increasing, ``TST.Stiffness.Spring.at_timeConstant,
+      ``TST.Stiffness.Spring.threshold_iff, ``TST.Stiffness.Spring.power_balance,
+      ``TST.Stiffness.Spring.work_balance, ``TST.Stiffness.Spring.dissipated_limit,
+      ``TST.Stiffness.Spring.dissipated_exact, ``TST.Stiffness.Spring.time_loss,
+      ``TST.Stiffness.Spring.same_static_different_times, ``TST.Stiffness.Spring.different_trajectories,
+      ``TST.Stiffness.Spring.rescaled_response, ``TST.Stiffness.Spring.same_total_different_rates,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

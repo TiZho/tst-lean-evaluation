@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 53 couvrent 155 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 54 couvrent 155 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -807,7 +807,7 @@ Distinguer quotient déterministe fini, réalisation linéaire à état initial 
 
 **Z09 · Raideur effective : équivalence statique seulement** (R + T, § 26.5, p. 98)
 
-- Complément — Prouver l’équivalence entre égalité des réponses statiques à la frontière et égalité des compléments de Schur, puis l’indépendance de l’ordre des éliminations. Construire deux amortissements de même raideur statique et de temps de réponse différents.
+- Complément — **Formalisé.** Lean caractérise l’égalité des réponses statiques par celle des compléments de Schur et vérifie l’indépendance de l’ordre des éliminations. À raideur unitaire, deux amortissements donnent des temps de réponse de 1 et 10 pour une même énergie totale dissipée sous un échelon de force unitaire. [Preuve statique](TST/EffectiveStiffness.lean) · [Exemple dynamique](TST/DampedResponse.lean) · [Lot 54](README.md#lot-54).
 
 ### 27. Substitution et garanties du système parent (p. 99–100)
 
