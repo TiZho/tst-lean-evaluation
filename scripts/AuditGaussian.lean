@@ -53,6 +53,7 @@ import TST.CutRecovery
 import TST.LayerGain
 import TST.LayerFactorization
 import TST.LayerApproximation
+import TST.LayerTension
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -528,6 +529,25 @@ run_cmd do
       ``TST.Architecture.Approximation.minimum_error,
       ``TST.Architecture.Approximation.tolerance_iff,
       ``TST.Architecture.Approximation.minimum_ball_error,
+      ``TST.Architecture.Tension.gradient_comp,
+      ``TST.Architecture.Tension.agree_on_open,
+      ``TST.Architecture.Tension.adjoint_bound,
+      ``TST.Architecture.Tension.adjoint_error,
+      ``TST.Architecture.Tension.nonlinear_error,
+      ``TST.Architecture.Tension.pullback_error,
+      ``TST.Architecture.Tension.linear_error,
+      ``TST.Architecture.Tension.optimal_chain,
+      ``TST.Architecture.Tension.Example.potential_deriv,
+      ``TST.Architecture.Tension.Example.potential_gradient,
+      ``TST.Architecture.Tension.Example.potential_lipschitz,
+      ``TST.Architecture.Tension.Example.ripple_bound,
+      ``TST.Architecture.Tension.Example.ripple_uniform,
+      ``TST.Architecture.Tension.Example.ripple_deriv,
+      ``TST.Architecture.Tension.Example.derivative_gap,
+      ``TST.Architecture.Tension.Example.tension_gap,
+      ``TST.Architecture.Tension.Example.arbitrary_accuracy,
+      ``TST.Architecture.Tension.Example.sharp_linear,
+      ``TST.Architecture.Tension.Example.hidden_difference,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

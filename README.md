@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 61 couvrent 168 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 62 couvrent 169 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -1014,6 +1014,26 @@ Les valeurs singulières sont rangées par ordre décroissant et complétées pa
 Si $\sigma_{r+1}>0$, une erreur strictement inférieure obligerait la chaîne à être injective sur les $r+1$ premières directions singulières droites. Sa largeur l’interdit. L’inégalité triangulaire donne la seconde borne. Pour atteindre les deux simultanément, on garde au plus $r$ directions, on plafonne chaque valeur conservée à $G$, puis on applique le théorème 29.3 pour réaliser cette approximation avec les couches prescrites. Les directions de valeur singulière nulle restent nulles.
 
 Une erreur au plus égale à $\varepsilon$ est réalisable exactement lorsque $\sigma_{r+1}\le\varepsilon$ et $\sigma_1\le G+\varepsilon$. Sur la boule fermée de rayon $R\ge0$, la meilleure erreur maximale de sortie vaut $R$ fois la distance ci-dessus. Lean vérifie à la fois l’existence d’une chaîne optimale et celle d’une entrée qui atteint le maximum.
+
+## Lot 62
+
+**[Proposition 29.6 — Erreur sur la tension ramenée](TST/LayerTension.lean).** Pour un potentiel terminal différentiable $H$, la tension ramenée à l’entrée est représentée par $\nabla(H\circ f)(x)=J_f(x)^\top\nabla H(f(x))$ en coordonnées orthonormées. Si deux fonctions coïncident sur un ouvert, leurs Jacobiennes et leurs tensions d’entrée y coïncident pour le même potentiel.
+
+Pour deux applications linéaires $M,N$ vérifiant $\lVert M-N\rVert\le\varepsilon$, on suppose que le gradient de $H$ est $L_H$-lipschitzien sur un ensemble contenant les deux sorties. Lean vérifie
+
+$$
+\lVert\nabla(H\circ M)(x)-\nabla(H\circ N)(x)\rVert
+\le \varepsilon\lVert\nabla H(Mx)\rVert
++\lVert N\rVert L_H\varepsilon\lVert x\rVert.
+$$
+
+Le premier terme mesure l’effet du changement d’opérateur sur le gradient terminal. Le second tient compte du déplacement de la sortie. Pour $H(y)=y+y^2/2$, $Mx=2x$, $Nx=x$ et $x=1$, Lean vérifie que l’erreur vaut 4, exactement la somme des deux termes 3 et 1 pour $\varepsilon=L_H=1$.
+
+**Lien avec le lot 61.** Si le gradient est globalement lipschitzien, une même chaîne atteignant l’erreur minimale en norme opérateur satisfait la borne ci-dessus pour toute entrée. On peut y remplacer $\varepsilon$ par le minimum du théorème 29.5 et majorer $\lVert N\rVert$ par le produit des gains autorisés. La preuve ne conclut pas que cette chaîne minimise aussi l’erreur de tension.
+
+**Deux limites vérifiées.** Pour $f_n(x)=\sin(nx)/n$ avec $n>0$, l’écart uniforme à la fonction nulle est au plus $1/n$ et l’écart maximal des dérivées vaut 1. Avec le même potentiel quadratique, les deux sorties valent zéro en $x=0$, mais leurs tensions d’entrée valent 1 et 0. Pour les fonctions non linéaires, Lean donne une borne qui fait intervenir séparément l’écart des Jacobiennes et celui des sorties.
+
+Dans la chaîne scalaire à 50 couches du lot 59, les deux blocs se composent exactement en l’identité. À unités fixes et en $x=1$, le potentiel $H(y)=y+y^2/2$ donne une tension de 2 à l’entrée et de $2\times 2^{25}=67\,108\,864$ à la couche 25. Ce calcul concerne la dérivée par rapport à l’activation intermédiaire.
 
 ## Reproduire la vérification
 

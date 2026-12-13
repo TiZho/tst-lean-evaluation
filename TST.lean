@@ -132,3 +132,4 @@ public import TST.CutRecovery
 public import TST.LayerGain
 public import TST.LayerFactorization
 public import TST.LayerApproximation
+public import TST.LayerTension
