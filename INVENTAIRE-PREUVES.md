@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 56 couvrent 160 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 57 couvrent 162 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -847,8 +847,8 @@ Les formules de coupe supposent des volumes divisibles, des ressources déclaré
 
 **Z17 · Réalisation canonique des profils de canaux et composition** (T, § 28.4, p. 103)
 
-- Théorème **28.3** — Un représentant minimal dans la classe capacitaire (p. 103).
-- Corollaire **28.4** — Composition parallèle indépendante (p. 103).
+- Théorème **28.3** — Un représentant minimal dans la classe capacitaire (p. 103). **Vérifié.** Les coupes déterminent les poids par inversion. Une ressource par profil positif suffit et toute réalisation minimale lui correspond par une bijection préservant profils et capacités. La borne de $2^m-1$ profils est atteignable. [Preuve Lean](TST/CutProfiles.lean) · [Lot 57](README.md#lot-57).
+- Corollaire **28.4** — Composition parallèle indépendante (p. 103). **Vérifié.** Les capacités de coupe et les poids par profil s’additionnent. Le regroupement commute avec la composition de groupes indépendants à partage libre des volumes. [Preuve Lean](TST/CutProfiles.lean) · [Lot 57](README.md#lot-57).
 
 **Z18 · Temps de récupération et obstruction collective** (T, § 28.5, p. 104)
 

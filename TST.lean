@@ -127,3 +127,4 @@ public import TST.WinningTransfer
 public import TST.InterfaceExamples
 public import TST.CutCapacity
 public import TST.CutPeak
+public import TST.CutProfiles

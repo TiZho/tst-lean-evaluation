@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 56 couvrent 160 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 57 couvrent 162 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -929,6 +929,21 @@ Le routage doit satisfaire les demandes et respecter les affinités. Le minimum 
 **[Théorème 28.2 — Signature complète](TST/CutCapacity.lean).** Pour chaque coupe $A$, affecter chaque ressource voisine à un seul type de $A$ construit une demande réalisable atteignant $\kappa(A)$. Deux architectures sur les mêmes types ont donc exactement les mêmes demandes réalisables si et seulement si leurs capacités de coupe coïncident. Le [pic optimal](TST/CutPeak.lean) est alors identique pour toute demande, même si les architectures ont des nombres différents de ressources.
 
 **Exemple vérifié.** Deux types demandent chacun $3/4$ à la même ressource de capacité 1. Un troisième demande $1/2$ à une autre ressource de capacité 3. Chaque type pris seul respecte sa borne et la charge globale vaut $2/4=50\,\%$. La coupe des deux premiers types impose pourtant un pic optimal de $3/2=150\,\%$. La capacité inutilisée de l’autre ressource leur est inaccessible.
+
+## Lot 57
+
+**[Théorème 28.3 — Représentant minimal](TST/CutProfiles.lean).** Le profil $B$ d’une ressource est l’ensemble des types de travail qu’elle accepte. On écarte les ressources sans port utile et on additionne les capacités de celles qui ont le même profil. Lean reconstruit ces sommes $w(B)$ à partir des seules capacités de coupe par inversion sur les sous-ensembles.
+
+$$
+w(B)=\sum_{A\subseteq B}(-1)^{|B|-|A|}
+\bigl(\kappa(J)-\kappa(J\setminus A)\bigr).
+$$
+
+Une ressource par profil de poids positif suffit à conserver les demandes réalisables et le pic optimal de toute demande. Chaque architecture équivalente doit fournir au moins une ressource par profil positif. Si elle atteint cette borne, Lean construit une bijection qui préserve les profils et les capacités. Avec $m$ types, le minimum peut atteindre $2^m-1$. Il suffit de donner une unité de capacité à chacun des profils non vides.
+
+**[Corollaire 28.4 — Composition parallèle indépendante](TST/CutProfiles.lean).** Une demande est réalisable sur les deux groupes réunis exactement quand elle se décompose en une somme de deux demandes réalisables, une par groupe. Les capacités de coupe s’additionnent, de même que les poids de chaque profil. Regrouper les ressources dans chaque groupe avant la composition donne donc les mêmes poids que les regrouper après. Lean vérifie aussi l’associativité sur les poids et la possibilité de remplacer un groupe par un autre ayant les mêmes demandes réalisables.
+
+Par exemple, deux ressources indépendantes de capacités 2 et 3 qui acceptent exactement les mêmes types donnent un seul profil de poids 5. Cette équivalence suppose des volumes divisibles et librement répartissables. Elle ne garantit aucune équivalence des latences ou de la tolérance aux pannes.
 
 ## Reproduire la vérification
 

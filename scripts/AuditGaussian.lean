@@ -48,6 +48,7 @@ import TST.WinningTransfer
 import TST.InterfaceExamples
 import TST.CutCapacity
 import TST.CutPeak
+import TST.CutProfiles
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -455,6 +456,19 @@ run_cmd do
       ``TST.Capacity.adding_edges, ``TST.Capacity.full_access,
       ``TST.Capacity.congestion_max, ``TST.Capacity.Example.collective_obstruction,
       ``TST.Capacity.Example.collective_peak,
+      ``TST.Capacity.weight_empty, ``TST.Capacity.weight_nonneg,
+      ``TST.Capacity.cut_by_profiles, ``TST.Capacity.contained_weights,
+      ``TST.Capacity.recover_weight, ``TST.Capacity.signature_iff_weights,
+      ``TST.Capacity.feasible_iff_weights, ``TST.Capacity.mem_profiles,
+      ``TST.Capacity.grouped_positive, ``TST.Capacity.grouped_useful,
+      ``TST.Capacity.weight_of_injective, ``TST.Capacity.resource_of_positive,
+      ``TST.Capacity.grouped_weights, ``TST.Capacity.grouped_feasible,
+      ``TST.Capacity.grouped_minimal, ``TST.Capacity.grouped_unique,
+      ``TST.Capacity.grouped_peak, ``TST.Capacity.profiles_bound,
+      ``TST.Capacity.profiles_bound_attained, ``TST.Capacity.parallel_feasible,
+      ``TST.Capacity.parallel_cut, ``TST.Capacity.parallel_weights,
+      ``TST.Capacity.parallel_profiles, ``TST.Capacity.grouped_parallel,
+      ``TST.Capacity.parallel_assoc, ``TST.Capacity.parallel_substitute,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
