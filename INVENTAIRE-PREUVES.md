@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 57 couvrent 162 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 58 couvrent 163 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -852,7 +852,7 @@ Les formules de coupe supposent des volumes divisibles, des ressources déclaré
 
 **Z18 · Temps de récupération et obstruction collective** (T, § 28.5, p. 104)
 
-- Théorème **28.5** — Récupération minimale gouvernée par les coupes (p. 104).
+- Théorème **28.5** — Récupération minimale gouvernée par les coupes (p. 104). **Vérifié.** Sous marge stricte sur chaque coupe non vide, le maximum des rapports stock sur marge est le temps minimal de vidage. Deux routages fixes suffisent pour vider puis maintenir les stocks à zéro. Un contre-exemple montre que le seul rapport α ne détermine pas ce temps. [Preuve Lean](TST/CutRecovery.lean) · [Lot 58](README.md#lot-58).
 
 ### 29. Transformation imposée et contraintes d’architecture (p. 105–107)
 

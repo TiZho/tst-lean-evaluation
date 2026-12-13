@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 57 couvrent 162 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 58 couvrent 163 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -944,6 +944,21 @@ Une ressource par profil de poids positif suffit à conserver les demandes réal
 **[Corollaire 28.4 — Composition parallèle indépendante](TST/CutProfiles.lean).** Une demande est réalisable sur les deux groupes réunis exactement quand elle se décompose en une somme de deux demandes réalisables, une par groupe. Les capacités de coupe s’additionnent, de même que les poids de chaque profil. Regrouper les ressources dans chaque groupe avant la composition donne donc les mêmes poids que les regrouper après. Lean vérifie aussi l’associativité sur les poids et la possibilité de remplacer un groupe par un autre ayant les mêmes demandes réalisables.
 
 Par exemple, deux ressources indépendantes de capacités 2 et 3 qui acceptent exactement les mêmes types donnent un seul profil de poids 5. Cette équivalence suppose des volumes divisibles et librement répartissables. Elle ne garantit aucune équivalence des latences ou de la tolérance aux pannes.
+
+## Lot 58
+
+**[Théorème 28.5 — Temps minimal de récupération](TST/CutRecovery.lean).** Les volumes sont divisibles, les débits de service disponibles $\mu$ et les arrivées $\lambda$ sont constants. On suppose que le stock initial $q$ respecte ses bornes et que chaque coupe non vide dispose d’une marge de service strictement positive. Si le routage peut changer sans délai ni coût, le premier instant auquel tous les stocks peuvent être nuls vaut
+
+$$
+T_*(q)=\max_{\varnothing\ne A\subseteq J}
+\frac{q(A)}{\kappa_\mu(A)-\lambda(A)}.
+$$
+
+Lean intègre les contraintes de coupe pour tout service admissible localement intégrable, même variable dans le temps. Atteindre zéro à l’instant $T$ exige de traiter $q(A)+T\lambda(A)$ sur chaque coupe. Le théorème 28.1 fournit un routage fixe de débit $\lambda+q/T$ pour toute échéance positive $T\geq T_*$. Les stocks suivent alors $q(t)=(1-t/T)q$ jusqu’à $T$. Un second routage traite les arrivées seules et maintient les stocks à zéro. Si le stock initial est nul, ce second routage suffit dès le départ.
+
+**Lien avec le bilan.** À arrivées et stocks initiaux identiques, la signature des débits détermine le temps minimal et les comptes de vidage. Lean relie le volume résolu à l’intégrale du service et vérifie $\alpha_j=T\lambda_j/(q_j+T\lambda_j)$ quand le dénominateur est positif. Si ce volume est nul, le canal est inactif.
+
+**Contre-exemple vérifié.** Pour un stock initial de 2 et une ressource unique, les couples de débits $(\lambda,\mu)=(2,4)$ et $(1,2)$ donnent respectivement $T_*=1$ et $T_*=2$. Les deux fenêtres de vidage comptent 2 unités entrantes et 4 résolues. Le même $\alpha=1/2$ est donc compatible avec deux durées différentes.
 
 ## Reproduire la vérification
 

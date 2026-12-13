@@ -49,6 +49,7 @@ import TST.InterfaceExamples
 import TST.CutCapacity
 import TST.CutPeak
 import TST.CutProfiles
+import TST.CutRecovery
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -469,6 +470,20 @@ run_cmd do
       ``TST.Capacity.parallel_cut, ``TST.Capacity.parallel_weights,
       ``TST.Capacity.parallel_profiles, ``TST.Capacity.grouped_parallel,
       ``TST.Capacity.parallel_assoc, ``TST.Capacity.parallel_substitute,
+      ``TST.Capacity.Recovery.delay_empty, ``TST.Capacity.Recovery.delay_le,
+      ``TST.Capacity.Recovery.time_nonneg, ``TST.Capacity.Recovery.time_le_iff,
+      ``TST.Capacity.Recovery.time_zero_iff, ``TST.Capacity.Recovery.worst_delay,
+      ``TST.Capacity.Recovery.arrivals_feasible, ``TST.Capacity.Recovery.drain_feasible,
+      ``TST.Capacity.Recovery.Hits.volume_eq, ``TST.Capacity.Recovery.Hits.cut_bound,
+      ``TST.Capacity.Recovery.Hits.lower, ``TST.Capacity.Recovery.service_integrable,
+      ``TST.Capacity.Recovery.stock_before, ``TST.Capacity.Recovery.stock_after,
+      ``TST.Capacity.Recovery.stock_bounds, ``TST.Capacity.Recovery.service_hits,
+      ``TST.Capacity.Recovery.min_max, ``TST.Capacity.Recovery.optimal_antitone,
+      ``TST.Capacity.Recovery.service_routings, ``TST.Capacity.Recovery.deadline_iff,
+      ``TST.Capacity.Recovery.Hits.account_resolved, ``TST.Capacity.Recovery.account_alpha,
+      ``TST.Capacity.Recovery.account_inactive, ``TST.Capacity.Recovery.time_preserved,
+      ``TST.Capacity.Recovery.account_preserved, ``TST.Capacity.Recovery.Example.single_time,
+      ``TST.Capacity.Recovery.Example.alpha_not_time,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,
