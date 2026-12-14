@@ -75,6 +75,11 @@ import TST.CutDistortion
 import TST.CapacityReserve
 import TST.SharedBottleneck
 import TST.LinkDelay
+import TST.SpatialFlux
+import TST.FirstVariation
+import TST.DistributedDissipation
+import TST.Availability
+import TST.LayerPerturbation
 import TST.LangevinPath
 import TST.Langevin
 import TST.LocationFisher
@@ -785,6 +790,22 @@ run_cmd do
       ``TST.Interaction.pipe_balance,
       ``TST.Interaction.pipe_scaling,
       ``TST.Interaction.pipe_load,
+      ``TST.Distributed.box_gauss,
+      ``TST.Distributed.product_rule,
+      ``TST.Distributed.green,
+      ``TST.Distributed.split_rate,
+      ``TST.Distributed.energy_rate,
+      ``TST.Distributed.vary_jet,
+      ``TST.Distributed.first_variation,
+      ``TST.Distributed.loss_nonneg,
+      ``TST.Distributed.dissipation,
+      ``TST.Distributed.closed_rate,
+      ``TST.Distributed.closed_antitone,
+      ``TST.Thermal.availability,
+      ``TST.Thermal.destruction,
+      ``TST.Thermal.single_bath,
+      ``TST.Architecture.forward_perturbation,
+      ``TST.Architecture.residual_gain,
       ``TST.Langevin.vector_increment_laws, ``TST.Langevin.factored_restart_laws,
       ``TST.Langevin.SolvesLangevin, ``TST.Langevin.SolvesLangevin.unique,
       ``TST.Langevin.langevin_existence_and_invariance, ``TST.Langevin.gibbs_transition_invariant,

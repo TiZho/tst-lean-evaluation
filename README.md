@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 68 couvrent 191 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 69 couvrent 194 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -1187,6 +1187,33 @@ Pour $t>0$, l’inclusion $\mathcal P_A\subseteq t\mathcal P_B$ équivaut à $L(
 **[35.5 — Ressource commune](TST/SharedBottleneck.lean).** Dans le modèle de partage fluide simultané, la demande et les capacités locales sont multipliées par $\rho>0$, la capacité commune $M>0$ par $\rho^b$. Pour un travail commun initial $W$, le pic minimal devient $\max\{\chi_*(d),\rho^{1-b}W/M\}$. Si le pic local reste au plus égal à 1, $W>0$ et $b<1$, la demande est réalisable exactement pour $\rho\le(M/W)^{1/(1-b)}$. Les délais d’une exécution séquentielle sont hors de ce modèle.
 
 **[35.6 — Retard et stock du lien](TST/LinkDelay.lean).** Pour $u_\rho(t)=b\,u(at)$, avec $a>0$ et historique fourni, le transport est exact pour toute entrée si et seulement si $b=0$ ou $\tau_\rho=\tau/a$. **Précision pour la v0.9** — la nécessité de la loi sur le retard suppose $b\ne0$, car un gain nul efface toute information sur le retard. Pour un gain non nul, l’erreur normalisée est au plus $L_u|a\tau_\rho-\tau|$. Pour une entrée continue, la dérivée du stock en transit est le débit entrant moins le débit sortant. Avec le retard homologue et $b>0$, multiplier la capacité de stockage par $b/a$ conserve la charge normalisée.
+
+## Lot 69
+
+Les propositions 42.1 à 42.3 portent le total à **194 sur 195**. Le théorème 8.5 reste partiel. Les programmes ouverts 42.4 et 42.6 sont hors du décompte.
+
+**42.1 — Variation et dissipation d’un champ.** Pour $H[h]=\int_\Omega\psi(h,\nabla h)\,dr$, Lean calcule la dérivée de $H[h+sv]$ en $s=0$. Si le terme de bord de cette variation s’annule, la dérivée vaut $\int_\Omega \tau v\,dr$ avec $\tau=\partial_h\psi-\nabla\cdot\partial_{\nabla h}\psi$. La [preuve de la première variation](TST/FirstVariation.lean) différencie sous l’intégrale grâce à une domination intégrable locale. Pour une évolution lisse, on exige aussi que les dérivées spatiales et temporelles commutent.
+
+La [formule de Green](TST/SpatialFlux.lean) utilise le théorème de la divergence sur le domaine. Pour les pavés de toute dimension positive, Lean le déduit de Mathlib et écrit le flux sortant comme somme des intégrales orientées sur les faces. Pour une autre géométrie, il faut fournir la formule de Gauss correspondante.
+
+Le terme de bord du transport reste présent. Sous $\partial_t h=-\nabla\cdot j+s$ et $j=-M\nabla\tau$ avec $M$ symétrique positive au sens large, le [bilan de dissipation](TST/DistributedDissipation.lean) donne
+
+$$
+\dot H=-\int_\Omega \nabla\tau^\top M\nabla\tau\,dr
+-\int_{\partial\Omega}\tau j\cdot n\,dS+\int_\Omega\tau s\,dr.
+$$
+
+Sans source et avec une puissance de bord nulle, $H$ est décroissante au sens large sur tout intervalle où ces hypothèses sont satisfaites. La preuve suppose une solution régulière et ne traite pas l’existence de solutions faibles.
+
+**[42.2 — Disponibilité à volume fixe](TST/Availability.lean).** À partir des bilans d’énergie et d’entropie d’un système fermé, pour un nombre fini de contacts thermiques à températures positives et une température de référence constante $T_0>0$, Lean établit
+
+$$
+\frac{d}{dt}(E-T_0S+C)=\sum_k(1-T_0/T_k)\dot Q_k-\dot W-T_0\dot S_{\rm prod}.
+$$
+
+La puissance détruite $T_0\dot S_{\rm prod}$ est non négative. Elle s’annule exactement lorsque la production d’entropie est nulle. Si tous les contacts sont à $T_0$, la dérivée de la disponibilité est au plus $-\dot W$.
+
+**[42.3 — Propagation des perturbations](TST/LayerPerturbation.lean).** La preuve utilise les activations du [chapitre 29](TST/LayerGain.lean). Chaque couche peut changer de dimension. Il suffit que son domaine lipschitzien contienne les deux activations d’entrée, nominale et perturbée. À profondeur $L$, l’écart de sortie est majoré par $\left(\prod_{\ell=0}^{L-1}g_\ell\right)\|\delta x_0\|$. Dans une même norme, une couche résiduelle $x\mapsto x+f(x)$ admet la borne $1+g$. Un grand produit de gains autorise une amplification sans garantir qu’elle se produise.
 
 ## Reproduire la vérification
 

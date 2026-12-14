@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 68 couvrent 191 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 69 couvrent 194 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Seul le théorème 8.5 reste partiel et exclu du total.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -1144,15 +1144,15 @@ En domaine continu, déclarer régularité et conditions au bord. En thermodynam
 
 **X01 · ST distribués et limite continue** (T, § 42.1, p. 143)
 
-- Proposition **42.1** — Dérivée variationnelle et dissipation, cas lisse (p. 143).
+- Proposition **42.1** — Dérivée variationnelle et dissipation, cas lisse (p. 143). **Vérifié.** [Formule de Green et flux sur les faces](TST/SpatialFlux.lean), [première variation](TST/FirstVariation.lean) et [bilan avec source et transport](TST/DistributedDissipation.lean). La formule de Gauss est vérifiée sur les pavés et requise sur les autres domaines. [Lot 69](README.md#lot-69).
 
 **X02 · Énergie, entropie et disponibilité** (D + T, § 42.2, p. 143)
 
-- Proposition **42.2** — Disponibilité d’un système fermé à volume fixe (p. 144).
+- Proposition **42.2** — Disponibilité d’un système fermé à volume fixe (p. 144). **Vérifié.** [Bilan de disponibilité](TST/Availability.lean) et caractérisation du cas d’égalité pour une température de référence constante et positive. [Lot 69](README.md#lot-69).
 
 **X03 · ANN et contrats de perturbation** (C + R conditionnel, § 42.3, p. 144)
 
-- Proposition **42.3** — Composition de gains de couches (p. 144).
+- Proposition **42.3** — Composition de gains de couches (p. 144). **Vérifié.** [Produit des gains et borne résiduelle](TST/LayerPerturbation.lean) sur les domaines des deux trajectoires. [Lot 69](README.md#lot-69).
 - Programme ouvert **42.4** — Tension informationnelle identifiable (p. 144).
 
 **X04 · Représentabilité utile et universalité restreinte** (C, § 42.4, p. 145)
