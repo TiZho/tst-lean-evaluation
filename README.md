@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 67 couvrent 185 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 68 couvrent 191 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -1165,6 +1165,28 @@ Les [deux exemples à la frontière](TST/PowerBoundary.lean) ont des pics qui te
 **[34.2 — Zéros](TST/PowerZeros.lean) et [34.3 — Régimes de coupe](TST/PowerRegimes.lean).** Après regroupement des exposants identiques et suppression des coefficients nuls, une somme de $L\geq1$ puissances possède au plus $L-1$ zéros positifs distincts. La preuve divise directement par une puissance positive et applique le théorème de Rolle. Pour comparer deux coupes, Lean développe la différence des produits croisés. Les deux rapports sont identiques partout ou se rencontrent en un nombre fini de points. Hors de ces points candidats, l’ensemble des coupes actives reste constant sur chaque intervalle. Un croisement entre coupes inactives peut laisser le maximum inchangé.
 
 **[34.4 — Sensibilité aux capacités](TST/PeakSensitivity.lean).** À demande fixée, la dérivée à droite du pic dans la direction $v$ est le maximum des valeurs $-d(A)v(A)/k_A^2$ sur les coupes actives. Pour une demande non négative et non nulle, elle est strictement négative exactement quand chaque coupe active reçoit un gain de capacité total strictement positif. Une seule ressource commune à plusieurs coupes peut donc suffire si elle les atteint toutes.
+
+## Lot 68
+
+Les six résultats du chapitre 35 portent le total à **191 sur 195**. Ils précisent quand un changement d’échelle préserve le comportement d’un réseau et comment mesurer l’écart quand une interaction change.
+
+**[35.1 — Composition](TST/ScaleComposition.lean).** La preuve représente le réseau par un produit fini de composants, états des liens compris. L’interconnexion peut exclure certains couples état-entrée. Lorsqu’elle admet une solution pour les ports, celle-ci doit être unique. Les composants partagent le facteur temporel $a>0$, la relation de compatibilité se transporte dans les deux sens et la règle de priorité des événements reste la même. Lean en déduit la covariance globale. Sous unicité des réponses, les trajectoires et les sorties se correspondent sur chaque segment, ainsi que les traces des exécutions hybrides finies. Pour un bilan linéaire, la compatibilité des transformations de stock et de débit s’écrit $B' D_\phi=aD_h B$.
+
+**[35.2 — Écart dynamique](TST/DynamicDefect.lean).** À entrée normalisée identique, Lean compare $z(s)=D^{-1}y(s/a)$ à la trajectoire de référence. Si le défaut du champ normalisé est borné par $\varepsilon$ et si le champ de référence est $L$-lipschitzien, l’écart est majoré par $e^{Ls}e_0+\varepsilon(e^{Ls}-1)/L$ pour $L>0$, et par $e_0+\varepsilon s$ pour $L=0$. Sous contraction de taux $\gamma>0$, la borne devient $e^{-\gamma s}e_0+\varepsilon(1-e^{-\gamma s})/\gamma$. Une borne $E$ préserve une garde de marge $m$ si $L_g E<m$. Ces estimations supposent les conditions valables le long des trajectoires sur l’intervalle étudié. Le maintien dans le domaine reste à établir pour chaque application.
+
+**[35.3 — Distorsion entre architectures](TST/CutDistortion.lean).** Sur les mêmes types, avec des capacités de coupe positives, Lean construit une demande non négative et non nulle qui atteint le pire rapport de pics. Son pic vaut 1 dans $A$ et vaut dans $B$
+
+$$
+L(A,B)=\max_{C\ne\varnothing}\frac{\kappa_A(C)}{\kappa_B(C)}.
+$$
+
+Pour $t>0$, l’inclusion $\mathcal P_A\subseteq t\mathcal P_B$ équivaut à $L(A,B)\le t$. La distance uniforme $\delta$ entre les logarithmes des signatures encadre le pic de $B$ entre $e^{-\delta}$ et $e^\delta$ fois celui de $A$. Sur les architectures, cette pseudo-distance s’annule exactement quand les ensembles de demandes réalisables coïncident.
+
+**[35.4 — Réserve de récupération](TST/CapacityReserve.lean).** Si chaque coupe a une réserve initiale d’au moins $\eta$ et perd au plus une fraction $\varepsilon$ de sa capacité, avec $0\le\varepsilon<\eta\le1$, les deux architectures restent strictement stables. À arrivées et stocks initiaux identiques, $T_B\le T_A/(1-\varepsilon/\eta)$. Un seul canal peut atteindre la borne. Ainsi, avec 2 % de réserve initiale, une perte de 1 % de la capacité peut doubler le temps de récupération. Quand la perte atteint la réserve, cette garantie cesse de s’appliquer.
+
+**[35.5 — Ressource commune](TST/SharedBottleneck.lean).** Dans le modèle de partage fluide simultané, la demande et les capacités locales sont multipliées par $\rho>0$, la capacité commune $M>0$ par $\rho^b$. Pour un travail commun initial $W$, le pic minimal devient $\max\{\chi_*(d),\rho^{1-b}W/M\}$. Si le pic local reste au plus égal à 1, $W>0$ et $b<1$, la demande est réalisable exactement pour $\rho\le(M/W)^{1/(1-b)}$. Les délais d’une exécution séquentielle sont hors de ce modèle.
+
+**[35.6 — Retard et stock du lien](TST/LinkDelay.lean).** Pour $u_\rho(t)=b\,u(at)$, avec $a>0$ et historique fourni, le transport est exact pour toute entrée si et seulement si $b=0$ ou $\tau_\rho=\tau/a$. **Précision pour la v0.9** — la nécessité de la loi sur le retard suppose $b\ne0$, car un gain nul efface toute information sur le retard. Pour un gain non nul, l’erreur normalisée est au plus $L_u|a\tau_\rho-\tau|$. Pour une entrée continue, la dérivée du stock en transit est le débit entrant moins le débit sortant. Avec le retard homologue et $b>0$, multiplier la capacité de stockage par $b/a$ conserve la charge normalisée.
 
 ## Reproduire la vérification
 

@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 67 couvrent 185 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
+**Avancement.** Les lots 1 à 68 couvrent 191 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Les autres résultats restent à formaliser.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -995,24 +995,24 @@ Rendre explicites l’interface de composition, les capacités partagées et les
 
 **Q16 · Composition covariante sous interface compatible** (T, § 35.1, p. 122)
 
-- Théorème **35.1** — Fermeture de la covariance par composition (p. 122).
+- Théorème **35.1** — Fermeture de la covariance par composition (p. 122). **Vérifié.** Produit fini à horloge commune, solution de ports unique sur le domaine compatible et traces hybrides finies sous unicité des réponses. [Preuve Lean](TST/ScaleComposition.lean) · [Lot 68](README.md#lot-68).
 
 **Q17 · Défaut dynamique normalisé et budget de trajectoire** (R, § 35.2, p. 123)
 
-- Proposition **35.2** — Stabilité de la covariance approchée (p. 123).
+- Proposition **35.2** — Stabilité de la covariance approchée (p. 123). **Vérifié.** Bornes de Grönwall et de contraction sur les trajectoires normalisées, avec transfert de la marge de garde. [Preuve Lean](TST/DynamicDefect.lean) · [Lot 68](README.md#lot-68).
 
 **Q18 · Distorsion capacitaire exacte et amplification près du seuil** (R, § 35.3, p. 123)
 
-- Théorème **35.3** — Certificat multiplicatif sharp par les signatures (p. 123).
-- Corollaire **35.4** — Défaut de capacité versus réserve de récupération (p. 124).
+- Théorème **35.3** — Certificat multiplicatif sharp par les signatures (p. 123). **Vérifié.** Une demande atteint la distorsion maximale. Inclusion des ensembles réalisables et distance logarithmique sur les signatures positives. [Preuve Lean](TST/CutDistortion.lean) · [Lot 68](README.md#lot-68).
+- Corollaire **35.4** — Défaut de capacité versus réserve de récupération (p. 124). **Vérifié.** Stabilité et borne optimale du temps de récupération quand la perte relative reste strictement inférieure à la réserve. [Preuve Lean](TST/CapacityReserve.lean) · [Lot 68](README.md#lot-68).
 
 **Q19 · Ressource d’interaction partagée et plafond de réplication** (R, § 35.4, p. 124)
 
-- Proposition **35.5** — Goulot partagé après réplication (p. 124).
+- Proposition **35.5** — Goulot partagé après réplication (p. 124). **Vérifié.** Pic minimal et plafond exact de réplication en partage fluide simultané. [Preuve Lean](TST/SharedBottleneck.lean) · [Lot 68](README.md#lot-68).
 
 **Q20 · Délais et stocks d’interaction : condition de similitude** (R, § 35.5, p. 125)
 
-- Proposition **35.6** — Transport exact d’un retard (p. 125).
+- Proposition **35.6** — Transport exact d’un retard (p. 125). **Vérifié.** La loi sur le retard est nécessaire pour un gain non nul. Le critère complet inclut le cas du gain nul, qui rend tout retard indiscernable. [Preuve Lean](TST/LinkDelay.lean) · [Lot 68](README.md#lot-68).
 
 ### 36. Expériences d’échelle, réfutations et programme (p. 126–128)
 
