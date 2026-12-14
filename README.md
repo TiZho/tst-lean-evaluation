@@ -1,6 +1,6 @@
 # Formalisation Lean de la TST
 
-Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 69 couvrent 194 des 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md).
+Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 70 traitent les 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md). Aux 194 résultats déjà comptabilisés s’ajoute le [théorème 8.5 précisé](#lot-70). Le bilan d’Itô vaut à tout instant. Pour sa conséquence en espérance, la dérivée est établie presque partout en temps. Une lecture ponctuelle sans hypothèse supplémentaire est réfutée.
 
 | Résultat | Énoncé vérifié | Module |
 |---|---|---|
@@ -125,7 +125,7 @@ Les comparaisons de **7.8** et **9.5** utilisent l’absolue continuité et des 
 
 ## Lot 8
 
-Neuf résultats des chapitres 8 et 11 sont vérifiés. Le théorème 8.5 est partiellement formalisé et exclu du total.
+Neuf résultats des chapitres 8 et 11 sont vérifiés. À ce stade, le théorème 8.5 est partiellement formalisé et exclu du total. Voir le [lot 70](#lot-70) pour le résultat final.
 
 | Résultats | Preuves | Portée |
 | --- | --- | --- |
@@ -158,7 +158,7 @@ La preuve utilise [la formule de Granville Gu dans MathFin](https://github.com/f
 - `expected_ito` suppose le bruit localisé intégrable et centré à chaque horizon et le générateur intégrable pour la mesure produit temps × probabilité. Fubini donne le bilan moyen. Sa dérivée vaut le générateur moyen presque partout dans ]0,T[, et partout dans cet intervalle si le générateur moyen est continu.
 - `quadratic_ito` et `quadratic_generator` vérifient le stockage x²/2 et le générateur −ax² + σ²/2 pour la dérive −ax et l’amplitude σ.
 
-**Portée de 8.5.** La preuve est complète pour le modèle `Diffusion` à état initial déterministe, dérive continue presque sûrement et amplitudes continues adaptées avec représentants prévisibles de carré intégrable sur l’horizon. Chaque paire de bruits distincts satisfait les conditions de filtration commune du lot 9a. La localisation porte sur H. Le cas de coefficients seulement mesurables ou localement intégrables au sens stochastique reste hors de cet énoncé. L’inventaire conserve donc le statut partiel pour la formulation « diffusion bien posée » sans ces précisions.
+**Portée de 8.5.** La preuve est complète pour le modèle `Diffusion` à état initial déterministe, dérive continue presque sûrement et amplitudes continues adaptées avec représentants prévisibles de carré intégrable sur l’horizon. Chaque paire de bruits distincts satisfait les conditions de filtration commune du lot 9a. La localisation porte sur H. Le cas de coefficients seulement mesurables ou localement intégrables au sens stochastique reste hors de cet énoncé. Le [lot 70](#lot-70) étend cette preuve aux représentations locales et précise la conclusion en espérance.
 
 ## Lot 10
 
@@ -1190,7 +1190,7 @@ Pour $t>0$, l’inclusion $\mathcal P_A\subseteq t\mathcal P_B$ équivaut à $L(
 
 ## Lot 69
 
-Les propositions 42.1 à 42.3 portent le total à **194 sur 195**. Le théorème 8.5 reste partiel. Les programmes ouverts 42.4 et 42.6 sont hors du décompte.
+Les propositions 42.1 à 42.3 portent le total à **194 sur 195**. Le [lot suivant](#lot-70) reprend le théorème 8.5. Les programmes ouverts 42.4 et 42.6 sont hors du décompte.
 
 **42.1 — Variation et dissipation d’un champ.** Pour $H[h]=\int_\Omega\psi(h,\nabla h)\,dr$, Lean calcule la dérivée de $H[h+sv]$ en $s=0$. Si le terme de bord de cette variation s’annule, la dérivée vaut $\int_\Omega \tau v\,dr$ avec $\tau=\partial_h\psi-\nabla\cdot\partial_{\nabla h}\psi$. La [preuve de la première variation](TST/FirstVariation.lean) différencie sous l’intégrale grâce à une domination intégrable locale. Pour une évolution lisse, on exige aussi que les dérivées spatiales et temporelles commutent.
 
@@ -1215,6 +1215,40 @@ La puissance détruite $T_0\dot S_{\rm prod}$ est non négative. Elle s’annule
 
 **[42.3 — Propagation des perturbations](TST/LayerPerturbation.lean).** La preuve utilise les activations du [chapitre 29](TST/LayerGain.lean). Chaque couche peut changer de dimension. Il suffit que son domaine lipschitzien contienne les deux activations d’entrée, nominale et perturbée. À profondeur $L$, l’écart de sortie est majoré par $\left(\prod_{\ell=0}^{L-1}g_\ell\right)\|\delta x_0\|$. Dans une même norme, une couche résiduelle $x\mapsto x+f(x)$ admet la borne $1+g$. Un grand produit de gains autorise une amplification sans garantir qu’elle se produise.
 
+## Lot 70
+
+**Théorème 8.5 — Correction d’Itô, p. 28.** Le bilan stochastique et le bilan moyen intégré sont démontrés. La dérivation de l’espérance exige de préciser le sens de l’égalité. Les [preuves et le contre-exemple](TSTLocalIto.lean) distinguent trois conclusions.
+
+| Énoncé | Portée temporelle |
+|---|---|
+| Bilan stochastique de $H(X_t)$ | Presque sûrement, simultanément pour tout $t\in[0,T]$ |
+| Bilan de $\mathbb E[H(X_t)]$ sous les hypothèses d’intégrabilité et de centrage | Tout $t\in[0,T]$ |
+| Dérivée de $\mathbb E[H(X_t)]$ égale au générateur moyen | Presque tout $t\in(0,T)$, ainsi que tout instant intérieur de continuité du générateur moyen |
+
+### Précision proposée pour la v0.9
+
+Dans le théorème 8.5, conserver la formule stochastique et préciser la phrase sur l’espérance comme suit.
+
+> Supposons $H(X_0)$ intégrable, $\mathcal L H(X_s,u_s)$ intégrable pour la mesure produit du temps et de la probabilité, et l’intégrale stochastique intégrable et de moyenne nulle à chaque horizon considéré. Pour $g(s)=\mathbb E[\mathcal L H(X_s,u_s)]$, on a
+>
+> $$\mathbb E[H(X_t)]=\mathbb E[H(X_0)]+\int_0^t g(s)\,ds.$$
+>
+> La dérivée du membre de gauche vaut $g(t)$ presque partout en temps et en tout instant intérieur où $g$ est continue.
+
+**Pourquoi cette précision est nécessaire.** Prendre $X_0=0$, $F(x,u)=u$, $u(t)=\mathbf 1_{\{1\}}(t)$, un bruit nul et $H(x)=x$ sur l’horizon $[0,2]$. L’intégrale temporelle de cette dérive bornée est nulle. L’unique trajectoire est donc constante. À $t=1$, la dérivée de l’espérance vaut 0 et le générateur moyen vaut 1. Les déclarations `spike_integrability` et `pointwise_failure` vérifient les conditions d’intégrabilité, la nullité du bruit et l’échec de l’égalité ponctuelle. Le bilan intégré reste exact.
+
+### Portée de la preuve
+
+**Diffusion donnée.** Le modèle accepte un état initial aléatoire, des ensembles finis de coordonnées et de bruits, et une dérive intégrable le long de presque toute trajectoire. Les trajectoires d’état sont continues presque sûrement, adaptées et prévisibles. Les conducteurs browniens sont continus sur une filtration commune et chaque paire distincte satisfait les hypothèses d’indépendance de MathFin. Les coefficients évalués le long de la solution peuvent être discontinus.
+
+**Localisation.** Une solution est donnée par son équation intégrale locale. Sur chaque horizon fini, on dispose de noyaux prévisibles de carré intégrable qui représentent les amplitudes jusqu’aux temps de coupure. Presque sûrement, ces temps couvrent finalement l’horizon. Le constructeur `ofStopped` déduit de ces données la représentation utilisée par la preuve. Si les amplitudes sont déjà de carré intégrable sur l’horizon, on peut prendre toutes les coupures égales à $T$. L’existence d’une solution et la construction de ses représentations locales à partir de coefficients bruts restent à justifier pour l’équation étudiée.
+
+**Covariations.** Le module [TSTPredictable](TSTPredictable.lean) approche les noyaux de la filtration commune en $L^2$ par des processus continus adaptés bornés. Une estimation bilinéaire contrôle l’erreur des intégrales de produits. Les sommes de covariation pondérées convergent dans $L^1$ vers l’intégrale du produit pour le même conducteur et vers zéro pour deux conducteurs indépendants.
+
+**Bilan.** Le module [TSTLocalIto](TSTLocalIto.lean) combine les limites sur une sous-suite commune avec le développement de Taylor. Les troncatures de $H\in C^2$ et les représentations locales des amplitudes se stabilisent le long de presque toute trajectoire. Le terme aléatoire est construit comme limite des intégrales d’Itô des gradients tronqués. Le théorème `process_ito` en fournit une version continue et `generator_eq` identifie la correction matricielle $\tfrac12\operatorname{tr}(\Sigma\Sigma^\top\nabla^2 H)$. Le théorème `centered_of_dominated` donne un critère suffisant de centrage par domination intégrable. Le théorème `expected_ito` établit les deux conclusions en espérance.
+
+Ces modules adaptent des preuves de Granville Gu dans MathFin, notamment les rampes d’approximation et la partie déterministe de la formule d’Itô. Les fichiers sources signalent les modifications et la [licence Apache 2.0](LICENSE-MathFin) est incluse.
+
 ## Reproduire la vérification
 
 Lean et mathlib sont épinglés en version 4.36.0. Avec Elan, le fichier `lean-toolchain` sélectionne la version du projet. Dans cette copie de travail macOS, on peut aussi utiliser la distribution installée dans le cache du dépôt en exécutant depuis sa racine la commande suivante.
@@ -1229,15 +1263,15 @@ Depuis la racine du dépôt, ces commandes récupèrent les dépendances compil�
 lake env lean --version
 python3 scripts/mathlib-imports.py | xargs lake exe cache get
 lake build TST --wfail
-lake build TSTFinite
-lake env lean scripts/AuditIto.lean
+lake build TSTLocalIto
+lake env lean -DwarningAsError=true scripts/AuditIto.lean
 lake build TSTGaussian TSTStationary TSTVectorBrownian TSTConvergence TSTPotentialBalance
 lake env lean scripts/AuditGaussian.lean
 ```
 
 Pour revérifier les déclarations du projet et de ses dépendances dans un environnement vierge du noyau, exécuter `LEAN_NUM_THREADS=2 lake env leanchecker --fresh -v TST`.
 
-Le module `TST` couvre les lots 1 à 8. Pour le lot 9a, importer `TSTIto` et remplacer `TST` par `TSTIto` dans la commande du noyau. Utiliser `TSTFinite` pour le lot 9b. BrownianMotion contient des déclarations inachevées. L’[audit](scripts/AuditIto.lean) contrôle les dépendances transitives de la formule importée et des résultats locaux de la formule d’Itô. Seuls `propext`, `Classical.choice` et `Quot.sound` sont admis. Pour examiner les axiomes utilisés par une preuve depuis Lean, employer par exemple le fragment suivant.
+Le module `TST` couvre les lots 1 à 8. Pour le lot 9a, importer `TSTIto` et remplacer `TST` par `TSTIto` dans la commande du noyau. Utiliser `TSTFinite` pour le lot 9b et `TSTLocalIto` pour le lot 70. Ce dernier importe les deux précédents. BrownianMotion contient des déclarations inachevées. L’[audit](scripts/AuditIto.lean) contrôle les dépendances transitives de la formule importée et des résultats locaux de la formule d’Itô. Seuls `propext`, `Classical.choice` et `Quot.sound` sont admis. Pour examiner les axiomes utilisés par une preuve depuis Lean, employer par exemple le fragment suivant.
 
 ```lean
 import TST

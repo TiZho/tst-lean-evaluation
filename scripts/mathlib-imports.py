@@ -4,7 +4,7 @@ from pathlib import Path
 
 pending = [Path("TST.lean"), Path("TSTIto.lean"), Path("TSTFinite.lean"), Path("TSTGaussian.lean"),
            Path("TSTStationary.lean"), Path("TSTVectorBrownian.lean"), Path("TSTConvergence.lean"),
-           Path("TSTPotentialBalance.lean")]
+           Path("TSTPotentialBalance.lean"), Path("TSTPredictable.lean"), Path("TSTLocalIto.lean")]
 seen = set()
 imports = set()
 while pending:

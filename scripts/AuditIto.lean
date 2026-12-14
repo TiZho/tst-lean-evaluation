@@ -1,4 +1,4 @@
-import TSTFinite
+import TSTLocalIto
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
@@ -28,7 +28,29 @@ run_cmd do
       ``TST.FiniteIto.storage_smooth,
       ``TST.FiniteIto.quadratic_ito,
       ``TST.FiniteIto.expected_ito,
-      ``TST.FiniteIto.quadratic_generator] do
+      ``TST.FiniteIto.quadratic_generator,
+      ``TST.Predictable.ContinuousKernel.rep,
+      ``TST.Predictable.density,
+      ``TST.Predictable.bracket_bound,
+      ``TST.Predictable.same_driver,
+      ``TST.Predictable.cross_driver,
+      ``TST.LocalIto.assemble_integrable,
+      ``TST.LocalIto.ofStopped,
+      ``TST.LocalIto.on_level,
+      ``TST.LocalIto.stabilizes,
+      ``TST.LocalIto.local_ito,
+      ``TST.LocalIto.level_centered,
+      ``TST.LocalIto.centered_of_dominated,
+      ``TST.LocalIto.generator_eq,
+      ``TST.LocalIto.products_integrable,
+      ``TST.LocalIto.correction_eq,
+      ``TST.LocalIto.regular,
+      ``TST.LocalIto.process_ito,
+      ``TST.LocalIto.mean_balance,
+      ``TST.LocalIto.expected_ito,
+      ``TST.LocalIto.spike_zero,
+      ``TST.LocalIto.spike_integrability,
+      ``TST.LocalIto.pointwise_failure] do
     let deps ← Lean.collectAxioms name
     for dep in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do

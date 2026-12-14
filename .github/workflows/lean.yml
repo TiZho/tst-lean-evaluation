@@ -25,8 +25,8 @@ jobs:
         run: lake build TST --wfail
       - name: Vérifier Itô et contrôler ses axiomes
         run: |
-          lake build TSTFinite
-          lake env lean scripts/AuditIto.lean
+          lake build TSTLocalIto
+          lake env lean -DwarningAsError=true scripts/AuditIto.lean
       - name: Vérifier la géométrie, les transitions et les bilans gaussiens
         run: |
           lake build TSTGaussian TSTStationary TSTVectorBrownian TSTConvergence TSTPotentialBalance

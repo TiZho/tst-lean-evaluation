@@ -4,7 +4,7 @@
 
 **Lecture.** Chaque résultat numéroté figure ci-dessous avec sa référence et sa page imprimée. Les lignes « Complément » couvrent aussi des énoncés sans numéro et quelques contre-épreuves proposées. Les définitions et les neuf axiomes de modélisation décrivent les objets et hypothèses à encoder. Les exemples appellent des témoins ou des calculs vérifiés. Les conjectures et programmes ouverts gardent leur statut scientifique. D, R, T et C reproduisent les statuts du manuscrit. Le nombre final de déclarations Lean dépendra du découpage des preuves et des lemmes réutilisés.
 
-**Avancement.** Les lots 1 à 69 couvrent 194 résultats vérifiés sur 195 avec Lean 4.36.0. Les liens ci-dessous renvoient aux énoncés et aux preuves. Seul le théorème 8.5 reste partiel et exclu du total.
+**Avancement.** Les lots 1 à 70 traitent les 195 résultats numérotés avec Lean 4.36.0. Les lots 1 à 69 en comptabilisaient 194. Pour [8.5](README.md#lot-70), le bilan stochastique est démontré et le bilan en espérance est vérifié sous la précision « presque partout en temps » pour sa dérivée. Le total de 195 résultats vérifiés suppose cette précision. Lean réfute la lecture ponctuelle sous la seule intégrabilité.
 
 - Lemme 2.4 — [identité d’accumulation et cas de signe](TST/Balance.lean).
 - Proposition 37.4 — [fermeture sur les fibres et contre-exemple de parité](TST/Observation.lean).
@@ -295,7 +295,7 @@ Fixer la fenêtre, la loi des volumes et les dénominateurs. Garder les hypothè
 
 **E06 · Bilan stochastique** (T + R, § 8.6, p. 28)
 
-- Théorème **8.5** — Correction d’Itô (p. 28). [Preuve sous hypothèses de convergence](TST/Generator.lean) et [bilan stochastique à deux bruits](TSTIto.lean). [Bilan simultané et espérance pour un nombre fini arbitraire de bruits](TSTFinite.lean). Partiel pour les diffusions sans les hypothèses de régularité du lot 9b.
+- Théorème **8.5** — Correction d’Itô (p. 28). [Preuve sous hypothèses de convergence](TST/Generator.lean) et [bilan stochastique à deux bruits](TSTIto.lean). [Bilan simultané et espérance pour un nombre fini arbitraire de bruits](TSTFinite.lean). **Vérifié avec précision de portée.** [Covariations prévisibles](TSTPredictable.lean) et [formule d’Itô locale](TSTLocalIto.lean) pour un état initial aléatoire, une dérive intégrable et des amplitudes localisées. Le bilan en espérance se dérive presque partout et à chaque instant intérieur de continuité du générateur moyen. Un contre-exemple exclut la version ponctuelle générale. [Lot 70 et rédaction proposée](README.md#lot-70).
 
 **E07 · Premier franchissement probabiliste** (T, § 8.7, p. 28)
 
