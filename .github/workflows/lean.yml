@@ -23,6 +23,10 @@ jobs:
           xargs lake exe cache get < "$RUNNER_TEMP/tst-imports"
       - name: Vérifier les preuves
         run: lake build TST --wfail
+      - name: Vérifier les notes exploratoires v0.10 et leurs axiomes
+        run: |
+          lake build TSTV10 --wfail
+          lake env lean -DwarningAsError=true scripts/AuditV10.lean
       - name: Vérifier Itô et contrôler ses axiomes
         run: |
           lake build TSTLocalIto

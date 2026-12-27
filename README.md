@@ -1,5 +1,7 @@
 # Formalisation Lean de la TST
 
+Les [preuves exploratoires v0.10](TST/V10/README.md) disposent d’une cible distincte `TSTV10` et d’un audit dédié.
+
 Le projet formalise la *Théorie des Systèmes Tensionnels*, formulation canonique v0.9. Les lots 1 à 70 traitent les 195 résultats numérotés de l’[inventaire](INVENTAIRE-PREUVES.md). Aux 194 résultats déjà comptabilisés s’ajoute le [théorème 8.5 précisé](#lot-70). Le bilan d’Itô vaut à tout instant. Pour sa conséquence en espérance, la dérivée est établie presque partout en temps. Une lecture ponctuelle sans hypothèse supplémentaire est réfutée.
 
 | Résultat | Énoncé vérifié | Module |
@@ -1262,7 +1264,8 @@ Depuis la racine du dépôt, ces commandes récupèrent les dépendances compil�
 ```sh
 lake env lean --version
 python3 scripts/mathlib-imports.py | xargs lake exe cache get
-lake build TST --wfail
+lake build TST TSTV10 --wfail
+lake env lean -DwarningAsError=true scripts/AuditV10.lean
 lake build TSTLocalIto
 lake env lean -DwarningAsError=true scripts/AuditIto.lean
 lake build TSTGaussian TSTStationary TSTVectorBrownian TSTConvergence TSTPotentialBalance
