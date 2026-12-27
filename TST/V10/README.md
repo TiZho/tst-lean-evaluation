@@ -1,6 +1,6 @@
 # Preuves exploratoires des notes TST v0.10
 
-La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux trois notes de recherche. Les 37 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et deux cas numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
+La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux quatre notes de recherche et à une première extension sur la compensation. Les 75 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et les exemples numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
 
 ## Reproduire les contrôles
 
@@ -41,3 +41,31 @@ Pour un réseau arbitraire, la construction générale des poids critiques reste
 | Exemple, p. 6 | [initial, balanced](TwoSites.lean) | À stocks (36,16) et couplages unitaires, les maxima exacts sont 0,72 pour (12,6) et 0,81 pour (9,9). Le gain relatif de 1/8 suppose la capacité redistribuable. |
 
 Les exposants généraux, la construction du plan d’appui par séparation et les autres théorèmes des notes restent à formaliser.
+
+## Note 03 · Information, réserve et rupture collective
+
+Les tâches sont dédiées à un couple (scénario, site). L’application `L` associe à chaque tâche sa cellule finale. Les tâches d’une même cellule ont en commun l’histoire des observations à chaque phase et la décision finale. Le travail de préparation d’une tâche ne peut pas être réutilisé pour une autre. Le volume garanti en fin de parcours dépend de l’annonce choisie et peut être non linéaire.
+
+| Référence | Module et résultats | Hypothèses et portée |
+|---|---|---|
+| Th. 1, p. 3 | [Preparation](Preparation.lean) · `need_attained`, `resolves_iff_rate`, `least_rate`, `least_extra` | Sous continuité sur un domaine compact non vide, chaque minimum de préparation est atteint. À durées de phase positives, une politique existe si et seulement si le débit atteint ou dépasse le seuil. Le renfort uniforme minimal est la partie positive du déficit de débit. |
+| Th. 2, p. 4 | [RefinedPreparation](RefinedPreparation.lean) · `work_projection`, `duration_projection`, `refined_rate` | Une projection des feuilles et l’oubli d’une partie de chaque observation doivent restituer l’ancien diagnostic. Le débit ne croît pas. Si le débit initial est positif, l’égalité équivaut à l’existence d’une coupe fine qui conserve le travail et la durée d’une ancienne coupe maximale. |
+| Th. 3, p. 5 | [Envelope](Envelope.lean) · `resolves_zero_common`, `common_iff`, `threshold_exists` | Sans préparation, les maxima par site peuvent provenir de scénarios différents. Avec des stocks strictement positifs, des cellules non vides et des volumes non négatifs continus sur un compact non vide, Lean construit les enveloppes, les seuils atteints et leur minimum. |
+| Exemple, p. 1 et 5 | [Signal](Signal.lean) · `gain_44`, `unit_charge` | Pour les stocks (36,16), (36,9), (16,36), (9,36), les débits (11,11) et les couplages croisés unitaires, le maximum passe de 121/144 à 121/100 avec la localisation. Le bit de volume ne change pas la garantie. Seule la localisation parmi les trois options couvre la charge 1. |
+
+La preuve de suffisance du théorème 1 projette chaque coupe de tâches sur les feuilles correspondantes, puis réutilise le routage de la note 01. Le calcul à deux sites utilise directement `TwoSites.loop_max` via `covers_iff_feasible`, sans supposer de domaine compact pour les annonces à temps strictement positifs. Les théorèmes 4 à 8, dont le calcul général des préparations à deux sites, restent à formaliser. Le changement de question à 130/23 secondes n’est pas encore vérifié par Lean.
+
+## Première loi de compensation sur un réseau fini
+
+[Compensation](Compensation.lean) étend le contrat aux ressources préparatoires ayant des accès fixés. Une intervention de taille $t\ge 0$ porte leurs budgets de $b$ à $b+t e$, où $b,e\ge 0$. Ici $b$ désigne le budget de préparation, distinct des débits de récupération inclus dans la fonction de service. Les besoins $G(A)$ sont les sommes des minima de préparation sur les feuilles de $A$. Les coupes $K_b(A)$ et $K_e(A)$ totalisent respectivement le budget initial et le renfort unitaire accessibles à au moins une feuille du groupe.
+
+- `no_restoration_iff` caractérise l’impossibilité de rétablir le contrat. Elle équivaut à l’existence d’une coupe avec $K_e(A)=0$ et $G(A)>K_b(A)$.
+- Dans les autres cas, `compensation_iff` et `least_reinforcement` donnent le minimum atteint
+
+$$
+t_{\min}=\max\left(\{0\}\cup\left\{\frac{G(A)-K_b(A)}{K_e(A)}\;\middle|\;K_e(A)>0\right\}\right).
+$$
+
+- `restores_iff` justifie la réduction des tâches aux cellules. `uniform_iff` restitue le contrat de la note 03 lorsque chaque ressource est une histoire datée et son budget vaut le débit commun multiplié par la durée de la phase.
+
+Cette loi porte sur la faisabilité pour une direction de renfort donnée, avec un service terminal inchangé. Elle ne démontre ni l’équivalence de toutes les politiques futures ni une conversion universelle entre information, temps et énergie.
