@@ -1,6 +1,6 @@
 # Preuves exploratoires des notes TST v0.10
 
-La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux cinq notes de recherche et à une première extension sur la compensation. Les 204 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et les exemples numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
+La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux six notes de recherche et à une première extension sur la compensation. Les 288 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et les exemples numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
 
 ## Reproduire les contrôles
 
@@ -103,3 +103,38 @@ Les neuf modules de la note ajoutent 66 déclarations, exemples et lemmes compri
 - **Histoires.** Dans `Policy`, la voie libre est le monde `none`. La politique est une date d'ordre par monde, soumise à une contrainte de causalité à tout instant réel. On peut toujours émettre l'ordre au repère sur voie libre dans la politique témoin. Les dates de séparation, tronquées au repère, doivent satisfaire `Dates`. Leur construction pour les canaux binaires finis est prouvée dans `Coverage`.
 - **Ordonnancement.** La somme de (7) est indexée par les échéances des dangers. La tâche choisie entre dans la somme à la première échéance qu'elle doit satisfaire, une seule fois grâce à l'image d'un ensemble fini. La preuve construit des clés lexicographiques qui départagent les échéances égales par l'ordre du catalogue. Les codes 0, 1 et 2 désignent A, C et B. Les exemples de délais fixes et ceux du processeur partagé emploient des hypothèses de disponibilité différentes.
 - **Portée physique.** Les positions, la loi de freinage, les coûts en secondes et les issues du jeu sont des données de modélisation. Le jeu représente directement la voie libre par un succès avec poursuite jusqu'au repère. L'état de silence impose d'attendre ce repère. Les preuves ne certifient ni des capteurs réels ni le comportement d'un véhicule ou d'un simulateur. La note PDF, antérieure à cette formalisation, reste inchangée.
+
+## Note 05 · Géométrie de la résolvabilité
+
+La note ajoute 84 déclarations `theorem` dans 16 modules. Le tableau distingue les dix théorèmes numérotés des lemmes, des extensions et des applications. Les résultats généraux appartiennent à `TST.V10.Frontier`. Les exemples utilisent `TwoSites`, `Processor` et `Grid` dans `TST.V10`.
+
+### Résultats généraux
+
+| Référence | Module et résultats | Hypothèses et portée |
+|---|---|---|
+| 5.1, p. 2 | [Certificates](Certificates.lean) · `incidence`, `policies` | La correction et la complétude pour l'existence donnent l'union des domaines. L'égalité des ensembles de politiques requiert la représentation de chaque politique admissible. |
+| 5.2, p. 3 | [Certificates](Certificates.lean) · `free_disposal`, `minimal_upper`, `frontier` | Dans un ordre partiel, les besoins minimaux d'une famille finie engendrent la région supérieure et appartiennent à toute famille génératrice. |
+| 5.3, p. 4 | [CostLimits](CostLimits.lean) et [ActiveSlopes](ActiveSlopes.lean) · `cost_mono`, `cost_lsc`, `closed_budget`, `left_limit`, `variation` | Chaque coût est continu et non décroissant sur son intervalle fermé. La région est fermée, le minimum est semi-continu inférieurement et continu à gauche en tout point positif. Sur une famille fixe non vide, son écart est borné par le maximum des écarts. |
+| 5.4, p. 5 | [CostLimits](CostLimits.lean) et [Certificates](Certificates.lean) · `right_limit`, `jump_iff`, `infinite_jump`, `same_price` | La limite à droite retient les plafonds strictement supérieurs et évalue les coûts au seuil. À coût initial fini, le saut est strict exactement quand tous les optima disparaissent. |
+| 5.5, p. 6 | [ActiveSlopes](ActiveSlopes.lean) · `slopes`, `unique_stable`, `gap_stable` | À catalogue fixe et fini, les dérivées à droite et à gauche sont le minimum et le maximum des dérivées actives. L'unicité locale et la borne stricte en fonction de l'écart de coût sont prouvées séparément. |
+| 5.6, p. 9 | [RemovalRank](RemovalRank.lean) · `rank_le`, `rank_sorted`, `exhausted`, `loss_mono` | Après au plus k retraits directs, le budget doit couvrir au moins k+1 candidats. Dans une liste triée, le coût de rang k+1 porte l'indice Lean k. Les égalités et l'épuisement du catalogue sont inclus. Avec `same_price`, la monotonie du coût garanti donne celle du surcoût à prix nominal inchangé. |
+| 5.7, p. 10–11 | [ShockCost](ShockCost.lean) · `duality`, `strict_observation`, `worst_limit`, `robust_jump` | La condition de budget est équivalente à une marge strictement supérieure au poids autorisé. Le maximum sur les chocs commute à la limite à droite. Appliquer le test au budget initial donne le critère du saut robuste. |
+| 5.8, p. 12 | [ReserveRay](ReserveRay.lean) · `deficit_le`, `reserve_le`, `attained_reserve`, `scalar_reserve` | La direction du renfort est non négative. Une coordonnée bloquée peut rendre la compensation impossible. L'intensité est commune à tous les chocs. Dans le cas scalaire, elle est la partie positive du déficit, avec conservation de l'infini. |
+| 5.9, p. 13 | [InterfaceCost](InterfaceCost.lean) · `composition`, `common_label`, `no_premium` | Les deux catalogues ont déjà subi le même choc. L'interface est entièrement décrite par l'égalité des étiquettes et les coûts s'additionnent. Le prix du parent égale la somme des minima finis si et seulement si une paire optimale est compatible. |
+| 5.10, p. 14 | [Restoration](Restoration.lean) · `residual`, `repaired`, `repair_iff`, `repair_price`, `finite_repair` | Les coupes minimales du catalogue intact suffisent. Les poids sont non négatifs. Les réparations précèdent le prochain choc et les composants réparés peuvent de nouveau tomber en panne. La restauration a un prix fini exactement lorsque le système intact tient la garantie. |
+
+### Extensions et applications
+
+- **Famille compacte, p. 5.** [CompactFrontier](CompactFrontier.lean) construit le minimum par son test pour chaque budget réel. `compact_limit` prouve que le minimum sur l'adhérence des survivants est la limite à droite, sous continuité du plafond et continuité conjointe du coût sur son domaine. La croissance du coût est inutile ici.
+- **Plusieurs paramètres, p. 7–8.** [LocalFrontier](LocalFrontier.lean) prouve `local_test` dans un espace topologique et `ray_limit` pour les contraintes affines le long d'un rayon. [TangentSwitch](TangentSwitch.lean) reprend `loop_iff` de la note 02 pour les deux couplages et la formule exacte du renfort uniforme.
+- **Pertes successives, p. 15.** [CutErosion](CutErosion.lean) prouve l'identité de perte de réserve et son encadrement pour une famille non vide de coupes, lorsque la perte supplémentaire est disjointe des pertes antérieures.
+- **Véhicule, p. 16–17.** [ProcessorLoss](ProcessorLoss.lean) repart du programme série de la note 04 et exclut les traitements indisponibles des témoins autorisés. `protected_iff` prouve (11) sur les deux régimes. Au seuil de 1/10 s, `protected_jump` établit le minimum 25/4, la limite à droite 50/7 et la hausse de 1/7. Le résultat nominal figure dans [ProcessorExample](ProcessorExample.lean).
+- **Alimentation exclusive, p. 18–19.** [GridLoss](GridLoss.lean) applique `worst_limit` aux supports avec et sans dépendance commune. Au seuil, le prix garanti est 11 dans les deux cas. À droite, les limites sont 50 et 12. [GridRepair](GridRepair.lean) établit la marge de chaque sous-ensemble réparé après les pertes de a et r, puis les dépenses minimales 3 et 7 pour le retour nominal et la tolérance à une nouvelle perte.
+- **Répartition divisible, p. 20.** [GridDispatch](GridDispatch.lean) prouve les deux seuils pour toute charge entre 0 et 6/5, avec allocations réelles. La continuité en 1 et la bascule à un supplément de 1/39 découlent de ces formules.
+- **Diagnostic, p. 21.** [RemovalRank](RemovalRank.lean) relie un décodeur à une couverture finie dans `code_iff`. Le théorème `bits` établit le nombre minimal de réponses et le critère de longueur binaire fixe si une couverture existe.
+
+### Conventions et limites
+
+`WithTop ℝ` représente les coûts et les marges, avec le minimum vide égal à l'infini. Les sauts sont décrits par la valeur au seuil et la limite à droite, ce qui évite de soustraire deux infinis. Les budgets et les coûts des applications restent exprimés dans leurs unités respectives.
+
+Le résultat robuste suppose un choc observé avant le choix du certificat. `strict_observation` donne un exemple où ce choix adaptatif réussit alors qu'aucun engagement fixe ne convient. Une information partielle impose de justifier la politique commune à chaque réponse du diagnostic. La validité du catalogue, les délais, les supports et les capacités physiques relèvent du modèle. La formalisation ne constitue pas un essai sur un véhicule ou un réseau réel. Les figures et les énumérations numériques du script de la note restent des contrôles séparés.
