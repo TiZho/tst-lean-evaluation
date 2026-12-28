@@ -20,3 +20,12 @@ public import TST.V10.Timing
 public import TST.V10.Question
 public import TST.V10.Location
 public import TST.V10.PreparedThreshold
+public import TST.V10.Observation
+public import TST.V10.Coverage
+public import TST.V10.Priority
+public import TST.V10.SharedProcessor
+public import TST.V10.ProcessorExample
+public import TST.V10.Visibility
+public import TST.V10.SafetyGame
+public import TST.V10.TruckGame
+public import TST.V10.Latency
