@@ -1,6 +1,6 @@
 # Preuves exploratoires des notes TST v0.10
 
-La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux six notes de recherche et à une première extension sur la compensation. Les 288 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et les exemples numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
+La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux sept notes de recherche et à une première extension sur la compensation. Les 368 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et les exemples numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
 
 ## Reproduire les contrôles
 
@@ -138,3 +138,35 @@ La note ajoute 84 déclarations `theorem` dans 16 modules. Le tableau distingue 
 `WithTop ℝ` représente les coûts et les marges, avec le minimum vide égal à l'infini. Les sauts sont décrits par la valeur au seuil et la limite à droite, ce qui évite de soustraire deux infinis. Les budgets et les coûts des applications restent exprimés dans leurs unités respectives.
 
 Le résultat robuste suppose un choc observé avant le choix du certificat. `strict_observation` donne un exemple où ce choix adaptatif réussit alors qu'aucun engagement fixe ne convient. Une information partielle impose de justifier la politique commune à chaque réponse du diagnostic. La validité du catalogue, les délais, les supports et les capacités physiques relèvent du modèle. La formalisation ne constitue pas un essai sur un véhicule ou un réseau réel. Les figures et les énumérations numériques du script de la note restent des contrôles séparés.
+
+## Note 06 · Cyberrésilience tensionnelle
+
+Les 13 modules de la note ajoutent 80 déclarations `theorem`, dont les lemmes et les applications. Les résultats généraux sont dans `TST.V10.Trust` et la maquette de virements internes dans `TST.V10.Bank`. Les dix théorèmes numérotés et leurs hypothèses sont repérés ci-dessous. Le PDF exploratoire, antérieur à ces preuves, reste inchangé.
+
+### Information, temps et interventions
+
+| Référence | Module et résultats | Hypothèses et portée |
+|---|---|---|
+| 6.1, p. 5 | [CommonPolicy](CommonPolicy.lean) · `common_iff`, `possible_iff`, `operational`, `triangle` | La décision dépend du seul message. Elle doit convenir à tous les mondes compatibles. Les cellules peuvent se recouvrir. Les messages impossibles ne contraignent pas le choix pour un catalogue non vide. La disponibilité opérationnelle découle de la validité sous l'hypothèse explicite de correction. |
+| 6.2, p. 6 | [CommonPolicy](CommonPolicy.lean) et [PolicyThresholds](PolicyThresholds.lean) · `refine_policy`, `refined_budget` | Chaque cellule fine possible est incluse dans une cellule grossière. Si les décisions restent valides, la garantie subsiste. À coûts identiques le budget minimal ne croît pas. |
+| 6.3, p. 7–8 | [Obstruction](Obstruction.lean) · `margin_iff`, `cut_failure`, `obstruction_identity`, `obstruction_size` | Le seuil obtenu par les premières invalidations de chaque décision égale le minimum des poids maximaux des obstructions minimales. La garantie au niveau k exige un seuil strictement supérieur à k. Une obstruction minimale contient au plus autant de mondes qu'il y a de décisions. |
+| 6.4, p. 9 | [PolicyThresholds](PolicyThresholds.lean) · `budget_le`, `partial_duality`, `lost_guarantee`, `observed_shock` | Le maximum sur les messages possibles du minimum par décision du pire coût compatible caractérise tout budget réel suffisant. La perte de garantie s'exprime par le franchissement du seuil, même sans hypothèse sur le coût nominal. Une observation révélant exactement le choc redonne la dualité de la note 05. |
+| 6.5, p. 10–11 | [PolicyThresholds](PolicyThresholds.lean) · `latest_iff`, `wait_or_commit` | Les dates limites intègrent déjà le budget et la validité. La réponse peut arriver exactement à la dernière date. L'option immédiate et le diagnostic retardé sont comparés par leurs marges disponibles. |
+| 6.6, p. 12 | [TimedReserve](TimedReserve.lean) · `intensity_iff`, `reserve_iff`, `least_reserve` | Pour un lot positif, des débits positifs et des directions non négatives, le minimum fini est atteint. Le temps productif nul ou négatif, la direction bloquée et l'absence de choix commun sont inclus. |
+| 6.7, p. 13 | [Equipment](Equipment.lean) · `avoids_failure`, `restoration`, `finite_iff` | Chaque politique déjà qualifiée est disponible si son support est acheté. Pour des coûts non négatifs, le prix minimal des supports est celui des achats échappant à tous les échecs maximaux. Les équipements supplémentaires restent facultatifs. |
+| 6.8, p. 14 | [Equipment](Equipment.lean) · `interaction_iff` | Pour tout indicateur monotone de succès, la différence croisée prend les valeurs −1, 0 et 1. Les deux valeurs extrêmes caractérisent les interventions substituables ou complémentaires au seuil choisi. |
+| 6.9, p. 17 | [Reinforcement](Reinforcement.lean) · `conservation` | Le jeu de la note 04 est réutilisé avec des états d'information suffisants. Le noyau se stabilise en au plus autant d'étapes que d'états. Il caractérise la victoire contre toutes les suites admises et admet un choix stationnaire. |
+| 6.10, p. 18 | [Reinforcement](Reinforcement.lean) · `reinforce_iff`, `rank_iff`, `descends`, `preserve` | Une stratégie causale peut atteindre le noyau supérieur dans le délai donné si et seulement si l'état appartient à la couche correspondante. Le premier rang est le délai minimal. L'inclusion des prédécesseurs assure le maintien du niveau inférieur. |
+
+### Cas bancaire et contre-épreuves
+
+- **Décisions et calendrier, p. 4–12.** [BankPolicy](BankPolicy.lean) et [BankDeadlines](BankDeadlines.lean) modélisent toutes les parties de trois voies et les décisions après observation. À coût d'exploitation maximal de 4, les seuils de première rupture valent 3, 2 et 1 avec information complète, bit sur A et absence de distinction. Les dates limites sont respectivement de 1 minute pour deux pertes avec rapport complet et de 3 minutes pour une perte avec le bit. Si le bit arrive à 4 minutes, le supplément minimal de B est de 150/7 ordres par minute.
+- **Équipements, p. 14.** [BankInvestment](BankInvestment.lean) déduit des conditions de service les formules de succès de tous les achats, les coûts minimaux de 5 et 9 points, les deux signes d'interaction et les niveaux des six états. Les points d'équipement sont distincts du coût d'exploitation.
+- **Silence, p. 15.** [BankSilence](BankSilence.lean) établit (8) pour un poids réel du silence. Avec des poids conjoints, deux mondes silencieux de poids au plus 1 rendant respectivement A et B invalides suffisent à ramener le seuil à 1 ou moins.
+- **Stock, p. 3 et 16.** [BankQueue](BankQueue.lean) traite séparément la variante divisible. Le bilan (1) requiert une sortie strictement positive. La récurrence (9) donne 600 ordres reportés en quatre fenêtres. Le débit de 1 200/7 stabilise le stock. À 200, la première résorption complète intervient après trois fenêtres.
+- **Transition, p. 19–20.** [BankGame](BankGame.lean) établit les deux noyaux et le minimum de trois fenêtres depuis S. Le report indéfini ou l'expiration possible en G excluent tout délai garanti depuis S. [BankRecovery](BankRecovery.lean) relie le noyau supérieur au renfort de C. Pour un retard supplémentaire d'une minute, le seuil est 40/3 ordres par minute.
+- **Préparation, p. 21.** `preparation_iff` dans [TimedReserve](TimedReserve.lean) prouve (11) pour des réponses possibles, un besoin et un plafond non négatifs par voie. La somme porte sur l'image du décodeur, donc chaque voie est comptée une seule fois. `advance` dans [BankRecovery](BankRecovery.lean) donne une minute réutilisable sur B pour le cas chiffré.
+
+### Interprétation et limites
+
+Les coûts et les seuils utilisent `WithTop ℝ`, les dates `WithBot ℝ`. L'infini positif représente notamment un minimum vide. Le jeu considère l'accès au noyau supérieur comme la fin de la phase de transition. La politique de conservation prend ensuite le relais. Les hypothèses sur les voies, les observations, les droits, la validité des écritures, les débits et les transitions sont des données de la maquette. La formalisation n'atteste aucune sécurité d'exploitation ni conformité d'une banque réelle. Les tests numériques du dossier de publication sont indépendants du build Lean.
