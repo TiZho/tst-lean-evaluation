@@ -1,6 +1,6 @@
 # Preuves exploratoires des notes TST v0.10
 
-La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux sept notes de recherche et à une première extension sur la compensation. Les 368 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et les exemples numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
+La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux huit notes de recherche et à une première extension sur la compensation. Les 459 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et les exemples numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
 
 ## Reproduire les contrôles
 
@@ -170,3 +170,33 @@ Les 13 modules de la note ajoutent 80 déclarations `theorem`, dont les lemmes e
 ### Interprétation et limites
 
 Les coûts et les seuils utilisent `WithTop ℝ`, les dates `WithBot ℝ`. L'infini positif représente notamment un minimum vide. Le jeu considère l'accès au noyau supérieur comme la fin de la phase de transition. La politique de conservation prend ensuite le relais. Les hypothèses sur les voies, les observations, les droits, la validité des écritures, les débits et les transitions sont des données de la maquette. La formalisation n'atteste aucune sécurité d'exploitation ni conformité d'une banque réelle. Les tests numériques du dossier de publication sont indépendants du build Lean.
+
+## Note 07 · Algèbre causale et composition hiérarchique
+
+Les 17 modules de cette note contiennent 91 déclarations explicites avec `theorem`. Elles incluent les étapes des dix démonstrations, des corollaires et les applications. La première lecture conseillée est [ProfileLoss](ProfileLoss.lean), puis [ClosedTests](ClosedTests.lean) et [ProfileGame](ProfileGame.lean).
+
+| Référence | Modules et résultats | Portée de la preuve |
+|---|---|---|
+| 7.1, p. 4 | [CausalOrder](CausalOrder.lean) · `bring_forward`, `confluence`, `same_continuations` | À configuration sans conflit fixée, la garde peut refuser une transition. L'échange n'est exigé qu'aux préfixes accessibles. Si un ordre est exécutable, tout ordre linéaire respectant les causes conduit au même état augmenté. |
+| 7.2, p. 5 | [CausalReserve](CausalReserve.lean) · `prefix_iff`, `capacity` | Les idéaux sont exactement les préfixes réalisables d'ordres topologiques. Pour des incréments réels fixés et des mises à jour atomiques, leurs deux extrema caractérisent la réserve et le plafond nécessaires pour tous les ordres. |
+| 7.3, p. 6 | [PlanObstruction](PlanObstruction.lean) · `survives_iff`, `plan_duality`, `small_cover` | Un indice désigne une politique complète déjà causale. Le maximum des premiers échecs égale le minimum des hauteurs des couvertures de toutes les politiques. À seuil fini il suffit d'au plus un scénario par politique. Le minimum vide vaut l'infini. |
+| 7.4, p. 8 | [ProfileJoin](ProfileJoin.lean) et [ProfileTree](ProfileTree.lean) · `flat_node`, `exact_node`, `prune`, `regroup` | Un certificat `Exact` relie la table détaillée et l'interface réduite. La feuille, le raccordement avec élimination des variables privées et l'élagage avec témoins préservent ce certificat. Deux réductions de la même table donnent les mêmes réponses. |
+| 7.5, p. 10 | [ProfileLoss](ProfileLoss.lean) et [ProfileFrontier](ProfileFrontier.lean) · `loss_le`, `witness`, `exact_loss`, `all_contexts` | Pour chaque règle source, un même remplacement doit couvrir tous les ports. La pire perte orientée est atteinte par le complément au plafond de la règle la plus coûteuse à remplacer. Deux familles ont les mêmes réponses à tous les tests pondérés exactement quand leurs profils maximaux coïncident. |
+| 7.6, p. 11 | [ProfileLoss](ProfileLoss.lean) et [ProfileJoin](ProfileJoin.lean) · `triangle`, `join_bound`, `project_bound` | La perte vérifie l'inégalité triangulaire. Un raccordement donne au plus la somme plafonnée des deux pertes. Une projection seule n'augmente pas la perte. |
+| 7.7, p. 12–13 | [ClosedTests](ClosedTests.lean) et [ProfileGame](ProfileGame.lean) · `restricted_iff`, `predecessor`, `kernel_transfer`, `basin_transfer`, `policy_transfer` | L'équation (9) est démontrée pour toute borne entière. Il suffit de tester les seuils pris par les coordonnées des profils. Le jeu réutilise `SafetyGame.Game` et les stratégies causales de la note 06. La perte uniforme décale les niveaux une seule fois, à délai inchangé. |
+| 7.8, p. 15 | [Urgency](Urgency.lean) · `serves_iff`, `code_exists`, `symbols`, `questions` | Le critère de taille des classes donne le nombre minimal de symboles, y compris sans urgence possible. Sur le chemin des réponses négatives, le nombre minimal de questions locales est le nombre de sites vulnérables diminué du nombre de places, borné à zéro. |
+| 7.9, p. 16 | [ReportTree](ReportTree.lean) · `bundle_counts`, `fusion_counts`, `counts_iff`, `hierarchy` | Induction sur l'arbre des sources, paires et liaisons. Une arité supérieure se décompose en paires avant fusion. Les effectifs indexés par symbole avec défaut distingué décrivent exactement les résumés réalisables. Une remontée déterministe garantit le service si et seulement si chaque classe d'un résumé réalisable tient dans les places disponibles. |
+| 7.10, p. 18 | [CollectiveRank](CollectiveRank.lean) · `fill_largest`, `choose_window`, `finish_iff`, `deadline` | Le contrôleur active les plus grands rangs positifs. Quand le ralentissement simultané est possible, le délai minimal est le maximum du rang individuel maximal et du plafond du travail total divisé par le nombre d'équipes. |
+
+### Applications et contre-épreuves
+
+- **Système ouvert et système fermé, p. 13.** [ProfileSeparation](ProfileSeparation.lean) prouve `separation`. Les valeurs des deux catalogues coïncident pour toute cible du jeu fermé. Un test pondéré donne pourtant 5 contre 4. La perte exacte vaut 1.
+- **Deux centres, p. 2, 14 et 19.** [BankPriority](BankPriority.lean) utilise les mondes, voies, délais et coûts de la note 06. `two_centres` caractérise la garantie sous deux pertes cumulées sur les deux centres. Une préalerte binaire antérieure à la réservation ou un renfort suffisant sur une seule voie C donne cette garantie. Pour une minute de décalage, le supplément minimal sans préalerte est de 40/3 ordres par minute. Trois pertes concentrées sur un centre excluent la garantie.
+- **Neuf centres, p. 17.** [NineSites](NineSites.lean) raisonne sur les six urgences des paires et les trois sites silencieux. Le défaut du relais est numéroté zéro. `overload` et `sharp` donnent une plus grande classe optimale de quatre pour trois priorités. `relay_repair` et `pair_repair` exposent les deux codages qui ramènent le maximum à trois.
+- **Transition bancaire, p. 19.** [BankSites](BankSites.lean) et [BankComposition](BankComposition.lean) déduisent les prédicats du jeu de la validité et de la durée des voies. `network_deadline` relie la condition sur le débit ou l'information à l'existence d'une stratégie de renforcement dans le délai. `windows` donne 72 minutes avec une équipe et 36 avec deux, sous préalerte fiable et fenêtres de douze minutes.
+
+### Hypothèses et limites
+
+Les tests pondérés sont entiers et plafonnés. La situation d'échec est `none`. En 7.4, le raccordement est paramétré par les projections d'une affectation commune vers les deux ports. Les incompatibilités ont le coût plafond. L'appelant doit justifier que les tables décrivent toutes les exécutions, que les règles sont conjointement autorisées et que les causes partagées sont décomptées une seule fois. Le certificat se construit par étapes à chaque nœud. Il ne valide pas automatiquement la traduction d'un réseau externe.
+
+Les noyaux supposent des états d'information suffisants et un budget de choc renouvelé à chaque fenêtre. L'arbre de messages suppose au plus une demande urgente, des places interchangeables et aucun autre canal. Les chiffres bancaires sont fictifs. L'existence des témoins mathématiques ne garantit ni la rapidité d'une synthèse de politiques ni la qualification physique des voies.
