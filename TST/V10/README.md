@@ -1,6 +1,6 @@
 # Preuves exploratoires des notes TST v0.10
 
-La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux dix notes de recherche et à une première extension sur la compensation. Les 613 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et les exemples numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
+La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux onze notes de recherche et à une première extension sur la compensation. Les 672 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et les exemples numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
 
 ## Reproduire les contrôles
 
@@ -260,3 +260,40 @@ Les 69 déclarations de cette note couvrent les cinq lots proposés à la page 2
 Dans `Anticipation`, les indices sont les tâches, les mondes et les fenêtres. La matrice H indique les fenêtres rencontrées dans chaque monde. Le plan choisit un seul vecteur par fenêtre, identique pour toutes ses continuations. La demande vaut zéro hors support. Pour H positive ou nulle, `supported` construit un optimum dual nul hors des demandes utiles. Pour (20), les prix sont unitaires et H est majorée par 1. Le résultat vaut aussi quand les supports internes se croisent. L’exemple `targeted` montre pourquoi l’égalité des résumés ne garantit rien pour une demande limitée à une branche.
 
 L’arbre d’inclusion est fourni. Les coupes y sont encodées par les sous-arbres touchés et les plans par les travaux communs différés et les budgets propres aux enfants. La grille utilise directement la charge privée résiduelle par classe D = m(u − L). La construction de l’arbre depuis des supports bruts et les traductions automatiques entre le programme général, l’arbre et la grille restent à formaliser. Les preuves de réduction ne comprennent ni l’encodage binaire ni le décompte polynomial des opérations. Le solveur Python, les approximations des dates critiques et les gains sur matériel restent extérieurs à l’audit Lean.
+
+## Note 10 · Géométrie multidirectionnelle des réserves tensionnelles
+
+Cette étape ajoute 59 déclarations écrites avec `theorem` dans 14 modules. Le décompte inclut les lemmes et les exemples. Les cinq théorèmes principaux de la note sont traités sous les hypothèses indiquées ci-dessous.
+
+### Du coût individuel à la couverture commune
+
+| Référence | Déclarations et portée |
+|---|---|
+| 10.1, (2) | [ReserveProjection](ReserveProjection.lean) · `step`, `projection` éliminent les variables non négatives une par une en combinant leurs bornes inférieures et supérieures. [ReserveCatalogue](ReserveCatalogue.lean) · `catalogue`, `strong` donnent une famille finie de tests de faisabilité, une famille finie non vide de certificats de prix et l’atteinte du prix dual en cas de faisabilité. |
+| 10.1, paramétrage | [ReserveParametric](ReserveParametric.lean) · `parametric` donne un maximum fini de formes affines, continu et convexe, croissant pour une matrice de demandes positive ou nulle. L’enveloppe ne décrit le coût que si les tests de faisabilité passent. La loi (3) reste celle de [ReserveCommon](ReserveCommon.lean), note 09. |
+| (4) et (7) | [CollectivePrice](CollectivePrice.lean) · `joint_iff`, `joint_price`, `commonWorst` caractérisent la couverture par les maxima des lignes et l’existence d’un seul futur aussi coûteux que l’ensemble. [CollectiveWitness](CollectiveWitness.lean) · `witness_iff` traite toute sélection non vide. Elle conserve le prix exactement quand elle rencontre les maxima de toutes les lignes positives d’au moins un certificat optimal. |
+| 10.2, (5) | [FlexibilityGap](FlexibilityGap.lean) · `known`, `small`, `separation` comparent les budgets admissibles avec et sans réaffectation. Au prix entier r ≥ 1, tous les tests sur au plus r futurs concordent. Les r + 1 axes unitaires distinguent les deux architectures. |
+| (6) et (8) | [CollectiveHelly](CollectiveHelly.lean) · `budget`, `witness` appliquent Helly à la famille des préparations et à un sous-niveau du prix. [CollectiveBound](CollectiveBound.lean) · `average`, `dimensionBound` donnent la borne r × coût optimal ≤ min(d, nombre de futurs) × L si tout groupe de taille au plus r admet un plan de prix au plus L. L’exemple `axes_price` réalise le facteur limite. |
+| (9) | [FlexibilityPrice](FlexibilityPrice.lean) · `threshold` identifie le prix critique au minimum d’une couverture fractionnaire des pointes. Les axes dont le maximum est nul sont supposés écartés. La preuve construit un volume flexible strictement positif dès que le prix est inférieur au seuil. |
+
+### Sensibilité, composition et transmission
+
+| Référence | Déclarations et portée |
+|---|---|
+| 10.3, (10) | [ReserveRelay](ReserveRelay.lean) · `triangle_min` vérifie les plafonds et les deux placements optimaux. `transition` donne la variation exacte de chaque côté du raccord et la frontière pour tout budget supérieur à 2. |
+| (11) à (13) et (20) | [ReserveSensitivity](ReserveSensitivity.lean) · `directional` et `collective` donnent les limites à droite des quotients de différences, y compris en présence d’ex æquo. `margin` teste toute distance proposée contre les rapports des lignes de pente positive. `interaction` traite la partie non affine au raccord de deux formes. |
+| 10.4 et 10.5, (14) à (16) | [ReserveInterface](ReserveInterface.lean) · `compose` compare les minorants des coûts réalisables et des valeurs assemblées à réglage commun. `attained` construit un optimum quand celui du parent est atteint. `substitute` et `sharedConflict` distinguent les tests privés des réglages partagés. `enclosure` borne l’erreur des infima par la somme des erreurs uniformes. |
+| (17) et (18) | [ReserveFan](ReserveFan.lean) · `onePlan`, `optionPrice` construisent et minorent les plans de toute sélection non vide, même si la destination commune est absente. [ReserveRelay](ReserveRelay.lean) · `relay`, `boundary`, `onset` donnent la loi composée et le premier seuil sous budget pour n > 1. |
+| (19) et p. 23 | [ReserveMessages](ReserveMessages.lean) · `code` caractérise un codage réalisable par l’absence de groupe interdit monochrome. `forbidden_size` borne la taille de ces groupes en dimension finie sous faisabilité commune sans plafond de prix. `three` vérifie les coûts chiffrés de la page 21. |
+
+### Expérience commune de la page 26
+
+Dans [CollectiveWitness](CollectiveWitness.lean), `TST.V10.ReserveRelay.three_test` emploie la même transmission et la même fenêtre tardive pour tous les tests. Pour x entre 0 et 3/2, le minimum isolé vaut 1/4 pour chaque destination. Le coût commun a une pente nulle à gauche de 5/4 et une pente de 2 à droite. Au raccord, les deux budgets sont strictement respectés. Une préparation aval de prix au plus 3/8 existe exactement pour x ≤ 21/16.
+
+### Hypothèses et limites
+
+Dans la preuve linéaire, les variables sont positives ou nulles. La matrice A est indexée d’abord par les variables puis par les contraintes. Les coefficients sont réels et les prix positifs ou nuls. La preuve fournit une famille suffisante de certificats sans exiger une énumération minimale des sommets. Le problème collectif part des contraintes déjà projetées sur les engagements communs. Les variables de continuation propres à un futur doivent avoir été éliminées ou explicitement liées avant cette étape.
+
+La borne de dimension est formulée avec un optimum atteint et des ensembles de préparation convexes. La borne quantitative utilise en plus la libre addition, des plans non négatifs et un coût linéaire. Les interfaces sont à coûts réels et les minima locaux sont atteints. Les bornes d’erreur supposent les mêmes réglages possibles dans les modèles comparés.
+
+Le resserrement par le rang, l’optimisation générale du nombre de messages de (19) et la réduction automatique d’un arbre causal brut à ses contraintes projetées restent à formaliser. Le couplage étudié transmet l’écart du coût au repos avant la révélation de la destination. Il ne prouve ni une instabilité de réseaux avec rétroaction ni la validité physique du couplage.
