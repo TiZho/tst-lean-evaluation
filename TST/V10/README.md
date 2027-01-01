@@ -1,6 +1,6 @@
 # Preuves exploratoires des notes TST v0.10
 
-La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux neuf notes de recherche et à une première extension sur la compensation. Les 544 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et les exemples numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
+La cible [TSTV10](../../TSTV10.lean) rassemble les preuves relatives aux dix notes de recherche et à une première extension sur la compensation. Les 613 déclarations écrites avec `theorem` comprennent les résultats principaux, les lemmes intermédiaires et les exemples numériques exacts. Elles restent séparées de l’inventaire des 195 résultats de la v0.9.
 
 ## Reproduire les contrôles
 
@@ -232,3 +232,31 @@ Les cinq lots couvrent les douze énoncés numérotés de la note dans les modè
 L’état d’information doit rendre compte des obligations, des retards et des corrélations pertinentes. Le modèle thermique suppose un côté chaud fixe, un côté froid sûr et une identification fiable. L’optimum du bloc suppose des alertes fiables, une remise en état commune, des frais de changement sans durée supplémentaire et un seul épisode. Le calendrier du bloc est un arbre spécialisé. La récurrence générale de 8.8 fait l’objet d’une preuve indépendante.
 
 La réduction finie de 8.11 est formalisée. La classification NP-complète avec encodage et temps de calcul, le corollaire asymptotique de couverture fractionnaire (13) et le passage aux catalogues compacts infinis restent hors de ce lot. Les transpositions à la robotique et à l’inférence de la page 21 restent des pistes d’application. Les preuves ne mesurent aucune économie énergétique sur matériel.
+
+## Note 09 · Réserves causales et anticipation collective sous information partielle
+
+Les 69 déclarations de cette note couvrent les cinq lots proposés à la page 28. Une déclaration peut être un lemme, un résultat principal ou un exemple. Les modèles finis utilisent des volumes réels divisibles. Les hypothèses propres aux tâches entières et au choix de voies sont explicites.
+
+### Réserve minimale et valeur d’une information
+
+| Référence | Module et résultat | Portée |
+|---|---|---|
+| 9.1, (1) et (2) | [ReserveSimplex](ReserveSimplex.lean), [ReserveDual](ReserveDual.lean) · `support`, `weak`, `strong` | Le minimax de Sion donne deux témoins de même valeur, un plan réalisable et un certificat optimal. Les capacités et les prix peuvent être nuls. |
+| 9.2, (3) | [ReserveAccess](ReserveAccess.lean) · `terminal` | Pour une fenêtre par message, le minimum atteint est le maximum pondéré sur les prix de messages dans [0,1]. |
+| 9.2 et 9.7, (4), (5), (14) et (15) | [ReserveBranch](ReserveBranch.lean), [ReserveHierarchy](ReserveHierarchy.lean), [ReservePrefix](ReservePrefix.lean) | `bestCut` traite les groupes non vides. `feasible` construit un partage causal des budgets. `optimum` ajoute la coupe vide. Avec des capacités aux feuilles seulement, `prefix_optimal` vérifie chaque chemin et le coût total du placement par préfixes. |
+| 9.3, (6) et (7) | [ReserveFrontier](ReserveFrontier.lean) · `frontier`, `rateFrontier` | Tester tous les certificats suffit. Pour le stock affecté, prendre comme demande le travail restant et comme capacité le produit du débit par la durée. L’inversion du débit sépare les groupes sans durée des rapports à dénominateur positif. |
+| (8) | [ReserveBits](ReserveBits.lean) · `largeGroup`, `balanced`, `budget`, `bits` | À nombre de classes fixé, la répartition équilibrée minimise la pire coupe. Les seuils de la maquette à huit destinations sont 14, 9, 2 et 0. |
+| 9.4, (9) et (10) | [ReserveAccess](ReserveAccess.lean) · `access`, `exactPrice` | Un plafond par tâche borne le travail anticipé. Le dual à pénalité atteint le minimum. Il existe même un optimum dont tous les prix de messages sont au plus 1. |
+| Paires, p. 11 | [ReserveChoices](ReserveChoices.lean) · `pairs_min`, `binary_cut`, `triangle` | La somme symétrique sur les deux extrémités donne le minimum n/2. Le maximum de l’expression de coupe k − k(k−1)/2 vaut 1. Sur le triangle, le minimum fractionnaire vaut 3/2. |
+| 9.5, (11) et (12) | [ReserveChoices](ReserveChoices.lean) · `exclusive`, `simultaneous` | Le premier résultat construit le partage optimal des deux demandes exclusives. Le second calcule la synergie simultanée quand les trois déficits sont actifs. |
+| 9.6, (13) | [ReserveDecay](ReserveDecay.lean) · `rearrange`, `cutoff`, `optimum` | En temps continu, la production la plus tardive maximise la réserve effective à volume donné. Le critère de faisabilité et le minimum logarithmique sont démontrés pour un débit maximal et un taux de péremption strictement positifs. Le temps est mesuré depuis la révélation vers le passé. |
+| (16) et (17) | [ReserveOrder](ReserveOrder.lean) · `lower`, `universal`, `family`, `rank`, `gap` | Dans le modèle agrégé, chaque classe touche une famille au moins et l’ensemble des classes couvre toutes les familles. Les plans atteignent les deux extrêmes. L’écart est calculé exactement, avec les exemples 2 contre 5 et 2 contre 8. |
+| (18) | [ReserveFrontier](ReserveFrontier.lean) · `reinforce` | À partir des deux optima duaux, l’économie est un minimum atteint. Pour un renfort positif, elle est strictement positive si et seulement si chaque certificat optimal initial sollicite le renfort. |
+| (19) et 9.8 | [ReserveChoices](ReserveChoices.lean) · `menu`, `indivisible`, `divisible_choice` | Le minimum sur une famille finie non vide de tables admissibles est atteint si chaque coût l’est. Les deux variantes sur les arêtes sont équivalentes à la couverture de sommets sous budget. |
+| (20) et (21) | [ReserveCommon](ReserveCommon.lean), [ReserveComposition](ReserveComposition.lean) · `moduleLaw`, `composition`, `interchangeable` | Le résumé signé se calcule avec une charge supérieure à la somme des capacités. Il détermine tous les coûts sous charge commune et se compose au parent. L’exemple mixte donne 5/2. |
+
+### Lecture des modèles et limites
+
+Dans `Anticipation`, les indices sont les tâches, les mondes et les fenêtres. La matrice H indique les fenêtres rencontrées dans chaque monde. Le plan choisit un seul vecteur par fenêtre, identique pour toutes ses continuations. La demande vaut zéro hors support. Pour H positive ou nulle, `supported` construit un optimum dual nul hors des demandes utiles. Pour (20), les prix sont unitaires et H est majorée par 1. Le résultat vaut aussi quand les supports internes se croisent. L’exemple `targeted` montre pourquoi l’égalité des résumés ne garantit rien pour une demande limitée à une branche.
+
+L’arbre d’inclusion est fourni. Les coupes y sont encodées par les sous-arbres touchés et les plans par les travaux communs différés et les budgets propres aux enfants. La grille utilise directement la charge privée résiduelle par classe D = m(u − L). La construction de l’arbre depuis des supports bruts et les traductions automatiques entre le programme général, l’arbre et la grille restent à formaliser. Les preuves de réduction ne comprennent ni l’encodage binaire ni le décompte polynomial des opérations. Le solveur Python, les approximations des dates critiques et les gains sur matériel restent extérieurs à l’audit Lean.
